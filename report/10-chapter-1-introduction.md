@@ -37,7 +37,21 @@ Consolidar FleetSafe como una solución orientada al control preventivo y la hab
 
 #### Modelo de Negocio
 
-La propuesta inicial de FleetSafe no especifica un modelo de negocio, modalidad de suscripción ni estructura de precios. Por ello, estos aspectos quedan **pendientes de definición** y validación durante el desarrollo del proyecto.
+FleetSafe se ofrece como software como servicio (SaaS) mediante una **suscripción mensual por vehículo activo**. La propuesta inicial no definía el modelo de negocio; el equipo lo acordó en el Sprint 4, al incorporar el bounded context Subscriptions, y es el mismo que aplican el Backend RESTful API, la Web Application y el Landing Page.
+
+Cobrar por vehículo hace que el precio crezca con el tamaño de la flota: una empresa pequeña paga poco o nada, y una empresa grande paga en proporción a las unidades que controla. Los precios se expresan en soles (PEN).
+
+| Plan | Precio | Vehículos | Incluye | Cómo se contrata |
+|---|---|---|---|---|
+| **Free** | S/ 0 | Hasta 5 | Inspección preoperacional, registro de la flota y estado operativo de cada vehículo | El administrador se suscribe desde la Web Application |
+| **Premium** | S/ 15 por vehículo al mes | Hasta 50 | Lo del plan Free, más gestión de incidencias, documentación vehicular y seguimiento avanzado | El administrador se suscribe desde la Web Application |
+| **Enterprise** | Acordado con ventas | Más de 50 | Todas las funcionalidades, incluida la gestión de varias flotas | El visitante contacta a ventas desde el Landing Page |
+
+Por ejemplo, una empresa con 20 vehículos en el plan Premium paga S/ 300 al mes (20 × S/ 15).
+
+El plan Free cumple dos funciones: permite que las empresas pequeñas usen FleetSafe sin costo y que las empresas medianas lo prueben antes de pasar al plan Premium. El plan Enterprise se negocia porque las flotas grandes suelen requerir condiciones propias de volumen, soporte e implementación.
+
+A la fecha, la suscripción se registra en la Web Application sin cobro en línea. La integración con una pasarela de pago, en modo de prueba, figura como tarea pendiente del Sprint 4.
 
 #### Público Objetivo Principal
 

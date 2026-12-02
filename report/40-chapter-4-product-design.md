@@ -889,7 +889,7 @@ Se incorpora un bloque de datos estructurados en formato JSON-LD que describe la
 }
 ```
 
-> **Nota:** los valores de `offers` son provisionales, dado que el modelo de negocio de FleetSafe se encuentra pendiente de definición conforme a lo establecido en la sección 1.1.1.
+> **Nota:** los valores de `offers` corresponden al plan Free, que no tiene costo. El modelo de negocio de FleetSafe, una suscripción mensual por vehículo activo con los planes Free, Premium y Enterprise, se describe en la sección 1.1.1.
 
 ---
 
