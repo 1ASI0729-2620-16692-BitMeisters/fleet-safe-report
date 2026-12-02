@@ -800,6 +800,14 @@ Este glosario busca establecer una terminología común entre los miembros del e
 | **Document Expiration** (Vencimiento de documento) | Fecha en la que un documento vehicular deja de encontrarse vigente y puede requerir atención antes de permitir la operación del vehículo. |
 | **Document Status** (Estado del documento) | Condición que indica si un documento vehicular se encuentra vigente, próximo a vencer o vencido. |
 
+**Términos de suscripción**
+
+| Término | Definición |
+|:---|:---|
+| **Plan** (Plan) | Oferta de FleetSafe que define un precio por vehículo, la cantidad de vehículos que cubre y las funcionalidades que incluye. Los planes son Free, Premium y Enterprise. |
+| **Subscription** (Suscripción) | Acuerdo por el que una empresa contrata un plan para una cantidad determinada de vehículos. |
+| **Subscription Status** (Estado de la suscripción) | Condición que indica si una suscripción se encuentra activa o cancelada. |
+
 <hr>
 
 ---

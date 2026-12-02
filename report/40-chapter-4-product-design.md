@@ -483,7 +483,7 @@ La Web Application organiza su contenido principal según el rol del usuario aut
 
 | Rol | Módulos accesibles | User Stories relacionadas |
 |:---|:---|:---|
-| **Administrador** | Usuarios y roles, configuración del catálogo de inspección, reglas de evaluación | US07, US08, US11 |
+| **Administrador** | Usuarios y roles, configuración del catálogo de inspección, reglas de evaluación, suscripción de la empresa | US07, US08, US11, US48, US49 |
 | **Supervisor de flota** | Vehículos y flota, inspecciones, evaluación y habilitación, incidencias, documentación vehicular, historial y reportes | US12–US16, US25, US26, US28–US37 |
 | **Conductor** | Inspección preoperacional, incidencias propias, consulta de sus inspecciones | US17–US22, US27 |
 
@@ -562,6 +562,7 @@ La organización de la información en la interfaz guarda correspondencia con lo
 | Evaluación y habilitación | Evaluation and Authorization |
 | Incidencias | Incident Management |
 | Documentación vehicular | Vehicle Documentation |
+| Suscripción | Subscriptions |
 
 ---
 
@@ -1129,6 +1130,7 @@ El primer nivel corresponde a los módulos funcionales de la aplicación. El usu
 | Incidencias | `/app/incidents` | Supervisor, Conductor | US27–US31 |
 | Documentación | `/app/documents` | Supervisor | US32–US34 |
 | Reportes | `/app/reports` | Supervisor | US36 |
+| Suscripción | `/subscriptions` | Administrador | US48, US49 |
 
 **Nivel 2 — Listado**
 
@@ -1154,6 +1156,7 @@ El tercer nivel corresponde a la vista específica de un objeto. Se accede desde
 | Detalle de incidencia | `/app/incidents/{id}` | Descripción, acciones correctivas, reparaciones y seguimiento | US29, US30, US31 |
 | Detalle de documento | `/app/documents/{id}` | Información del documento y estado de vigencia | US34 |
 | Historial de estados | `/app/vehicles/{id}/status-history` | Evolución del estado del vehículo | US37 |
+| Planes | `/subscriptions/plans` | Comparación de planes, vehículos a cubrir y confirmación de la suscripción | US48 |
 | Ejecución de inspección | `/app/inspections/{id}/execute` | Registro de resultados, observaciones y evidencias | US17–US21 |
 
 ---
@@ -1637,7 +1640,7 @@ Cada tipo de nodo tiene su propio color y forma, tomados de los colores definido
 
 - **Inspección incompleta:** el sistema rechaza el envío e indica los elementos pendientes; el conductor regresa al checklist.
 - **Vehículo no habilitado:** la inspección termina con el resultado «Not Enabled». No es un error del sistema, sino la información que el conductor necesita: no inicia la operación hasta recibir instrucciones.
-<a id="45-web-applications-prototyping"></a>
+  <a id="45-web-applications-prototyping"></a>
 ## 4.5. Web Applications Prototyping.
 
 Los prototipos de FleetSafe se diseñaron alrededor de una pregunta central: «¿este vehículo cumple las condiciones para operar?». Las decisiones de interacción responden a ella y replican la arquitectura de información de las secciones 4.2 y 4.4. Para supervisión hay tres niveles: resumen de flota, listado y detalle. Para el conductor hay una secuencia guiada de inspección. Los recorridos coinciden con los paths de los User Flow Diagrams y se presentan en dos aplicaciones: Desktop (supervisión) y Mobile Web Browser (conductor y consulta de supervisión).
@@ -1808,6 +1811,7 @@ A partir del Ubiquitous Language y del proceso de Big Picture EventStorming, se 
 | **Gestión de Incidencias** | Soporte | Registro, seguimiento y resolución de incidencias detectadas en los vehículos. |
 | **Documentación Vehicular** | Soporte | Control de la vigencia de documentos asociados a los vehículos. |
 | **Gestión de Usuarios y Roles** | Genérico | Administración de usuarios, roles y autenticación en la plataforma. |
+| **Suscripciones** | Soporte | Catálogo de planes y suscripción de la empresa a la plataforma. |
 
 <a id="461-design-level-event-storming"></a>
 ### 4.6.1. Design-level Event Storming.
@@ -1862,7 +1866,7 @@ Paso 10: Separamos por BOUNDED CONTEXT en los cuales algunos tienen un cierto ti
 
 #### Consolidación del modelo: Aggregates, Commands, Domain Events y Queries
 
-Las capturas anteriores recogen el resultado de la sesión. A continuación se consolida por escrito lo identificado en ella, agrupado por los seis bounded contexts de la sección 4.6, de modo que cada elemento del EventStorming pueda rastrearse hasta su clase en la sección 4.7.1 y hasta su tabla en la sección 4.8.
+Las capturas anteriores recogen el resultado de la sesión. A continuación se consolida por escrito lo identificado en ella, agrupado por bounded context, de modo que cada elemento del EventStorming pueda rastrearse hasta su clase en la sección 4.7.1 y hasta su tabla en la sección 4.8. Los seis primeros contextos provienen de la sesión; **Subscriptions** se incorporó en el Sprint 4.
 
 **Notación.** El *aggregate* es la entidad que garantiza la consistencia de un grupo de objetos y es la única puerta de entrada a ellos. El *command* es la intención de un actor de cambiar el estado del sistema. El *domain event* es el hecho consumado, redactado en pasado, que se produce cuando un command se ejecuta con éxito. La *query* es una consulta que no modifica el estado.
 
@@ -1924,6 +1928,17 @@ El command `ApplyAuthorizationResult` no lo origina un actor humano: lo desencad
 | **Domain Events** | `IncidentReported` · `CorrectiveActionRegistered` · `RepairScheduled` · `RepairCompleted` · `IncidentFollowUpAdded` · `IncidentResolved` |
 | **Queries** | `GetIncidentById` · `GetOpenIncidentsByVehicle` · `GetIncidentsBySeverity` · `GetIncidentHistory` |
 
+##### Subscriptions
+
+| | |
+|:---|:---|
+| **Aggregate** | `Subscription` |
+| **Commands** | `SubscribeCompany` · `CancelSubscription` |
+| **Domain Events** | En la versión actual este contexto no publica domain events. |
+| **Queries** | `GetPlans` · `GetCurrentSubscriptionByCompanyId` |
+
+Los planes no son un aggregate que se persista: forman un catálogo fijo (`PlanCatalog`). Free no tiene costo y cubre hasta 5 vehículos; Premium cuesta S/ 15 por vehículo al mes y cubre hasta 50; Enterprise se acuerda con ventas. Suscribirse a otro plan o a otra cantidad de vehículos cancela la suscripción activa y crea una nueva.
+
 ##### Policies entre contextos
 
 Las *policies* son las reglas que conectan un domain event de un contexto con un command de otro. Son las tres que cruzan fronteras y explican cómo se comunican los contextos sin acoplarse:
@@ -1932,9 +1947,7 @@ Las *policies* son las reglas que conectan un domain event de un contexto con un
 |:---|:---|:---|
 | `InspectionCompleted` | toda inspección completada debe evaluarse de forma automática | `EvaluateInspection` |
 | `InspectionEvaluated` | el resultado de la evaluación determina la habilitación del vehículo | `IssueOperationalAuthorization` |
-| `VehicleNotEnabled` · `VehicleObserved` | la condición operativa resultante debe reflejarse en el vehículo y notificarse al supervisor | `ApplyAuthorizationResult` |
-
-Esta cadena es la que se traduce, en la sección 4.6.4, en las relaciones `Inspection Service → Evaluation Engine → Authorization Service → Fleet Service`.
+| `InspectionEvaluated` · `BlockLifted` | la condición operativa resultante debe reflejarse en el vehículo | `ApplyAuthorizationResult` |
 
 
 <a id="462-software-architecture-context-diagram"></a>
@@ -1950,12 +1963,12 @@ El diagrama se ha elaborado con **Structurizr**, la herramienta indicada para el
 
 El diagrama de contexto de FleetSafe muestra los actores que interactúan con la plataforma:
 
-- **Administrator:** responsable de la gestión de usuarios y roles, del catálogo de elementos de inspección y de las reglas de evaluación de su empresa.
+- **Administrator:** responsable de la gestión de usuarios y roles, del catálogo de elementos de inspección, de las reglas de evaluación y de la suscripción de su empresa.
 - **Fleet Supervisor:** responsable de supervisar la condición de los vehículos, gestionar las incidencias y autorizar las excepciones sobre vehículos bloqueados.
 - **Driver:** responsable de realizar la inspección preoperacional del vehículo asignado antes de iniciar una operación.
 - **Visitor:** cliente potencial que evalúa la propuesta de valor de FleetSafe en el Website antes de crear una cuenta. Se incorpora como actor porque es el rol base de las User Stories del Website descritas en la sección 3.1.
 
-El sistema FleetSafe se representa como el recuadro central, y se identifican dos sistemas externos con los que interactúa: un sistema de correo electrónico para el envío de notificaciones y un servicio de almacenamiento de objetos para las evidencias fotográficas registradas durante las inspecciones.
+El sistema FleetSafe se representa como el recuadro central, y se identifican dos sistemas externos con los que interactúa: un servicio de correo electrónico (Resend), que avisa a una persona que se abrió su cuenta, y un servicio de almacenamiento de objetos (Azure Blob Storage), que guarda las fotografías de las inspecciones, las evidencias de las acciones correctivas y los archivos de los documentos vehiculares.
 
 ---
 
@@ -1993,9 +2006,9 @@ El diagrama de contenedores de FleetSafe sigue este recorrido:
 - **Web Application Static Content → Single-Page Application:** el contenido estático entrega la aplicación Angular al navegador del usuario, donde se ejecuta. Los tres roles interactúan con la plataforma a través de la Single-Page Application.
 - **Single-Page Application → Web Services:** la aplicación realiza llamadas a la API por JSON/HTTPS. Es el único container que se comunica con el Web Services.
 - **Web Services → FleetSafe Database:** el servicio lee y escribe en la base de datos PostgreSQL mediante JDBC.
-- **Web Services → Storage Service y Email System:** el servicio almacena las evidencias fotográficas en el servicio externo de almacenamiento y envía las notificaciones a través del sistema de correo.
+- **Web Services → Storage Service y Email System:** el servicio guarda las fotografías y los archivos en el servicio externo de almacenamiento, y envía a través del servicio de correo el aviso de apertura de una cuenta.
 
-Las relaciones entre los containers muestran que los usuarios acceden al Website para conocer la propuesta de valor y a la Web Application para interactuar con las funcionalidades. La Web Application consume los servicios del Backend RESTful API, que a su vez lee y escribe en la Database, almacena evidencias en el Storage Service y envía notificaciones a través del Email System.
+Las relaciones entre los containers muestran que los usuarios acceden al Website para conocer la propuesta de valor y a la Web Application para interactuar con las funcionalidades. La Web Application consume los servicios del Backend RESTful API, que a su vez lee y escribe en la Database, guarda archivos en el Storage Service y envía el aviso de apertura de cuenta a través del Email System.
 
 ---
 
@@ -2006,7 +2019,7 @@ Los Component Diagrams son el tercer nivel del modelo C4 y descomponen cada cont
 
 El container **Database** no cuenta con un diagrama de componentes propio porque no es una unidad de software descomponible en componentes, sino un almacén de datos; su estructura interna se documenta en la sección [4.8. Database Design](#48-database-design).
 
-**Criterio de descomposición.** Los componentes de los Web Services se agrupan **por bounded context y no por capa técnica**. Agruparlos por capa —todos los controllers juntos, todos los services juntos— produciría un diagrama que no refleja el diseño orientado al dominio descrito en la sección 4.6 y que contradiría la organización por contextos del modelo de datos de la sección 4.8. Cada grupo del diagrama corresponde a uno de los seis bounded contexts y se traduce directamente en un paquete del proyecto Spring Boot, con sus propias capas en el interior.
+**Criterio de descomposición.** Los componentes de los Web Services se agrupan **por bounded context y no por capa técnica**. Agruparlos por capa —todos los controllers juntos, todos los services juntos— produciría un diagrama que no refleja el diseño orientado al dominio descrito en la sección 4.6 y que contradiría la organización por contextos del modelo de datos de la sección 4.8. Cada grupo del diagrama corresponde a uno de los siete bounded contexts, o al módulo compartido, y se traduce directamente en un paquete del proyecto Spring Boot, con sus propias capas en el interior.
 
 ---
 
@@ -2021,6 +2034,7 @@ El container **Database** no cuenta con un diagrama de componentes propio porque
 | **Segment Call to Action** | HTML, JavaScript | Dirige a cada segmento objetivo a la vista de la Web Application que corresponde a su rol. |
 | **Legal Pages** | HTML, CSS | Presenta los términos y condiciones y la política de privacidad, enlazados desde el pie de página. |
 | **Language Switcher** | JavaScript | Alterna el contenido entre `en_US` y `es_419` y establece el atributo de idioma correspondiente. |
+| **Sales Contact Form** | HTML, JavaScript | Recoge y valida la solicitud de contacto del plan Enterprise. El destino que recibirá las solicitudes aún no está configurado, por lo que todavía no se envían. |
 
 **Explicación del diagrama.** El Website es un sitio estático, por lo que sus componentes son secciones de contenido y no unidades de lógica de negocio. El componente con responsabilidad arquitectónica propia es **Segment Call to Action**: es el que materializa la relación entre el Website y la Web Application Static Content, dirigiendo a cada segmento objetivo a la vista que le corresponde según su rol. **Language Switcher** y **Legal Pages** se representan de forma explícita porque implementan dos requisitos transversales del producto —la internacionalización en `en_US` y `es_419`, y el enlace a los documentos legales desde el pie de página— cuya ausencia afectaría al cumplimiento del producto con independencia del contenido presentado.
 
@@ -2038,13 +2052,14 @@ El container **Database** no cuenta con un diagrama de componentes propio porque
 | **Documentation Feature** | Angular Feature Module | Presenta los documentos de cada vehículo y su condición de vigencia. | Vehicle Documentation |
 | **Authorization Feature** | Angular Feature Module | Presenta la condición operativa de cada vehículo y permite al supervisor registrar el levantamiento de un bloqueo. | Evaluation and Authorization |
 | **Incident Feature** | Angular Feature Module | Presenta las incidencias de la flota, sus acciones correctivas, sus reparaciones y sus seguimientos. | Incident Management |
+| **Subscriptions Feature** | Angular Feature Module | Presenta al administrador los planes y la suscripción actual de su empresa, y permite suscribirse y cancelar. | Subscriptions |
 | **API Client** | Angular HttpClient | Centraliza las peticiones a los Web Services. | transversal |
 | **Authentication Interceptor** | Angular HTTP Interceptor | Adjunta el token de autenticación a cada petición saliente y gestiona las sesiones vencidas. | transversal |
 | **Role Guard** | Angular Route Guard | Restringe el acceso a cada ruta según el rol del usuario autenticado. | transversal |
 | **Translation Service** | ngx-translate | Resuelve los textos de la interfaz para `en_US` y `es_419`. | transversal |
 | **Shared UI Components** | Angular Material | Provee los componentes del design system, con los atributos ARIA necesarios para la accesibilidad. | transversal |
 
-**Explicación del diagrama.** La Single-Page Application se descompone en seis módulos de funcionalidad, uno por cada bounded context, de forma que la estructura del frontend refleja la misma división del dominio que el backend y el modelo de datos. Cada módulo presenta sus vistas y delega toda comunicación en **API Client**, que concentra las peticiones a los Web Services en un único punto.
+**Explicación del diagrama.** La Single-Page Application se descompone en siete módulos de funcionalidad, uno por cada bounded context, de forma que la estructura del frontend refleja la misma división del dominio que el backend y el modelo de datos. Cada módulo presenta sus vistas y delega toda comunicación en **API Client**, que concentra las peticiones a los Web Services en un único punto.
 
 Los cinco componentes transversales resuelven preocupaciones que no pertenecen a ningún contexto concreto. **Authentication Interceptor** y **Role Guard** implementan el control de acceso en el lado del cliente: el primero adjunta el token a cada petición, y el segundo impide que un usuario alcance una ruta que su rol no admite. Conviene señalar que **esta restricción es de experiencia de usuario, no de seguridad**: la autorización efectiva se resuelve en el Security Filter de los Web Services, porque un control implementado únicamente en el navegador puede ser eludido. **Translation Service** y **Shared UI Components** concentran respectivamente la internacionalización y los componentes del design system con sus atributos ARIA, de modo que ambos requisitos se cumplen de forma homogénea en todas las vistas en lugar de resolverse módulo a módulo.
 
@@ -2060,7 +2075,7 @@ Los cinco componentes transversales resuelven preocupaciones que no pertenecen a
 | | Authentication Service | Spring Service | Valida las credenciales, emite y verifica el token de autenticación y resuelve el rol del usuario. |
 | | User Repository | Spring Data JPA | Persiste y recupera los usuarios de la plataforma. |
 | **Fleet Management** | Fleet Controller | Spring REST Controller | Expone los endpoints de empresas, flotas, vehículos, conductores y asignaciones. |
-| | Fleet Service | Spring Service | Gestiona los activos de la flota y mantiene la condición actual de cada vehículo sincronizada con su última habilitación operativa. |
+| | Fleet Service | Spring Service | Gestiona los activos de la flota y actualiza la condición de cada vehículo cuando Evaluation and Authorization publica un cambio. |
 | | Fleet Repository | Spring Data JPA | Persiste y recupera empresas, flotas, vehículos, conductores y asignaciones. |
 | **Vehicle Documentation** | Document Controller | Spring REST Controller | Expone los endpoints de tipos de documento y de documentos de cada vehículo. |
 | | Document Service | Spring Service | Gestiona los documentos de cada vehículo y deriva su condición a partir de la fecha de vencimiento. |
@@ -2072,23 +2087,25 @@ Los cinco componentes transversales resuelven preocupaciones que no pertenecen a
 | | Inspection Repository | Spring Data JPA | Persiste y recupera elementos de inspección, inspecciones, resultados, observaciones y evidencias. |
 | **Evaluation and Authorization** | Evaluation Controller | Spring REST Controller | Expone los endpoints de reglas de evaluación, evaluaciones realizadas y habilitaciones operativas. |
 | | Evaluation Engine | Spring Service | Aplica las reglas activas a los resultados de una inspección completada y determina la condición resultante a partir del impacto más restrictivo obtenido. |
-| | Authorization Service | Spring Service | Registra la habilitación operativa producida por una evaluación y el levantamiento de un bloqueo, exigiendo su justificación y el usuario responsable. |
+| | Authorization Service | Spring Service | Registra la habilitación operativa producida por una evaluación y el levantamiento de un bloqueo, exigiendo su justificación y el usuario responsable, y publica el estado resultante. |
 | | Evaluation Repository | Spring Data JPA | Persiste y recupera reglas, evaluaciones, detalles de evaluación y habilitaciones operativas. |
 | **Incident Management** | Incident Controller | Spring REST Controller | Expone los endpoints de incidencias, acciones correctivas, reparaciones y seguimientos. |
 | | Incident Service | Spring Service | Registra y da seguimiento a las incidencias detectadas durante una inspección o durante la operación del vehículo. |
 | | Incident Repository | Spring Data JPA | Persiste y recupera tipos de incidencia, incidencias, acciones correctivas, reparaciones y seguimientos. |
+| **Subscriptions** | Subscription Controller | Spring REST Controller | Expone los endpoints de planes y de la suscripción de la empresa. |
+| | Subscription Service | Spring Service | Suscribe a la empresa a un plan de autoservicio, reemplaza o cancela su suscripción y responde la vigente. |
+| | Plan Catalog | Java | Define los planes Free, Premium y Enterprise, con su precio por vehículo, su límite y sus funcionalidades. |
+| | Subscription Repository | Spring Data JPA | Persiste y recupera las suscripciones. |
 | **Shared** | Security Filter | Spring Security Filter | Verifica el token de autenticación de cada petición y resuelve los permisos del rol. |
 | | Localization Service | Spring MessageSource | Resuelve los mensajes que devuelve la API para `en_US` y `es_419`. |
-| | Storage Client | HTTP Client | Se comunica con el servicio externo de almacenamiento de objetos. |
-| | Email Client | SMTP Client | Se comunica con el servicio externo de correo electrónico. |
+| | Storage Client | Azure Blob Storage SDK | Se comunica con el servicio externo de almacenamiento de objetos. |
+| | Email Client | HTTP Client (Resend) | Envía el aviso de apertura de cuenta. En el código pertenece a Identity and Access. |
 
 **Explicación del diagrama.** Toda petición entra por **Security Filter**, que verifica el token y resuelve los permisos del rol antes de que la petición alcance cualquier controller. A partir de ahí, cada bounded context expone su propio controller, que delega en los servicios de aplicación de su contexto y estos en sus repositorios.
 
-El recorrido que sostiene el núcleo del producto atraviesa dos contextos. **Inspection Service** registra la inspección y, al completarse, solicita su evaluación a **Evaluation Engine**. Este lee los resultados, aplica las reglas activas y determina la condición resultante a partir del impacto más restrictivo obtenido; después solicita a **Authorization Service** el registro de la habilitación operativa. **Authorization Service** es además el único componente autorizado a pedir a **Fleet Service** la actualización de la condición actual del vehículo, de forma coherente con la decisión de diseño de la sección 4.8 según la cual `vehicles.current_status` es un valor derivado y no la fuente de verdad.
+Entre contextos la comunicación se realiza con **fachadas** (interfaces que un contexto ofrece a los demás) y con **eventos de integración**, en lugar de acceder al repositorio ajeno. En la versión actual, Evaluation and Authorization consulta la fachada de Pre-Operational Inspection, y Fleet Management e Incident Management consultan la de Identity and Access. **Subscriptions** no consulta la información de otro contexto: toma la empresa y el usuario de la sesión autenticada, y recibe del administrador la cantidad de vehículos a cubrir, sin compararla con los vehículos registrados en Fleet Management.
 
-Las referencias entre contextos siguen la misma regla que el modelo de datos: **dentro de un contexto se accede al repositorio propio; cruzando la frontera, se consulta al servicio o al repositorio del otro contexto únicamente para verificar la existencia del elemento referenciado**. Así, `Inspection Service` consulta a `Fleet Repository` para resolver el vehículo asignado al conductor, pero no gestiona vehículos.
-
-Los cuatro componentes de **Shared** concentran las preocupaciones transversales. **Localization Service** es el que permite que los mensajes devueltos por los Web Services cumplan el requisito de internacionalización en `en_US` y `es_419`, exigido no solo en el Website y la Single-Page Application sino también en los Web Services. **Storage Client** y **Email Client** aíslan la comunicación con los dos sistemas externos, de modo que la elección definitiva del proveedor no afecte a los servicios de cada contexto.
+Los componentes de **Shared** concentran las preocupaciones transversales. **Localization Service** permite que los mensajes devueltos por los Web Services cumplan el requisito de internacionalización en `en_US` y `es_419`. **Storage Client** y **Email Client** aíslan la comunicación con los dos sistemas externos.
 
 <a id="47-software-object-oriented-design"></a>
 ## 4.7. Software Object-Oriented Design.
@@ -2106,8 +2123,6 @@ Las características principales que se consideran en los diagramas son cuatro:
 ### 4.7.1. Class Diagrams.
 
 El Class Diagram representa la estructura estática del software: las clases que lo componen, sus atributos y métodos con el scope correspondiente, las interfaces y enumeraciones que utilizan, y las relaciones entre ellas con su nombre y multiplicidad.
-
-**Estado de los diagramas.** Los diagramas del frontend de *Identity and Access*, *Fleet Management*, *Vehicle Documentation*, *Pre-Operational Inspection* e *Incident Management* corresponden al código de la Single-Page Application, verificado clase por clase.
 
 ---
 
@@ -2145,11 +2160,11 @@ El modelo sigue la jerarquía `Company` → `Fleet` → `Vehicle`, que en el có
 
 <img src="assets/Software-Object-Oriented-Design/backend-class-fleet-management.png" alt="Diagrama de clases del backend de Fleet Management" width="800">
 
-Este contexto agrupa los activos sobre los que opera la plataforma. `Company` y `Fleet` mantienen una composición, al igual que `Fleet` y `Vehicle`: una flota no existe fuera de su empresa, ni un vehículo fuera de su flota.
+Este contexto agrupa los activos sobre los que opera la plataforma. `Company`, `Fleet`, `Vehicle`, `Driver` y `VehicleAssignment` son aggregates que se relacionan mediante identificadores, representados con líneas discontinuas.
 
-`VehicleAssignment` es la clase que resuelve la relación entre `Vehicle` y `Driver`, que no es una asociación directa sino una asociación con atributos propios —el periodo de vigencia— y con historial. Es la clase que permite determinar cuál es el vehículo asignado a un conductor en el momento de iniciar una inspección preoperacional, lo que constituye la premisa del producto.
+`VehicleAssignment` resuelve la relación entre `Vehicle` y `Driver`, que tiene atributos propios —el periodo de vigencia— e historial. Se inicia con `start` y termina con `close`.
 
-El método `applyAuthorizationResult` de `Vehicle` es el único que modifica `currentStatus`, y solo puede invocarse como consecuencia de una habilitación operativa registrada en el contexto **Evaluation and Authorization**. No existe un método público que permita establecer el estado directamente, porque `currentStatus` es un valor derivado y no la fuente de verdad, conforme a la decisión de diseño de la sección 4.8.
+El método `reflectOperationalStatus` de `Vehicle` actualiza `currentStatus` con la condición que publica **Evaluation and Authorization**. Lo invoca `VehicleOperationalStatusChangedIntegrationEventHandler` al recibir el evento de integración, también después de que un supervisor levanta un bloqueo. `currentStatus` es un valor derivado y no la fuente de verdad, conforme a la decisión de diseño de la sección 4.8.
 
 `Driver.userId` referencia al usuario del contexto **Identity and Access** por identificador, ya que la identidad de la persona y sus datos como conductor pertenecen a contextos distintos.
 
@@ -2203,25 +2218,27 @@ Los atributos `itemName` e `itemCategory` de `InspectionResultEntry` no son redu
 
 **Frontend.**
 
-<img src="assets/Software-Object-Oriented-Design/frontend-class-evaluation-authorization.png" alt="Diagrama de clases del frontend de Evaluation and Authorization (diseño)" width="800">
+<img src="assets/Software-Object-Oriented-Design/frontend-class-evaluation-authorization.png" alt="Diagrama de clases del frontend de Evaluation and Authorization" width="800">
 
-Este diagrama es un **diseño**: el módulo aún no existe en el código de la Single-Page Application (solo la entrada `/evaluation` del menú) y se modeló con la misma arquitectura de los demás contextos. Corresponde al *Authorization Feature* del diagrama de componentes de la sección 4.6.4, desde donde el supervisor consulta la condición operativa de cada vehículo y registra el levantamiento de un bloqueo.
+El módulo presenta el tablero de estado de los vehículos. `VehicleCondition` combina cada vehículo (`EvaluatedVehicle`) con su habilitación vigente (`OperationalAuthorization`); un vehículo sin habilitación se muestra como `NOT_INSPECTED`.
 
-`EvaluationRule`, `Evaluation`, `EvaluationDetail` y `OperationalAuthorization` son las entidades del contexto, con las enumeraciones `RuleImpact` (`NONE`, `OBSERVED`, `BLOCKING`) y `AuthorizationStatus` (`ENABLED`, `OBSERVED`, `NOT_ENABLED`). `Evaluation` compone sus detalles (`EvaluationDetail`), cada uno con la regla aplicada y su impacto, y produce una `OperationalAuthorization`. Los identificadores `inspectionItemId`, `inspectionId`, `inspectionResultId`, `vehicleId`, `evaluatedBy` y `authorizedBy` son referencias a otros contextos; no se importan sus clases.
+`EvaluationStore` expone las condiciones en señales, las filtra por estado y calcula el total de cada uno. Su operación de escritura es `liftBlock`, que envía un `LiftBlockCommand` con el vehículo y la justificación mediante `BlockLiftsApiEndpoint`. El usuario responsable no viaja en la petición: el Backend RESTful API lo toma de la sesión.
 
-`EvaluationStore` expone en señales las reglas, las evaluaciones y las habilitaciones, y calcula `blockedAuthorizations`, las habilitaciones que dejan un vehículo sin habilitar. Sus dos operaciones del usuario se modelan con comandos: `DefineEvaluationRuleCommand` para crear una regla y `LiftBlockCommand` para levantar un bloqueo con su justificación y su responsable. Delega todas las llamadas en la fachada `EvaluationApi`, que compone tres endpoints CRUD (`EvaluationRulesApiEndpoint`, `EvaluationsApiEndpoint` y `OperationalAuthorizationsApiEndpoint`) y dos endpoints de acción (`DefineEvaluationRuleApiEndpoint` y `LiftBlockApiEndpoint`), cada uno con su assembler. El store notifica al usuario mediante `Notifier`, del módulo Shared.
+En `VehicleStatusBoard`, el botón para levantar el bloqueo aparece solo en los vehículos no habilitados y solo para el supervisor de flota y el administrador, y abre `LiftBlockDialog` para pedir la justificación. La Web Application todavía no ofrece la administración de reglas de evaluación.
 
 **Backend.**
 
 <img src="assets/Software-Object-Oriented-Design/backend-class-evaluation-authorization.png" alt="Diagrama de clases del backend de Evaluation and Authorization" width="800">
 
-Este es el segundo contexto núcleo. `EvaluationRule` expresa una regla legible de la forma *"si el elemento X presenta el resultado Y, el impacto sobre el vehículo es Z"*, y el método `appliesTo` es el que permite al motor determinar qué reglas corresponden a cada resultado. La condición es estructurada y no texto libre, precisamente para poder evaluarse de forma determinista y auditarse después.
+Este es el segundo contexto núcleo. `EvaluationRule` expresa una regla de la forma *"si el elemento X presenta el resultado Y, el impacto sobre el vehículo es Z"*, y su método `appliesTo` determina si corresponde a un resultado. La condición es estructurada y no texto libre, para poder evaluarse de forma determinista y auditarse después.
 
-`Evaluation` y `OperationalAuthorization` se mantienen como clases distintas y con relación `1 --> 1`, porque representan dos cosas diferentes: la evaluación es el proceso de aplicar las reglas, y la habilitación es la decisión resultante con su vigencia. El método `resolveMostRestrictiveImpact` de `Evaluation` implementa la regla según la cual un solo impacto `BLOCKING` produce el estado `NOT_ENABLED`.
+`EvaluationCommandService` evalúa una inspección completada: crea la `Evaluation`, cuyo método `resolveMostRestrictiveImpact` aplica la regla según la cual un solo impacto `BLOCKING` produce el estado `NOT_ENABLED`, y registra la `OperationalAuthorization` resultante. `evaluatedBy` admite valor nulo porque la evaluación puede ser automática.
 
-El atributo `evaluatedBy` admite valor nulo porque la evaluación se ejecuta de forma automática al completarse la inspección; `isAutomatic` expone esa distinción.
+`OperationalAuthorization` es la **fuente de verdad de la condición operativa del vehículo**. Al levantar un bloqueo, `OperationalAuthorizationCommandService` crea una **nueva** habilitación a partir de la bloqueada, con `override` en verdadero, la justificación y el responsable; por eso una misma evaluación puede tener más de una habilitación. Esta estructura sostiene la Estrategia 2 planteada en la sección 2.1.2.
 
-`OperationalAuthorization` es la **fuente de verdad de la condición operativa del vehículo**. Los atributos `isOverride`, `overrideReason` y `authorizedBy` registran el levantamiento de un bloqueo: el método `liftBlock` de `AuthorizationService` exige la justificación y el responsable, de modo que la excepción se permite pero deja rastro. Esta estructura es la que sostiene la Estrategia 2 planteada en la sección 2.1.2.
+Las habilitaciones registran los eventos `InspectionEvaluatedEvent` y `BlockLiftedEvent`. `OperationalStatusChangedEventHandler` los convierte en `VehicleOperationalStatusChangedIntegrationEvent`, que consume Fleet Management.
+
+El levantamiento de un bloqueo es la vía de excepción. La reevaluación después de una acción correctiva (US26) todavía no está implementada.
 
 ---
 
@@ -2245,6 +2262,24 @@ El atributo `inspectionId` admite valor nulo y se acompaña de la enumeración `
 
 ---
 
+#### Class Diagrams: Subscriptions
+
+**Frontend.**
+
+<img src="assets/Software-Object-Oriented-Design/frontend-class-subscriptions.png" alt="Diagrama de clases del frontend de Subscriptions" width="800">
+
+`Plan` y `Subscription` son las entidades del contexto, con las enumeraciones `PlanCode` y `SubscriptionStatus`. `Plan` sabe cuántos vehículos cubre (`covers`) y calcula el total mensual (`monthlyTotalFor`). `SubscriptionsStore` carga a la vez el catálogo y la suscripción vigente, y permite suscribirse o cancelar mediante la fachada `SubscriptionsApi`, que compone dos endpoints con sus assemblers. Cuando el backend responde 404 porque no hay una suscripción activa, la aplicación lo interpreta como ausencia de suscripción y no como un error.
+
+**Backend.**
+
+<img src="assets/Software-Object-Oriented-Design/backend-class-subscriptions.png" alt="Diagrama de clases del backend de Subscriptions" width="800">
+
+`Subscription` es la raíz del agregado. Registra el plan, la cantidad de vehículos cubiertos, el estado, las fechas y el usuario que suscribió a la empresa; `cancel` cambia el estado y elimina la fecha de renovación. El plan Free no tiene fecha de renovación y los planes de pago se renuevan un mes después del inicio. En esta versión no hay una pasarela de pago ni un proceso que ejecute la renovación.
+
+`PlanCatalog` define los tres planes como objetos de valor (`Plan`), de modo que no requieren una tabla. `SubscriptionCommandService` rechaza el plan Enterprise, que se acuerda con ventas, una cantidad de vehículos mayor que la que cubre el plan y la suscripción repetida al mismo plan con la misma cantidad.
+
+---
+
 #### Resumen de referencias entre bounded contexts
 
 Las referencias que cruzan la frontera de un contexto se implementan como atributos identificadores y no como asociaciones entre clases. El cuadro siguiente recoge las del **backend**:
@@ -2254,7 +2289,7 @@ Las referencias que cruzan la frontera de un contexto se implementan como atribu
 | `User` | `companyId` | Fleet Management |
 | `Driver` | `userId` | Identity and Access |
 | `VehicleDocument` | `vehicleId` | Fleet Management |
-| `Inspection` | `vehicleId`, `driverId` | Fleet Management |
+| `Inspection` | `vehicleId`, `driverId` | Fleet Management · Identity and Access |
 | `Observation` | `createdBy` | Identity and Access |
 | `EvaluationRule` | `inspectionItemId` | Pre-Operational Inspection |
 | `Evaluation` | `inspectionId`, `evaluatedBy` | Pre-Operational Inspection · Identity and Access |
@@ -2263,6 +2298,7 @@ Las referencias que cruzan la frontera de un contexto se implementan como atribu
 | `Incident` | `vehicleId`, `inspectionId`, `reportedBy` | Fleet Management · Pre-Operational Inspection · Identity and Access |
 | `CorrectiveAction` | `performedBy` | Identity and Access |
 | `IncidentFollowUp` | `createdBy` | Identity and Access |
+| `Subscription` | `companyId`, `subscribedBy` | Fleet Management · Identity and Access |
 
 ---
 
@@ -2281,7 +2317,7 @@ La base de datos seleccionada es **PostgreSQL**, por su soporte nativo del tipo 
 | Identificadores | Todas las tablas utilizan `UUID` como clave primaria, generado por la aplicación. |
 | Auditoría | Las tablas que representan entidades con ciclo de vida incluyen `created_at` y `updated_at`. |
 | Enumeraciones | Los valores de estado se almacenan como `VARCHAR` y se documentan como enumeraciones, en correspondencia con los `enum` del diagrama de clases de la sección 4.7. |
-| Referencias internas | Las relaciones entre tablas de un mismo bounded context se implementan con **clave foránea (FK)**. |
+| Referencias internas | Las relaciones entre tablas de un mismo bounded context se representan con línea continua. En la versión actual, la base de datos crea **clave foránea (FK)** solo entre un agregado y sus entidades hijas: de `inspections` a sus resultados, observaciones y evidencias, y de `evaluations` a sus detalles. Las demás se guardan como columna de identificador (`ref. interna`). |
 | Referencias entre contextos | Las relaciones que cruzan la frontera de un bounded context se implementan como **columna de identificador, sin clave foránea**, y se identifican en los diagramas con la anotación `id-ref`. |
 
 **Sobre las referencias entre bounded contexts**
@@ -2291,16 +2327,17 @@ En Domain-Driven Design, cada bounded context es responsable de la consistencia 
 <a id="481-database-diagrams"></a>
 ### 4.8.1. Database Diagrams.
 
-A continuación se presentan dos vistas complementarias del diseño de la base de datos. En primer lugar, el **modelo consolidado**, que muestra la totalidad del esquema tal como se persiste en la instancia de PostgreSQL. A continuación, un **diagrama por cada uno de los seis bounded contexts** identificados en la sección 4.6, con la explicación de las tablas que lo componen y de las decisiones de diseño adoptadas.
+A continuación se presentan dos vistas complementarias del diseño de la base de datos. En primer lugar, el **modelo consolidado**, que muestra la totalidad del esquema tal como se persiste en la instancia de PostgreSQL. A continuación, un **diagrama por cada uno de los siete bounded contexts** identificados en la sección 4.6, con la explicación de las tablas que lo componen y de las decisiones de diseño adoptadas.
 
 | Bounded Context | Tipo | Tablas |
 |:---|:---|:---|
 | Identity and Access | Genérico | `users` |
 | Fleet Management | Soporte | `companies`, `fleets`, `vehicles`, `drivers`, `vehicle_assignments` |
 | Vehicle Documentation | Soporte | `document_types`, `vehicle_documents` |
-| Pre-Operational Inspection | Core | `inspection_items`, `inspections`, `inspection_results`, `observations`, `evidences` |
+| Pre-Operational Inspection | Core | `inspection_items`, `inspections`, `inspection_results`, `inspection_observations`, `inspection_evidences` |
 | Evaluation and Authorization | Core | `evaluation_rules`, `evaluations`, `evaluation_details`, `operational_authorizations` |
 | Incident Management | Soporte | `incident_types`, `incidents`, `corrective_actions`, `repairs`, `incident_follow_ups` |
+| Subscriptions | Soporte | `subscriptions` |
 
 ---
 
@@ -2310,13 +2347,13 @@ La solución se despliega como una aplicación única que persiste sobre una **s
 
 Ambas vistas son complementarias y responden a preguntas distintas: el modelo consolidado muestra **cómo se persiste la información**; los diagramas por bounded context muestran **qué contexto es responsable de cada tabla** y dónde se encuentran las fronteras del modelo de dominio.
 
-En el diagrama, la **línea continua** representa una relación con clave foránea dentro de un mismo bounded context, y la **línea discontinua**, una referencia por identificador que cruza la frontera de un contexto.
+En el diagrama, la **línea continua** representa una relación dentro de un mismo bounded context (la marca `FK` señala las que tienen clave foránea), y la **línea discontinua**, una referencia por identificador que cruza la frontera de un contexto.
 
 <img src="assets/database-design/consolidated-model.png" alt="Diagrama de base de datos consolidado de FleetSafe" width="800">
 
-El diagrama consolidado presenta las **veintidós tablas** del esquema, indicando para cada una su clave primaria y las columnas que participan en relaciones. El detalle completo de columnas, tipos y restricciones se presenta en los diagramas por bounded context de los secciónes siguientes.
+El diagrama consolidado presenta las **veintitrés tablas** del esquema, indicando para cada una su clave primaria y las columnas que participan en relaciones. El detalle completo de columnas, tipos y restricciones se presenta en los diagramas por bounded context de las secciones siguientes.
 
-Todas las columnas con el sufijo `_by` —`created_by`, `reported_by`, `performed_by`, `evaluated_by` y `authorized_by`— referencian la tabla `users` del contexto Identity and Access, y registran la trazabilidad de quién realiza cada acción.
+Todas las columnas con el sufijo `_by` —`created_by`, `reported_by`, `performed_by`, `evaluated_by`, `authorized_by` y `subscribed_by`— referencian la tabla `users` del contexto Identity and Access, y registran la trazabilidad de quién realiza cada acción.
 
 ---
 
@@ -2341,10 +2378,10 @@ Este contexto es responsable de los activos sobre los que opera la plataforma: l
 - **companies:** almacena la información de las empresas de transporte de carga. La columna `tax_id` registra el identificador tributario de la empresa y es única.
 - **fleets:** almacena las flotas en las que cada empresa organiza sus vehículos.
 - **vehicles:** almacena los vehículos que conforman cada flota, con sus características y su condición operativa actual.
-- **drivers:** almacena los datos propios del conductor que no corresponden a su identidad como usuario, en particular el número y la fecha de vencimiento de su licencia de conducir.
+- **drivers:** almacena los datos propios del conductor que no corresponden a su identidad como usuario, en particular la empresa a la que pertenece y el número y la fecha de vencimiento de su licencia de conducir.
 - **vehicle_assignments:** registra qué vehículo ha sido asignado a qué conductor y durante qué periodo. Esta tabla es la que permite determinar cuál es el vehículo asignado a un conductor en el momento de iniciar una inspección preoperacional.
 
-**Decisión de diseño: `current_status` es un valor derivado.** La columna `vehicles.current_status` refleja la condición operativa vigente del vehículo y existe para permitir consultar el estado de una flota completa sin recorrer su historial. Sin embargo, **no constituye la fuente de verdad**: esta es la última habilitación registrada en la tabla `operational_authorizations` del contexto Evaluation and Authorization. El valor se actualiza únicamente como consecuencia de una evaluación, y nunca mediante edición directa, ya que de lo contrario el control preventivo perdería su validez.
+**Decisión de diseño: `current_status` es un valor derivado.** La columna `vehicles.current_status` refleja la condición operativa vigente del vehículo y existe para permitir consultar el estado de una flota completa sin recorrer su historial. Sin embargo, **no constituye la fuente de verdad**: esta es la última habilitación registrada en la tabla `operational_authorizations` del contexto Evaluation and Authorization. El valor se actualiza como consecuencia de una evaluación o del levantamiento de un bloqueo, ya que de lo contrario el control preventivo perdería su validez.
 
 ---
 
@@ -2368,10 +2405,10 @@ Este contexto es responsable de controlar la vigencia de los documentos asociado
 Este es el contexto núcleo de la solución: registra la inspección preoperacional que el conductor realiza sobre el vehículo asignado antes de iniciar una operación.
 
 - **inspection_items:** catálogo de los elementos que deben ser revisados durante una inspección. Corresponde al término *Inspection Item* del Ubiquitous Language. La columna `category` distingue si el elemento es un componente del vehículo, un elemento de seguridad o un aspecto de documentación, y `display_order` determina el orden en que se presentan al conductor.
-- **inspections:** almacena cada inspección realizada, indicando el vehículo inspeccionado, el conductor que la realizó, el odómetro registrado y las marcas de tiempo de inicio y término.
+- **inspections:** almacena cada inspección realizada, indicando el vehículo inspeccionado, el conductor que la realizó (`driver_id` guarda el identificador de su usuario), el odómetro registrado y las marcas de tiempo de inicio y término.
 - **inspection_results:** almacena el resultado obtenido para cada elemento revisado durante una inspección. Corresponde al término *Inspection Result* del Ubiquitous Language.
-- **observations:** almacena las descripciones que el conductor o el supervisor registran sobre una condición detectada. Corresponde al término *Observation*.
-- **evidences:** almacena los registros que respaldan una condición detectada, como una fotografía. Corresponde al término *Evidence*.
+- **inspection_observations:** almacena las descripciones que se registran sobre una condición detectada. Corresponde al término *Observation*.
+- **inspection_evidences:** almacena los registros que respaldan una condición detectada, como una fotografía. Corresponde al término *Evidence*.
 
 **Decisión de diseño: la evidencia depende de la observación.** Una evidencia siempre respalda una condición concreta detectada durante la inspección. Por ello la cadena de dependencia es `inspection_result → observation → evidence`, y no una relación directa entre la inspección y sus archivos. Esta estructura permite además registrar varias observaciones sobre un mismo elemento y varias evidencias sobre una misma observación.
 
@@ -2392,7 +2429,7 @@ Este es el segundo contexto núcleo: aplica las reglas establecidas por la empre
 
 **Decisión de diseño: la regla se define sobre un elemento del catálogo.** Cada fila de `evaluation_rules` expresa una regla legible de la forma *"si el elemento X presenta el resultado Y, el impacto sobre el vehículo es Z"*. La columna `inspection_item_id` es la que permite al sistema determinar qué reglas aplicar a cada resultado de una inspección. Se ha optado por esta estructura, y no por almacenar la condición como texto libre, porque una condición estructurada puede evaluarse de forma determinista y auditarse posteriormente.
 
-**Decisión de diseño: la excepción se permite, pero deja rastro.** En la operación real siempre se presentan situaciones en las que un vehículo debe salir pese a encontrarse observado o no habilitado. Si el sistema no admitiera esa excepción, los usuarios lo evitarían y regresarían al procedimiento en papel; si la admitiera sin dejar constancia, el historial perdería valor como evidencia. Por ello, el levantamiento de un bloqueo se registra como una nueva habilitación con `is_override` en verdadero, y en ese caso `override_reason` y `authorized_by` son obligatorios. Esta decisión sustenta la Estrategia 2 planteada en la sección 2.1.2 y permite además reportar el número de excepciones autorizadas por periodo y por responsable.
+**Decisión de diseño: la excepción se permite, pero deja rastro.** En la operación real siempre se presentan situaciones en las que un vehículo debe salir pese a encontrarse observado o no habilitado. Si el sistema no admitiera esa excepción, los usuarios lo evitarían y regresarían al procedimiento en papel; si la admitiera sin dejar constancia, el historial perdería valor como evidencia. Por ello, el levantamiento de un bloqueo se registra como una nueva habilitación con `is_override` en verdadero, y en ese caso la aplicación registra la justificación en `override_reason` y al responsable en `authorized_by`. La nueva fila conserva el `evaluation_id` de la habilitación bloqueada. Esta decisión sustenta la Estrategia 2 planteada en la sección 2.1.2 y permite además reportar el número de excepciones autorizadas por periodo y por responsable.
 
 **Decisión de diseño: la evaluación y la habilitación son entidades distintas.** La evaluación es el proceso de aplicar las reglas; la habilitación es la decisión resultante, con su vigencia. Separarlas permite conservar el detalle del razonamiento en `evaluation_details` y, a la vez, consultar de forma directa cuál es la condición vigente de un vehículo. El estado final se determina por el impacto más restrictivo entre los detalles de la evaluación: un solo impacto `BLOCKING` produce el estado `NOT_ENABLED`.
 
@@ -2414,6 +2451,20 @@ Este contexto es responsable del registro, seguimiento y resolución de las inci
 
 ---
 
+#### Database Diagram: Subscriptions
+
+<img src="assets/database-design/subscriptions.png" alt="Diagrama de base de datos de Subscriptions" width="500">
+
+Este contexto es responsable de la suscripción de cada empresa a la plataforma.
+
+- **subscriptions:** almacena cada suscripción, con la empresa, el plan, la cantidad de vehículos cubiertos, el estado, las fechas de inicio, renovación y cancelación, y el usuario que la registró. Un índice sobre `company_id` y `status` acompaña la consulta de la suscripción vigente.
+
+**Decisión de diseño: el catálogo de planes no es una tabla.** Los tres planes, sus precios, límites y funcionalidades se definen en el código (`PlanCatalog`). La tabla guarda únicamente el código del plan.
+
+**Decisión de diseño: una suscripción no se sobrescribe.** Al cambiar de plan o de cantidad de vehículos, la suscripción vigente pasa a `CANCELLED` y se crea otra, de modo que se conserva el historial. La regla de una sola suscripción activa por empresa la aplica el servicio, no una restricción de la base de datos.
+
+---
+
 #### Resumen de referencias entre bounded contexts
 
 El siguiente cuadro concentra las referencias que cruzan la frontera de un bounded context. Todas se implementan como columna de identificador, sin clave foránea, según la convención establecida al inicio de esta sección.
@@ -2424,8 +2475,8 @@ El siguiente cuadro concentra las referencias que cruzan la frontera de un bound
 | `drivers` | `user_id` | Identity and Access | `users` |
 | `vehicle_documents` | `vehicle_id` | Fleet Management | `vehicles` |
 | `inspections` | `vehicle_id` | Fleet Management | `vehicles` |
-| `inspections` | `driver_id` | Fleet Management | `drivers` |
-| `observations` | `created_by` | Identity and Access | `users` |
+| `inspections` | `driver_id` | Identity and Access | `users` |
+| `inspection_observations` | `created_by` | Identity and Access | `users` |
 | `evaluation_rules` | `inspection_item_id` | Pre-Operational Inspection | `inspection_items` |
 | `evaluations` | `inspection_id` | Pre-Operational Inspection | `inspections` |
 | `evaluations` | `evaluated_by` | Identity and Access | `users` |
@@ -2436,6 +2487,8 @@ El siguiente cuadro concentra las referencias que cruzan la frontera de un bound
 | `incidents` | `reported_by` | Identity and Access | `users` |
 | `corrective_actions` | `performed_by` | Identity and Access | `users` |
 | `incident_follow_ups` | `created_by` | Identity and Access | `users` |
+| `subscriptions` | `company_id` | Fleet Management | `companies` |
+| `subscriptions` | `subscribed_by` | Identity and Access | `users` |
 
 #### Recorrido del flujo principal sobre el modelo
 
@@ -2443,7 +2496,7 @@ El flujo núcleo de FleetSafe —inspección, validación, evaluación, identifi
 
 1. El conductor inicia una inspección sobre el vehículo que tiene asignado, determinado por `vehicle_assignments`. Se crea una fila en `inspections`.
 2. Por cada elemento del catálogo `inspection_items` se registra una fila en `inspection_results`, con el resultado obtenido y una copia del nombre y la categoría del elemento.
-3. Cuando el resultado no es `OK`, el conductor registra una fila en `observations` y, si corresponde, una o más filas en `evidences`.
+3. Cuando el resultado no es `OK`, el conductor registra una fila en `inspection_observations` y, si corresponde, una o más filas en `inspection_evidences`.
 4. Al completarse la inspección, el sistema crea una fila en `evaluations` y aplica las reglas de `evaluation_rules` correspondientes a cada elemento, dejando constancia en `evaluation_details`.
 5. El impacto más restrictivo determina el estado, que se registra en `operational_authorizations` y se refleja en `vehicles.current_status`.
 6. Las condiciones que requieren atención generan una fila en `incidents`, con `origin` igual a `INSPECTION`, que el supervisor atiende mediante `corrective_actions`, `repairs` e `incident_follow_ups` hasta su resolución.

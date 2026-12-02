@@ -1,16 +1,17 @@
 erDiagram
     companies ||--o{ fleets : ""
     fleets ||--o{ vehicles : ""
+    companies ||--o{ drivers : ""
     vehicles ||--o{ vehicle_assignments : ""
     drivers ||--o{ vehicle_assignments : ""
     document_types ||--o{ vehicle_documents : ""
     inspections ||--o{ inspection_results : ""
     inspection_items ||--o{ inspection_results : ""
-    inspection_results ||--o{ observations : ""
-    observations ||--o{ evidences : ""
+    inspection_results ||--o{ inspection_observations : ""
+    inspection_observations ||--o{ inspection_evidences : ""
     evaluations ||--o{ evaluation_details : ""
     evaluation_rules ||--o{ evaluation_details : ""
-    evaluations ||--|| operational_authorizations : ""
+    evaluations ||--|{ operational_authorizations : ""
     incident_types ||--o{ incidents : ""
     incidents ||--o{ corrective_actions : ""
     incidents ||--o{ repairs : ""
@@ -20,8 +21,8 @@ erDiagram
     users ||..o| drivers : ""
     vehicles ||..o{ vehicle_documents : ""
     vehicles ||..o{ inspections : ""
-    drivers ||..o{ inspections : ""
-    users ||..o{ observations : ""
+    users ||..o{ inspections : ""
+    users ||..o{ inspection_observations : ""
     inspection_items ||..o{ evaluation_rules : ""
     inspections ||..|| evaluations : ""
     users ||..o{ evaluations : ""
@@ -33,11 +34,15 @@ erDiagram
     users ||..o{ incidents : ""
     users ||..o{ corrective_actions : ""
     users ||..o{ incident_follow_ups : ""
+    companies ||..o{ subscriptions : ""
+    users ||..o{ subscriptions : ""
 
     users {
         uuid id PK
         uuid company_id
+        varchar email UK
         varchar role
+        boolean is_active
     }
     companies {
         uuid id PK
@@ -45,42 +50,46 @@ erDiagram
     }
     fleets {
         uuid id PK
-        uuid company_id FK
+        uuid company_id
     }
     vehicles {
         uuid id PK
-        uuid fleet_id FK
+        uuid fleet_id
         varchar plate UK
         varchar current_status
     }
     drivers {
         uuid id PK
+        uuid company_id
         uuid user_id UK
-        varchar license_number UK
+        date license_expiration_date
     }
     vehicle_assignments {
         uuid id PK
-        uuid vehicle_id FK
-        uuid driver_id FK
+        uuid vehicle_id
+        uuid driver_id
         boolean is_active
     }
     document_types {
         uuid id PK
         varchar code UK
         boolean is_required
+        boolean is_active
     }
     vehicle_documents {
         uuid id PK
         uuid vehicle_id
-        uuid document_type_id FK
+        uuid document_type_id
         date expiration_date
         varchar status
+        varchar file_url
     }
     inspection_items {
         uuid id PK
         varchar code UK
         varchar category
         boolean requires_evidence
+        boolean is_active
     }
     inspections {
         uuid id PK
@@ -91,15 +100,16 @@ erDiagram
     inspection_results {
         uuid id PK
         uuid inspection_id FK
-        uuid inspection_item_id FK
-        varchar result
+        uuid inspection_item_id
+        varchar item_category
+        varchar result_value
     }
-    observations {
+    inspection_observations {
         uuid id PK
         uuid inspection_result_id FK
         uuid created_by
     }
-    evidences {
+    inspection_evidences {
         uuid id PK
         uuid observation_id FK
         varchar file_url
@@ -107,8 +117,8 @@ erDiagram
     evaluation_rules {
         uuid id PK
         uuid inspection_item_id
-        varchar found_result
         varchar resulting_impact
+        boolean is_active
     }
     evaluations {
         uuid id PK
@@ -119,12 +129,12 @@ erDiagram
         uuid id PK
         uuid evaluation_id FK
         uuid inspection_result_id
-        uuid evaluation_rule_id FK
+        uuid evaluation_rule_id
         varchar applied_impact
     }
     operational_authorizations {
         uuid id PK
-        uuid evaluation_id FK
+        uuid evaluation_id
         uuid vehicle_id
         varchar status
         boolean is_override
@@ -133,11 +143,12 @@ erDiagram
     incident_types {
         uuid id PK
         varchar code UK
+        boolean is_active
     }
     incidents {
         uuid id PK
         uuid vehicle_id
-        uuid incident_type_id FK
+        uuid incident_type_id
         uuid inspection_id
         varchar origin
         varchar status
@@ -145,16 +156,23 @@ erDiagram
     }
     corrective_actions {
         uuid id PK
-        uuid incident_id FK
+        uuid incident_id
         uuid performed_by
     }
     repairs {
         uuid id PK
-        uuid incident_id FK
+        uuid incident_id
         varchar status
     }
     incident_follow_ups {
         uuid id PK
-        uuid incident_id FK
+        uuid incident_id
         uuid created_by
+    }
+    subscriptions {
+        uuid id PK
+        uuid company_id
+        varchar plan_code
+        varchar status
+        uuid subscribed_by
     }

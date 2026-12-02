@@ -171,6 +171,7 @@ local function code_break(c)
   local s = c.text:gsub('[\\{}$&#^_%%~]', latex_escape)
   s = s:gsub('([/%-%.%?=,:])', '%1\\allowbreak{}')
   s = s:gsub('(%l)(%u)', '%1\\allowbreak{}%2')
+  s = s:gsub('\\_', '\\_\\allowbreak{}')  -- nombres de tablas y columnas con guion bajo
   return pandoc.RawInline('latex', '\\texttt{' .. s .. '}')
 end
 

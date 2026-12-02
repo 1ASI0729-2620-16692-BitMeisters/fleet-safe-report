@@ -8,11 +8,13 @@ erDiagram
         text description
         boolean is_required
         boolean is_active
+        timestamp created_at
+        timestamp updated_at
     }
     vehicle_documents {
         uuid id PK
         uuid vehicle_id "id-ref, Fleet Management"
-        uuid document_type_id FK
+        uuid document_type_id "ref. interna"
         varchar number
         date issue_date
         date expiration_date

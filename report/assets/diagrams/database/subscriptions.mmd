@@ -1,0 +1,14 @@
+erDiagram
+    subscriptions {
+        uuid id PK
+        uuid company_id "id-ref, Fleet Management"
+        varchar plan_code "FREE, PREMIUM, ENTERPRISE"
+        integer vehicles
+        varchar status "ACTIVE, CANCELLED"
+        timestamp started_at
+        timestamp renews_at "nullable"
+        timestamp cancelled_at "nullable"
+        uuid subscribed_by "id-ref, Identity and Access"
+        timestamp created_at
+        timestamp updated_at
+    }

@@ -1412,7 +1412,7 @@ El Sprint 4 tiene como propósito que cada segmento pueda usar FleetSafe de prin
 
 #### 5.2.4.2. Aspect Leaders and Collaborators.
 
-Los aspectos del Sprint 4 son los bounded contexts con trabajo planificado en el Backend RESTful API y en la Web Application: Evaluation and Authorization, Incident Management, Pre-Operational Inspection, Fleet Management y el nuevo Subscriptions. A ellos se suman el Landing Page, con la comparación de planes y el contacto con ventas, y la homologación del diseño de la Web Application con el sitio web. En el tablero del Sprint, las tareas planificadas todavía figuran por asignar, por lo que los líderes y colaboradores de cada aspecto se registrarán en la matriz cuando el equipo defina las responsabilidades.
+Los aspectos del Sprint 4 son los bounded contexts con trabajo planificado en el Backend RESTful API y en la Web Application: Evaluation and Authorization, Incident Management, Pre-Operational Inspection, Fleet Management y el nuevo Subscriptions. A ellos se suman el Landing Page, con la comparación de planes y el contacto con ventas, y la homologación del diseño de la Web Application con el sitio web. Según el tablero del Sprint al 2026-11-30, Fernanda Diaz Vargas tiene asignadas las tareas de US26; Matthias Romero Veliz, las de US48, US49 y US50 y la integración con un servicio externo; y Gerardo Palacin Lazo, la tarea de US52. Los líderes y colaboradores de cada aspecto se registran en la matriz.
 
 | Team Member (Last Name, First Name) | GitHub Username | Identity and Access Leader (L) / Collaborator (C) | Evaluation and Authorization Leader (L) / Collaborator (C) | Pre-Operational Inspection Leader (L) / Collaborator (C) | Incident Management Leader (L) / Collaborator (C) | Fleet Management Leader (L) / Collaborator (C) | Vehicle Documentation Leader (L) / Collaborator (C) | Base compartida del backend Leader (L) / Collaborator (C) | Subscriptions Leader (L) / Collaborator (C) | Landing Page Leader (L) / Collaborator (C) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1427,7 +1427,7 @@ Los aspectos del Sprint 4 son los bounded contexts con trabajo planificado en el
 
 #### 5.2.4.3. Sprint Backlog 4.
 
-El objetivo del Sprint 4 es que cada segmento pueda hacer con FleetSafe lo que necesita de principio a fin. El alcance registrado en el tablero comprende 14 historias, que suman 55 Story Points, desglosadas en 21 tareas por producto. Las tareas se identifican en el informe de T01 a T21 según su orden en la lista *To-do*.
+El objetivo del Sprint 4 es que cada segmento pueda hacer con FleetSafe lo que necesita de principio a fin. El alcance registrado en el tablero comprende 14 historias, que suman 55 Story Points, desglosadas en 21 tareas por producto. Las tareas se identifican en el informe de T01 a T21 según su orden de planificación. El estado y la persona asignada corresponden al tablero al 2026-11-30.
 
 Tablero del Sprint 4: https://trello.com/b/OUVEdBp3
 
@@ -1435,8 +1435,8 @@ Tablero del Sprint 4: https://trello.com/b/OUVEdBp3
 
 | Sprint # | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status (To-do / In-Process / To-Review / Done) |
 |---|---|---|---|---|---|---:|---|---|
-| Sprint 4 | US26 | Reevaluar vehículo tras acción correctiva | T01 | Reevaluar vehículo tras acción correctiva — Backend | Permitir que el supervisor pida reevaluar un vehículo no habilitado cuando la acción correctiva o la reparación de su incidencia ya está completada. Recalcular el estado operativo con las reglas vigentes y guardarlo como una nueva evaluación, sin borrar la anterior. Rechazar la reevaluación si la incidencia sigue abierta, con su mensaje en inglés y español. Solo supervisor y administrador. Prueba de integración del flujo. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US26 | Reevaluar vehículo tras acción correctiva | T02 | Reevaluar vehículo tras acción correctiva — Web App | Botón "Reevaluar" en el detalle del vehículo o de la incidencia, visible solo cuando la acción correctiva o la reparación está completada. Mostrar el nuevo estado (habilitado, observado o no habilitado) y el motivo si sigue sin habilitar. Mostrar el mensaje traducido cuando el backend rechaza la reevaluación. | [Completar] | Por asignar | To-do |
+| Sprint 4 | US26 | Reevaluar vehículo tras acción correctiva | T01 | Reevaluar vehículo tras acción correctiva — Backend | Permitir que el supervisor pida reevaluar un vehículo no habilitado cuando la acción correctiva o la reparación de su incidencia ya está completada. Recalcular el estado operativo con las reglas vigentes y guardarlo como una nueva evaluación, sin borrar la anterior. Rechazar la reevaluación si la incidencia sigue abierta, con su mensaje en inglés y español. Solo supervisor y administrador. Prueba de integración del flujo. | [Completar] | Diaz Vargas, Fernanda | In-Process |
+| Sprint 4 | US26 | Reevaluar vehículo tras acción correctiva | T02 | Reevaluar vehículo tras acción correctiva — Web App | Botón "Reevaluar" en el detalle del vehículo o de la incidencia, visible solo cuando la acción correctiva o la reparación está completada. Mostrar el nuevo estado (habilitado, observado o no habilitado) y el motivo si sigue sin habilitar. Mostrar el mensaje traducido cuando el backend rechaza la reevaluación. | [Completar] | Diaz Vargas, Fernanda | In-Process |
 | Sprint 4 | US29 | Actualizar estado de incidencia | T03 | Actualizar estado de incidencia — Backend | El backend ya permite cambiar el estado de una incidencia: verificar que solo acepte las transiciones válidas (registrada → en revisión → resuelta) y que responda con mensaje traducido cuando no. Registrar quién y cuándo cambió el estado, para el historial (US31). Completar la prueba de integración con un cambio inválido. | [Completar] | Por asignar | To-do |
 | Sprint 4 | US29 | Actualizar estado de incidencia | T04 | Actualizar estado de incidencia — Web App | En el detalle de la incidencia, ofrecer solo las acciones permitidas según su estado actual (pasar a revisión, resolver). Actualizar la pantalla con el nuevo estado sin recargar y mostrar el error traducido si el cambio no se permite. | [Completar] | Por asignar | To-do |
 | Sprint 4 | US31 | Consultar historial de incidencias por vehículo | T05 | Consultar historial de incidencias por vehículo — Backend | Consultar todas las incidencias de un vehículo, de la más reciente a la más antigua, con su estado, severidad, acciones correctivas y reparaciones. Revisar si la consulta por vehículo ya existe y completarla si falta información. | [Completar] | Por asignar | To-do |
@@ -1448,32 +1448,42 @@ Tablero del Sprint 4: https://trello.com/b/OUVEdBp3
 | Sprint 4 | US37 | Consultar historial de estados de vehículo | T11 | Consultar historial de estados de vehículo — Backend | Guardar cada cambio de estado operativo de un vehículo (evaluación, reevaluación o levantamiento de bloqueo) con su fecha, el estado anterior, el nuevo y el motivo. Consultar ese historial por vehículo, del más reciente al más antiguo. | [Completar] | Por asignar | To-do |
 | Sprint 4 | US37 | Consultar historial de estados de vehículo | T12 | Consultar historial de estados de vehículo — Web App | Línea de tiempo de estados en el detalle del vehículo: fecha, estado, motivo y quién lo originó (inspección, reevaluación o levantamiento de bloqueo). | [Completar] | Por asignar | To-do |
 | Sprint 4 | US45 | API de historial y reportes | T13 | API de historial y reportes — Backend | Documentar en OpenAPI las consultas de historial y el reporte de flota de US31, US35, US36 y US37. Restringir cada consulta por rol y responder con mensajes traducidos. Prueba de integración de cada consulta, incluido un rol sin permiso. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US46 | Comparar planes de suscripción | T14 | Comparar planes de suscripción — Landing Page | Convertir la sección de planes en una comparación clara de Free, Premium y Enterprise: qué incluye cada uno y para qué tamaño de flota. Botón de acción por plan: Free y Premium llevan a la Web App; Enterprise abre el contacto con ventas (US47). Textos en inglés y español, y atributos ARIA. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US47 | Contactar a ventas desde el plan Enterprise | T15 | Contactar a ventas desde el plan Enterprise — Landing Page | Formulario "Contactar ventas" (nombre, empresa, correo, tamaño de flota y mensaje) que se abre desde el plan Enterprise. Validar los campos antes de enviar y confirmar al visitante que su solicitud llegó. Definir a dónde llega la solicitud: un servicio de formularios externo o el backend. Textos en inglés y español, y atributos ARIA. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US48 | Suscribir la empresa a un plan | T16 | Suscribir la empresa a un plan — Web App | Pantalla "Planes" para el administrador, con los tres planes y el botón para suscribirse. Confirmación antes de suscribir y mensaje de éxito o de error traducido. Si se elige una pasarela de pago como integración externa, el pago en modo prueba va en este flujo. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US49 | Consultar la suscripción actual | T17 | Consultar la suscripción actual — Web App | Sección "Mi suscripción" para el administrador: plan actual, estado y fecha de renovación. Acceso desde ahí a cambiar de plan (pantalla de US48). | [Completar] | Por asignar | To-do |
-| Sprint 4 | US50 | API de suscripciones | T18 | API de suscripciones — Backend | Crear el bounded context Subscriptions con sus capas, siguiendo la base compartida. Catálogo de planes (Free, Premium y Enterprise) con lo que incluye cada uno. Suscribir la empresa a un plan, con estado (activa, cancelada) y fechas de inicio y renovación. Consultar la suscripción actual de la empresa. Solo el administrador de la empresa suscribe. Mensajes en inglés y español, OpenAPI y prueba de integración. | [Completar] | Por asignar | To-do |
+| Sprint 4 | US46 | Comparar planes de suscripción | T14 | Comparar planes de suscripción — Landing Page | Convertir la sección de planes en una comparación clara de Free, Premium y Enterprise: qué incluye cada uno y para qué tamaño de flota. Botón de acción por plan: Free y Premium llevan a la Web App; Enterprise abre el contacto con ventas (US47). Textos en inglés y español, y atributos ARIA. | [Completar] | Por asignar | To-Review |
+| Sprint 4 | US47 | Contactar a ventas desde el plan Enterprise | T15 | Contactar a ventas desde el plan Enterprise — Landing Page | Formulario "Contactar ventas" (nombre, empresa, correo, tamaño de flota y mensaje) que se abre desde el plan Enterprise. Validar los campos antes de enviar y confirmar al visitante que su solicitud llegó. Definir a dónde llega la solicitud: un servicio de formularios externo o el backend. Textos en inglés y español, y atributos ARIA. | [Completar] | Por asignar | To-Review |
+| Sprint 4 | US48 | Suscribir la empresa a un plan | T16 | Suscribir la empresa a un plan — Web App | Pantalla "Planes" para el administrador, con los tres planes y el botón para suscribirse. Confirmación antes de suscribir y mensaje de éxito o de error traducido. Si se elige una pasarela de pago como integración externa, el pago en modo prueba va en este flujo. | [Completar] | Romero Veliz, Matthias | To-Review |
+| Sprint 4 | US49 | Consultar la suscripción actual | T17 | Consultar la suscripción actual — Web App | Sección "Mi suscripción" para el administrador: plan actual, estado y fecha de renovación. Acceso desde ahí a cambiar de plan (pantalla de US48). | [Completar] | Romero Veliz, Matthias | To-Review |
+| Sprint 4 | US50 | API de suscripciones | T18 | API de suscripciones — Backend | Crear el bounded context Subscriptions con sus capas, siguiendo la base compartida. Catálogo de planes (Free, Premium y Enterprise) con lo que incluye cada uno. Suscribir la empresa a un plan, con estado (activa, cancelada) y fechas de inicio y renovación. Consultar la suscripción actual de la empresa. Solo el administrador de la empresa suscribe. Mensajes en inglés y español, OpenAPI y prueba de integración. | [Completar] | Romero Veliz, Matthias | Done |
 | Sprint 4 | US51 | Panel de estado de la flota (dashboard) | T19 | Panel de estado de la flota (dashboard) — Backend | Entregar en una sola consulta el resumen que muestra el panel: vehículos habilitados, observados, no habilitados y sin inspeccionar; incidencias abiertas; documentos por vencer. Calcularlo en el backend con los datos de cada contexto a través de sus fachadas, en vez de que la Web App junte varias consultas. El resumen muestra solo los datos de la empresa del usuario. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US51 | Panel de estado de la flota (dashboard) | T20 | Panel de estado de la flota (dashboard) — Web App | Pantalla de inicio con tarjetas de totales por estado, la lista de incidencias abiertas y los documentos por vencer. Cada tarjeta lleva a la lista filtrada correspondiente. Tomar como base el dashboard del PR #81 y conectarlo al resumen del backend. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US52 | Homologar el diseño de la Web App con el website | T21 | Homologar el diseño de la Web App con el website — Web App | Llevar a la Web App la paleta de colores, la tipografía y el logo del website. Unificar botones, tarjetas y encabezados con el estilo del website, manteniendo Angular Material. Revisar el contraste (WCAG AA) después del cambio. | [Completar] | Por asignar | To-do |
+| Sprint 4 | US51 | Panel de estado de la flota (dashboard) | T20 | Panel de estado de la flota (dashboard) — Web App | Pantalla de inicio con tarjetas de totales por estado, la lista de incidencias abiertas y los documentos por vencer. Cada tarjeta lleva a la lista filtrada correspondiente. Tomar como base el dashboard del PR #81 y conectarlo al resumen del backend. | [Completar] | Por asignar | To-Review |
+| Sprint 4 | US52 | Homologar el diseño de la Web App con el website | T21 | Homologar el diseño de la Web App con el website — Web App | Llevar a la Web App la paleta de colores, la tipografía y el logo del website. Unificar botones, tarjetas y encabezados con el estilo del website, manteniendo Angular Material. Revisar el contraste (WCAG AA) después del cambio. | [Completar] | Palacin Lazo, Gerardo | To-Review |
 
-El tablero registra además las siguientes tareas de diagnóstico y corrección en su lista *Tareas*, sin horas, Story Points ni estado del flujo de trabajo. La integración con un servicio externo desde la Web Application figura en la misma lista, con el servicio por decidir.
+El tablero registra además las siguientes tareas de diagnóstico y corrección, sin horas ni Story Points. La integración con un servicio externo desde la Web Application figura como una tarea aparte, en estado *In-Process* y con el servicio por decidir. En la columna *Estado*, *Pendiente* indica que la tarjeta continúa en la lista *Tareas*.
 
-| Tarjeta | Título | Descripción |
-|---|---|---|
-| T-D1 | Diagnosticar los flujos de punta a punta por rol | Recorrer en producción los flujos del administrador, el supervisor y el conductor, y registrar cada falla encontrada (pantalla, pasos, mensaje y respuesta del backend). Cada falla se convierte en una tarea de corrección. |
-| T-F1 | Inspección en curso: mostrar el mensaje y permitir continuarla | Al iniciar una inspección de un vehículo que ya tiene una en curso, el backend responde 409 (inspection.error.vehicle-has-ongoing-inspection) y la Web App muestra "Failed to create entity: 409". Debe mostrar el mensaje traducido y abrir la inspección existente. Pre-Operational Inspection · Web Application |
-| T-F2 | Exigir la observación de los ítems observados o en falla | Un resultado OBSERVED o FAIL sin observación impide completar la inspección (inspection.complete.error.missing-observation) y la Web App no lo indica. Debe pedir la observación antes de enviar y mostrar el error traducido. Pre-Operational Inspection · Web Application |
-| T-F3 | Publicar el backend 0.4.0 junto con la Web App | El backend 0.4.0 tiene las rutas cortas que ya usa develop de la Web App; producción sigue con el backend 0.3.0 y la Web App de main con las rutas viejas. Publicar las dos versiones a la vez para no romper Incident. |
-| T-F4 | Integrar conductores y asignaciones (US16) | La US16 está implementada en las ramas feature/fleet-fixes (backend) y feature/fleet-driver-assignments (Web App) sin PR ni integración a develop. Abrir los PR, revisarlos e integrarlos. Fleet Management |
-| T-F5 | Backend dormido en producción | El backend en Azure Container Apps tiene 0 réplicas mínimas: la primera petición después de una pausa tarda unos 30 segundos y falla con 503. Decidir réplica mínima 1 para la presentación y volver a 0 después. |
-| T-F6 | Rutas inexistentes devuelven 500 en vez de 404 | El GlobalExceptionHandler trata una ruta que no existe como error inesperado (500). Debe responder 404. Shared |
+| Tarjeta | Título | Descripción | Estado |
+|---|---|---|---|
+| T-D1 | Diagnosticar los flujos de punta a punta por rol | Recorrer en producción los flujos del administrador, el supervisor y el conductor, y registrar cada falla encontrada (pantalla, pasos, mensaje y respuesta del backend). Cada falla se convierte en una tarea de corrección. | In-Process |
+| T-F1 | Inspección en curso: mostrar el mensaje y permitir continuarla | Al iniciar una inspección de un vehículo que ya tiene una en curso, el backend responde 409 (inspection.error.vehicle-has-ongoing-inspection) y la Web App muestra "Failed to create entity: 409". Debe mostrar el mensaje traducido y abrir la inspección existente. Pre-Operational Inspection · Web Application | In-Process |
+| T-F2 | Exigir la observación de los ítems observados o en falla | Un resultado OBSERVED o FAIL sin observación impide completar la inspección (inspection.complete.error.missing-observation) y la Web App no lo indica. Debe pedir la observación antes de enviar y mostrar el error traducido. Pre-Operational Inspection · Web Application | Pendiente |
+| T-F3 | Publicar el backend 0.4.0 junto con la Web App | El backend 0.4.0 tiene las rutas cortas que ya usa develop de la Web App; producción sigue con el backend 0.3.0 y la Web App de main con las rutas viejas. Publicar las dos versiones a la vez para no romper Incident. | Pendiente |
+| T-F4 | Integrar conductores y asignaciones (US16) | La US16 está implementada en las ramas feature/fleet-fixes (backend) y feature/fleet-driver-assignments (Web App) sin PR ni integración a develop. Abrir los PR, revisarlos e integrarlos. Fleet Management | Done |
+| T-F5 | Backend dormido en producción | El backend en Azure Container Apps tiene 0 réplicas mínimas: la primera petición después de una pausa tarda unos 30 segundos y falla con 503. Decidir réplica mínima 1 para la presentación y volver a 0 después. | Pendiente |
+| T-F6 | Rutas inexistentes devuelven 500 en vez de 404 | El GlobalExceptionHandler trata una ruta que no existe como error inesperado (500). Debe responder 404. Shared | Pendiente |
+
+La tarea de US47 figura en revisión, pero a la fecha de esta documentación el formulario de contacto no tiene configurado el destino de las solicitudes, por lo que todavía no las envía.
 
 <a id="5244-development-evidence-for-sprint-review-4"></a>
 
 #### 5.2.4.4. Development Evidence for Sprint Review.
 
-[Completar: resumen de lo implementado en cada producto.]
+La siguiente síntesis se obtiene de la revisión del código de la rama `develop` de cada repositorio al 2026-12-01. No todo lo integrado en `develop` se encuentra publicado.
+
+| Producto | Integrado en `develop` | Pendiente |
+|---|---|---|
+| Backend RESTful API | Bounded context Subscriptions (planes, suscripción, consulta y cancelación); conductores y asignaciones de vehículos; actualización de la condición del vehículo en Fleet Management cuando Evaluation and Authorization la cambia, también al levantar un bloqueo. | Reevaluación (US26), historiales y reporte de flota, y consulta de resumen para el panel (US51). |
+| Web Application | Pantallas de suscripción y de planes; conductores y asignaciones sobre el backend; botón para levantar el bloqueo de un vehículo; recarga de los datos de Fleet Management al abrir sus pantallas. | Reevaluación (US26) y vistas de historial y reportes. En el historial de inspecciones de un vehículo puede mostrarse "Conductor desconocido", y el formulario de documentos admite 80 caracteres en el número, mientras que el backend admite 60. |
+| Landing Page | Sección de planes y página de contacto con ventas, en inglés y español. | Configurar el destino del formulario; el plan Premium aún muestra *Coming soon* y los botones de Free y Premium llevan a la sección de demostración, no a la Web Application. |
+
+La tabla siguiente registra los commits del Sprint.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
 |---|---|---|---|---|---|
@@ -1483,9 +1493,30 @@ El tablero registra además las siguientes tareas de diagnóstico y corrección 
 
 #### 5.2.4.5. Execution Evidence for Sprint Review.
 
-[Completar: qué puede hacer cada segmento al cierre del Sprint 4, con la dirección y versión de la aplicación.]
+Con lo integrado en `develop`, cada rol puede realizar lo siguiente:
 
-[Completar: capturas de las vistas, con una explicación de cada flujo.]
+- **Administrador:** comparar los planes según la cantidad de vehículos, suscribir a la empresa a Free o Premium, consultar la suscripción vigente y cancelarla. No hay un cobro en línea: la versión actual no integra una pasarela de pago.
+- **Supervisor de flota:** registrar conductores y asignarles vehículos; consultar el estado operativo de los vehículos y levantar el bloqueo de un vehículo no habilitado, indicando la justificación.
+- **Conductor:** realizar la inspección del vehículo que tiene asignado y continuar una inspección que quedó en curso.
+- **Visitante:** revisar los planes en el Landing Page y abrir el formulario de contacto con ventas, que todavía no envía las solicitudes.
+
+**Verificación en entorno local.** El 2026-11-30 se comprobó en un entorno local, con una base de datos de prueba, el recorrido que conecta tres bounded contexts:
+
+1. El conductor completó una inspección con la falla de un elemento de seguridad y el vehículo quedó no habilitado.
+2. Fleet Management mostró el mismo estado y, al finalizar la asignación anterior, la Web Application rechazó asignar de nuevo el vehículo.
+3. El supervisor levantó el bloqueo desde el tablero de estado, indicando la justificación, y el vehículo pasó a habilitado. Fleet Management mostró el cambio después de recargar la página; la recarga automática al abrir sus pantallas se incorporó después y se comprobó con la modificación de un dato del vehículo.
+
+Esta verificación no reemplaza la evidencia en el entorno publicado. Queda por confirmar en el equipo la regla de rehabilitación: según la revisión del código (sin haberlo probado), un conductor que conserve asignado un vehículo no habilitado podría habilitarlo con una nueva inspección aprobada, sin revisión del supervisor.
+
+[Completar: dirección y versión de la aplicación publicada.]
+
+[Completar: captura de Mi suscripción y de Planes (administrador), con su explicación.]
+
+[Completar: captura del tablero de estado con el botón para levantar el bloqueo y del diálogo de justificación (supervisor), con su explicación.]
+
+[Completar: capturas de conductores y asignaciones, y de la inspección en curso, con su explicación.]
+
+[Completar: capturas de los planes y del contacto con ventas en el Landing Page.]
 
 [Completar: enlace del video de navegación.]
 
@@ -1493,13 +1524,51 @@ El tablero registra además las siguientes tareas de diagnóstico y corrección 
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review.
 
-[Completar: servicios agregados o modificados, y enlaces a la documentación y al contrato OpenAPI.]
+En el Sprint 4 el Backend RESTful API incorpora el bounded context Subscriptions y los servicios de conductores y asignaciones. La documentación OpenAPI se genera con Springdoc y se consulta con Swagger UI; el contrato se mantiene en la carpeta `openapi` del repositorio, que incluye el archivo `subscriptions.yaml`.
+
+- Contrato: https://github.com/1ASI0729-2620-16692-BitMeisters/fleet-safe-web-services/blob/develop/openapi/openapi.yaml
+
+Todas las rutas cuelgan de `/api/v1` y las siguientes exigen el token de acceso en la cabecera `Authorization: Bearer <token>`.
+
+**Servicios agregados**
 
 | Endpoint | Acciones implementadas | Verbo HTTP | Sintaxis de llamada | Parámetros | Response |
 |---|---|---|---|---|---|
-| [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
+| `/plans` | Consultar el catálogo de planes | GET | `GET /api/v1/plans` | — | `200` con cada plan: `code`, `monthlyPricePerVehicle`, `currency`, `maxVehicles`, `selfService` y `features`. |
+| `/subscriptions` | Suscribir la empresa a un plan | POST | `POST /api/v1/subscriptions` | Cuerpo: `planCode`, `vehicles` (mínimo 1) | `201` con la suscripción; `400` datos no válidos; `403` rol sin permiso; `409` misma suscripción ya activa; `422` el plan no cubre esa cantidad o se acuerda con ventas. Solo `ADMINISTRATOR`. |
+| `/subscriptions/current` | Consultar la suscripción vigente | GET | `GET /api/v1/subscriptions/current` | — | `200` con `planCode`, `vehicles`, `monthlyTotal`, `status` y fechas; `404` si no hay una suscripción activa. |
+| `/subscriptions/{id}` | Cancelar una suscripción | PATCH | `PATCH /api/v1/subscriptions/{id}` | `id`; cuerpo: `status` = `CANCELLED` | `200` con la suscripción cancelada; `400`; `403`; `404` no existe en la empresa; `409` ya cancelada. Solo `ADMINISTRATOR`. |
+| `/drivers` | Registrar un conductor | POST | `POST /api/v1/drivers` | Cuerpo: `userId`, `licenseNumber` (máximo 20), `licenseExpirationDate` | `201` con el conductor; `400`; `409` la cuenta ya es de un conductor; `422` la cuenta no existe. Supervisor y administrador. |
+| `/drivers` | Consultar los conductores de la empresa | GET | `GET /api/v1/drivers` | — | `200` con los conductores. Supervisor y administrador. |
+| `/drivers/me/vehicle-assignment` | Consultar la asignación activa del conductor | GET | `GET /api/v1/drivers/me/vehicle-assignment` | — | `200` con la asignación y su vehículo; `404` sin vehículo asignado. Solo `DRIVER`. |
+| `/vehicle-assignments` | Asignar un vehículo a un conductor | POST | `POST /api/v1/vehicle-assignments` | Cuerpo: `vehicleId`, `driverId` | `201` con la asignación; `400`; `409` vehículo o conductor ya asignado; `422` no existe, vehículo no habilitado o licencia vencida. Supervisor y administrador. |
+| `/vehicle-assignments` | Consultar las asignaciones | GET | `GET /api/v1/vehicle-assignments?active=true` | Opcional: `active` | `200` con las asignaciones, de la más reciente a la más antigua. Supervisor y administrador. |
+| `/vehicle-assignments/{id}/close` | Finalizar una asignación | POST | `POST /api/v1/vehicle-assignments/{id}/close` | `id` | `200` con la asignación cerrada; `404`; `409` ya cerrada. Supervisor y administrador. |
 
-[Completar: capturas de las pruebas en la documentación y commits relacionados.]
+**Rutas que difieren de las documentadas en el Sprint 3.** Al contrastar la tabla de la sección 5.2.3.6 con el código de la rama `develop` al 2026-12-01, las siguientes rutas figuran allí con otra forma. La ruta vigente es la de la segunda columna, que es la que publica Swagger UI. Los commits `refactor(incident)`, `refactor(inspection)` y `refactor(evaluation)` del 2026-11-12 y 2026-11-13 renombraron rutas de esos tres bounded contexts como recursos, por lo que la tabla del Sprint 3 quedó desactualizada.
+
+| Ruta documentada en el Sprint 3 | Ruta actual en `develop` |
+|---|---|
+| `GET /documents/expiring` | `GET /documents?expiresWithinDays=` |
+| `POST /vehicles/{id}/documents/{documentId}/file` | `POST /documents/{id}/files` |
+| `GET /operational-authorizations/current` | `GET /operational-statuses` |
+| `GET /vehicles/{id}/status` | `GET /operational-statuses/{vehicleId}` |
+| `GET /vehicles/{id}/authorizations` | `GET /authorizations?vehicleId=` |
+| `POST /vehicles/{id}/block-lifts` | `POST /block-lifts` (cuerpo: `vehicleId`, `reason`) |
+| `GET /operational-authorizations/overrides` | `GET /block-lifts` |
+| `POST /evaluation-rules/{id}/deactivation` | `PATCH /evaluation-rules/{id}` |
+| `POST /inspections/{id}/evaluate` | `POST /evaluations` |
+| `GET /incidents/vehicle/{id}` y `GET /incidents/status/REGISTERED` | `GET /incidents?vehicleId=&status=` |
+| `PATCH /incidents/{id}/resolve` | `PATCH /incidents/{id}` |
+| `PATCH /incidents/{id}/repairs/{repairId}/complete` | `PATCH /incidents/{id}/repairs/{repairId}` |
+| `POST /incidents/{id}/corrective-actions/{actionId}/evidence` | `POST /incidents/{id}/evidences?correctiveActionId=` |
+| `POST /inspection-items/{id}/deactivation` | `PATCH /inspection-items/{id}` |
+| `POST /inspections/{id}/results/{resultId}/observations` | `POST /inspections/{id}/observations` |
+| `POST /inspections/{id}/results/{resultId}/observations/{observationId}/evidences` | `POST /inspections/{id}/evidences` |
+
+[Completar: capturas de Swagger UI con las pruebas de Subscriptions, conductores y asignaciones, sin mostrar tokens ni contraseñas.]
+
+[Completar: commits relacionados con la documentación de los servicios.]
 
 <a id="5247-software-deployment-evidence-for-sprint-review-4"></a>
 
@@ -1509,9 +1578,9 @@ El tablero registra además las siguientes tareas de diagnóstico y corrección 
 
 | Producto | Repositorio | Plataforma | Estado | URL |
 |---|---|---|---|---|
-| Landing Page | [Completar] | [Completar] | [Completar] | [Completar] |
-| Frontend Web Application | [Completar] | [Completar] | [Completar] | [Completar] |
-| Backend RESTful API | [Completar] | [Completar] | [Completar] | [Completar] |
+| Landing Page | `fleet-safe-website` | GitHub Pages | [Completar] | [Completar] |
+| Frontend Web Application | `fleet-safe-web-application` | GitHub Pages | [Completar] | [Completar] |
+| Backend RESTful API | `fleet-safe-web-services` | Azure Container Apps | [Completar] | [Completar] |
 
 [Completar: pasos del despliegue, con capturas y su explicación.]
 
@@ -1526,6 +1595,9 @@ El tablero registra además las siguientes tareas de diagnóstico y corrección 
 | Espino Flores, Alejandro | CafecitoSKR | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 | Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 | Palacin Lazo, Gerardo Valentin | GeraldP03 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
+| Diaz Vargas, Fernanda Ysabella | Fern9901 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
+| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
+| Valladolid Jimenez, Arturo Fernando | artuvall | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 
 [Completar: aporte concreto de cada integrante y con quién coordinó.]
 
