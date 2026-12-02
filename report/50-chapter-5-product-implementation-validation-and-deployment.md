@@ -1416,12 +1416,12 @@ Los aspectos del Sprint 4 son los bounded contexts con trabajo planificado en el
 
 | Team Member (Last Name, First Name) | GitHub Username | Identity and Access Leader (L) / Collaborator (C) | Evaluation and Authorization Leader (L) / Collaborator (C) | Pre-Operational Inspection Leader (L) / Collaborator (C) | Incident Management Leader (L) / Collaborator (C) | Fleet Management Leader (L) / Collaborator (C) | Vehicle Documentation Leader (L) / Collaborator (C) | Base compartida del backend Leader (L) / Collaborator (C) | Subscriptions Leader (L) / Collaborator (C) | Landing Page Leader (L) / Collaborator (C) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Espino Flores, Alejandro | CafecitoSKR | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Palacin Lazo, Gerardo Valentin | GeraldP03 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Diaz Vargas, Fernanda Ysabella | Fern9901 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Valladolid Jimenez, Arturo Fernando | artuvall | — | C | L | — | C | — | — | — | — |
+| Espino Flores, Alejandro | CafecitoSKR | L | L | L | - | - | - | C | - | C |
+| Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | C | C| C | L | - | - | C | - | C |
+| Palacin Lazo, Gerardo Valentin | GeraldP03 | - | - | C | C | L | C| L| - | C|
+| Diaz Vargas, Fernanda Ysabella | Fern9901 | - | - | - | C | - | - | -| C| - |
+| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | - | L | - | C | - | - | - | L | - |
+| Valladolid Jimenez, Arturo Fernando | artuvall | — | C | L | — | C | — | — | - | — |
 
 <a id="5243-sprint-backlog-4"></a>
 
