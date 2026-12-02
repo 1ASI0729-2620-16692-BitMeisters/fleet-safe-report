@@ -1633,7 +1633,7 @@ Todas las rutas cuelgan de `/api/v1` y las siguientes exigen el token de acceso 
 | Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 | Palacin Lazo, Gerardo Valentin | GeraldP03 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 | Diaz Vargas, Fernanda Ysabella | Fern9901 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
+| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | 10 | 8 | 3 | 5 | Bounded context Subscriptions: API de planes y suscripciones (US50) en el backend, pantallas de planes y de suscripción actual (US48 y US49) en la Web Application, y precios de los planes con enlace a la pantalla de planes en el Landing Page (contribución a US46) |
 | Valladolid Jimenez, Arturo Fernando | artuvall | 7 | 7 | — | 4 | Historial de inspecciones de un vehículo (US35) en el backend y en la Web Application |
 
 [Completar: aporte concreto de cada integrante y con quién coordinó.]
