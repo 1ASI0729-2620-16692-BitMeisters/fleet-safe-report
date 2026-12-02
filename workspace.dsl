@@ -3,13 +3,13 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
     model {
 
         !impliedRelationships false
-        administrator = person "Administrator" "Manages users, roles, inspection item catalogs and evaluation rules for the company."
+        administrator = person "Administrator" "Manages users, roles, inspection item catalogs, evaluation rules and the subscription of the company."
         supervisor = person "Fleet Supervisor" "Supervises vehicle condition, manages incidents and authorizes exceptions over blocked vehicles."
         driver = person "Driver" "Performs the pre-operational inspection of the assigned vehicle before starting an operation."
         visitor = person "Visitor" "Prospective customer who evaluates FleetSafe before creating an account."
 
-        emailSystem = softwareSystem "Email System" "External service used to notify supervisors about blocked vehicles, open incidents and expiring documents." "External"
-        storageService = softwareSystem "Storage Service" "External object storage service used to keep the photographic evidence attached to an observation." "External"
+        emailSystem = softwareSystem "Email System" "External email service (Resend) used to notify a person that their account was opened." "External"
+        storageService = softwareSystem "Storage Service" "External object storage service (Azure Blob Storage) used to keep inspection photos, corrective action evidence and vehicle document files." "External"
 
         fleetsafe = softwareSystem "FleetSafe" "Registers pre-operational inspections, evaluates their results against the rules defined by the company and determines whether a vehicle is authorized to operate." {
 
@@ -19,6 +19,7 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
                 landingSegmentCta = component "Segment Call to Action" "Directs each target segment to the view of the web application that corresponds to its role." "HTML, JavaScript"
                 landingLegal = component "Legal Pages" "Presents the terms and conditions and the privacy policy, linked from the footer." "HTML, CSS"
                 landingI18n = component "Language Switcher" "Switches the content between en_US and es_419 and sets the corresponding language attribute." "JavaScript"
+                landingSales = component "Sales Contact Form" "Collects and validates a sales request from the Enterprise plan. Its destination is not configured yet." "HTML, JavaScript"
             }
 
             webApplicationStatic = container "Web Application Static Content" "Serves the HTML, CSS and JavaScript files produced by the build of the single-page application." "Angular build - GitHub Pages" "Static Content"
@@ -30,6 +31,7 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
                 webDocumentation = component "Documentation Feature" "Presents the documents of each vehicle and their expiration status." "Angular Feature Module"
                 webAuthorization = component "Authorization Feature" "Presents the operational condition of each vehicle and allows the supervisor to register the lifting of a block." "Angular Feature Module"
                 webIncident = component "Incident Feature" "Presents the incidents of the fleet, their corrective actions, their repairs and their follow-ups." "Angular Feature Module"
+                webSubscriptions = component "Subscriptions Feature" "Presents the plans and the current subscription of the company to its administrator, and allows subscribing and cancelling." "Angular Feature Module"
                 webApiClient = component "API Client" "Centralizes the requests to the backend RESTful API." "Angular HttpClient"
                 webAuthInterceptor = component "Authentication Interceptor" "Attaches the authentication token to every outgoing request and handles expired sessions." "Angular HTTP Interceptor"
                 webRoleGuard = component "Role Guard" "Restricts access to each route according to the role of the authenticated user." "Angular Route Guard"
@@ -47,7 +49,7 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
 
                 group "Fleet Management" {
                     fleetController = component "Fleet Controller" "Exposes the endpoints for companies, fleets, vehicles, drivers and vehicle assignments." "Spring REST Controller"
-                    fleetService = component "Fleet Service" "Manages the assets of the fleet and keeps the current status of each vehicle synchronized with its latest operational authorization." "Spring Service"
+                    fleetService = component "Fleet Service" "Manages the assets of the fleet and updates the status of each vehicle when Evaluation publishes a change." "Spring Service"
                     fleetRepository = component "Fleet Repository" "Persists and retrieves companies, fleets, vehicles, drivers and assignments." "Spring Data JPA"
                 }
 
@@ -68,7 +70,7 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
                 group "Evaluation and Authorization" {
                     evaluationController = component "Evaluation Controller" "Exposes the endpoints for the evaluation rules, the evaluations performed and the operational authorizations." "Spring REST Controller"
                     evaluationEngine = component "Evaluation Engine" "Applies the active rules to the results of a completed inspection and determines the resulting condition from the most restrictive impact obtained." "Spring Service"
-                    authorizationService = component "Authorization Service" "Registers the operational authorization produced by an evaluation and the lifting of a block, requiring its reason and the user responsible for it." "Spring Service"
+                    authorizationService = component "Authorization Service" "Registers the operational authorization produced by an evaluation and the lifting of a block, requiring its reason and the user responsible for it, and publishes the resulting status." "Spring Service"
                     evaluationRepository = component "Evaluation Repository" "Persists and retrieves rules, evaluations, evaluation details and operational authorizations." "Spring Data JPA"
                 }
 
@@ -78,15 +80,22 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
                     incidentRepository = component "Incident Repository" "Persists and retrieves incident types, incidents, corrective actions, repairs and follow-ups." "Spring Data JPA"
                 }
 
+                group "Subscriptions" {
+                    subscriptionController = component "Subscription Controller" "Exposes the endpoints for the plans and the subscription of the company." "Spring REST Controller"
+                    subscriptionService = component "Subscription Service" "Subscribes the company to a self-service plan, replaces or cancels its subscription and answers the current one." "Spring Service"
+                    planCatalog = component "Plan Catalog" "Defines the Free, Premium and Enterprise plans, their price per vehicle, their vehicle limit and their features." "Java"
+                    subscriptionRepository = component "Subscription Repository" "Persists and retrieves the subscriptions." "Spring Data JPA"
+                }
+
                 group "Shared" {
                     securityFilter = component "Security Filter" "Verifies the authentication token of every request and resolves the permissions of the role." "Spring Security Filter"
                     localizationService = component "Localization Service" "Resolves the messages returned by the API for en_US and es_419." "Spring MessageSource"
-                    storageClient = component "Storage Client" "Communicates with the external object storage service." "HTTP Client"
-                    emailClient = component "Email Client" "Communicates with the external email service." "SMTP Client"
+                    storageClient = component "Storage Client" "Communicates with the external object storage service." "Azure Blob Storage SDK"
+                    emailClient = component "Email Client" "Sends the account opening message through the external email service." "HTTP Client (Resend API)"
                 }
             }
 
-            database = container "FleetSafe Database" "Single database of the product. Stores users, fleet assets, documents, inspections, evaluations, authorizations and incidents." "PostgreSQL - Azure Database for PostgreSQL" "Database"
+            database = container "FleetSafe Database" "Single database of the product. Stores users, fleet assets, documents, inspections, evaluations, authorizations, incidents and subscriptions." "PostgreSQL - Azure Database for PostgreSQL" "Database"
         }
 
         visitor -> website "Visits to evaluate the value proposition" "HTTPS"
@@ -106,8 +115,10 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
         landingI18n -> landingNavigation "Switches the language of"
         landingI18n -> landingContent "Switches the language of"
         landingI18n -> landingLegal "Switches the language of"
+        landingContent -> landingSales "Opens from the Enterprise plan"
+        landingI18n -> landingSales "Switches the language of"
 
-        administrator -> singlePageApplication "Manages users, catalogs and evaluation rules using"
+        administrator -> singlePageApplication "Manages users, catalogs, evaluation rules and the subscription using"
         supervisor -> singlePageApplication "Supervises vehicles, manages incidents and authorizes exceptions using"
         driver -> singlePageApplication "Performs pre-operational inspections using"
 
@@ -120,6 +131,7 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
         supervisor -> webAuthorization "Consults the condition and lifts blocks"
         supervisor -> webIncident "Manages the incidents"
         administrator -> webFleet "Registers vehicles and drivers"
+        administrator -> webSubscriptions "Subscribes the company and consults its subscription"
 
         webAuth -> webApiClient "Requests the issuance of the token"
         webInspection -> webApiClient "Sends the inspection and its results"
@@ -127,12 +139,14 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
         webDocumentation -> webApiClient "Requests the documents of the vehicles"
         webAuthorization -> webApiClient "Requests the condition and registers the lifting of a block"
         webIncident -> webApiClient "Requests and registers incidents"
+        webSubscriptions -> webApiClient "Requests the plans and manages the subscription"
         webAuth -> webSharedUi "Uses"
         webInspection -> webSharedUi "Uses"
         webFleet -> webSharedUi "Uses"
         webDocumentation -> webSharedUi "Uses"
         webAuthorization -> webSharedUi "Uses"
         webIncident -> webSharedUi "Uses"
+        webSubscriptions -> webSharedUi "Uses"
         webInspection -> webI18n "Resolves the interface texts"
         webSharedUi -> webI18n "Resolves the interface texts"
         webRoleGuard -> webAuth "Consults the role of the session"
@@ -142,11 +156,11 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
 
         singlePageApplication -> webServices "Makes API calls to" "JSON/HTTPS"
         webServices -> database "Reads from and writes to" "JDBC"
-        webServices -> storageService "Stores and retrieves evidence" "HTTPS"
-        webServices -> emailSystem "Sends notifications" "SMTP"
-        fleetsafe -> emailSystem "Sends notifications" "SMTP"
-        fleetsafe -> storageService "Stores photographic evidence" "HTTPS"
-        administrator -> fleetsafe "Manages users, catalogs and evaluation rules" "HTTPS"
+        webServices -> storageService "Stores and retrieves files" "HTTPS"
+        webServices -> emailSystem "Sends account opening messages" "HTTPS"
+        fleetsafe -> emailSystem "Sends account opening messages" "HTTPS"
+        fleetsafe -> storageService "Stores photos and files" "HTTPS"
+        administrator -> fleetsafe "Manages users, catalogs, evaluation rules and the subscription" "HTTPS"
         supervisor -> fleetsafe "Supervises vehicles, manages incidents and authorizes exceptions" "HTTPS"
         driver -> fleetsafe "Performs pre-operational inspections" "HTTPS"
         visitor -> fleetsafe "Evaluates the value proposition" "HTTPS"
@@ -157,6 +171,7 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
         webAuthInterceptor -> inspectionController "Sends inspections and their results" "JSON/HTTPS"
         webAuthInterceptor -> evaluationController "Requests the condition and registers the lifting of a block" "JSON/HTTPS"
         webAuthInterceptor -> incidentController "Requests and registers incidents" "JSON/HTTPS"
+        webAuthInterceptor -> subscriptionController "Requests the plans and manages the subscription" "JSON/HTTPS"
 
         securityFilter -> identityController "Passes the authenticated request to"
         securityFilter -> fleetController "Passes the authenticated request to"
@@ -164,47 +179,50 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
         securityFilter -> inspectionController "Passes the authenticated request to"
         securityFilter -> evaluationController "Passes the authenticated request to"
         securityFilter -> incidentController "Passes the authenticated request to"
+        securityFilter -> subscriptionController "Passes the authenticated request to"
         securityFilter -> authenticationService "Verifies the token with"
 
         identityController -> authenticationService "Uses"
         identityController -> localizationService "Resolves the response messages with"
         authenticationService -> userRepository "Uses"
+        authenticationService -> emailClient "Requests the account opening message"
 
         fleetController -> fleetService "Uses"
         fleetController -> localizationService "Resolves the response messages with"
         fleetService -> fleetRepository "Uses"
-        fleetService -> userRepository "Verifies the existence of the user associated with the driver"
+        fleetService -> authenticationService "Consults the user of a driver through the facade of Identity and Access"
 
         documentController -> documentService "Uses"
         documentController -> localizationService "Resolves the response messages with"
         documentService -> documentRepository "Uses"
-        documentService -> fleetRepository "Verifies the existence of the vehicle"
         documentScheduler -> documentService "Requests the recalculation of the status"
-        documentScheduler -> emailClient "Requests the notification of the documents about to expire"
 
         inspectionController -> inspectionService "Uses"
         inspectionController -> localizationService "Resolves the response messages with"
         inspectionService -> inspectionRepository "Uses"
         inspectionService -> evidenceService "Registers the evidence with"
-        inspectionService -> fleetRepository "Resolves the vehicle assigned to the driver"
-        inspectionService -> evaluationEngine "Requests the evaluation of the completed inspection"
+        inspectionService -> evaluationEngine "Publishes the completed inspection as an integration event"
+        evaluationEngine -> inspectionService "Reads the results through the facade of Inspection"
         evidenceService -> storageClient "Uses"
 
         evaluationController -> evaluationEngine "Uses"
         evaluationController -> authorizationService "Uses"
         evaluationController -> localizationService "Resolves the response messages with"
         evaluationEngine -> evaluationRepository "Uses"
-        evaluationEngine -> inspectionRepository "Reads the results of the inspection"
         evaluationEngine -> authorizationService "Requests the registration of the resulting authorization"
         authorizationService -> evaluationRepository "Uses"
-        authorizationService -> fleetService "Requests the update of the current status of the vehicle"
-        authorizationService -> emailClient "Requests the notification of a blocked vehicle"
+        authorizationService -> fleetService "Publishes the change of operational status as an integration event"
 
         incidentController -> incidentService "Uses"
         incidentController -> localizationService "Resolves the response messages with"
         incidentService -> incidentRepository "Uses"
-        incidentService -> fleetRepository "Verifies the existence of the vehicle"
-        incidentService -> emailClient "Requests the notification of a critical incident"
+        incidentService -> authenticationService "Consults user names through the facade of Identity and Access"
+
+        subscriptionController -> subscriptionService "Uses"
+        subscriptionController -> planCatalog "Lists the plans through"
+        subscriptionController -> localizationService "Resolves the response messages with"
+        subscriptionService -> planCatalog "Validates the plan with"
+        subscriptionService -> subscriptionRepository "Uses"
 
         userRepository -> database "Reads and writes" "JDBC"
         fleetRepository -> database "Reads and writes" "JDBC"
@@ -212,9 +230,10 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
         inspectionRepository -> database "Reads and writes" "JDBC"
         evaluationRepository -> database "Reads and writes" "JDBC"
         incidentRepository -> database "Reads and writes" "JDBC"
+        subscriptionRepository -> database "Reads and writes" "JDBC"
 
-        storageClient -> storageService "Stores and retrieves evidence" "HTTPS"
-        emailClient -> emailSystem "Sends notifications" "SMTP"
+        storageClient -> storageService "Stores and retrieves files" "HTTPS"
+        emailClient -> emailSystem "Sends account opening messages" "HTTPS"
     }
 
     views {
