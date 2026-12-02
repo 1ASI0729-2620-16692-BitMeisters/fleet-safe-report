@@ -112,6 +112,15 @@ A continuación se presenta la ficha de cada integrante del equipo, indicando su
 
 ---
 
+| **Integrante** | Matthias Alonso Romero Veliz |
+|:---|:---|
+| **Código del Estudiante** | U20241B178 |
+| **Carrera** | Ingeniería de Software |
+| **Descripción** | Me interesa el desarrollo full stack y que las reglas del negocio se reflejen de forma coherente en cada capa de la solución. En FleetSafe asumí el bounded context de Subscriptions: implementé en el Backend RESTful API el catálogo de planes y la suscripción de la empresa, con sus reglas de límite de vehículos y sus pruebas automatizadas, construí en la Web Application las pantallas de planes y de suscripción actual, y conecté la Landing Page con ellas mostrando los precios acordados por el equipo. Aporto conocimientos en Java con Spring Boot, TypeScript con Angular y Angular Material, HTML, CSS y JavaScript, bases de datos relacionales con PostgreSQL, documentación de APIs con OpenAPI, y control de versiones con Git y GitFlow bajo Conventional Commits. Procuro que un mismo dato, como el precio de un plan, sea igual en el backend, en la aplicación y en el sitio web. |
+| **Foto** | <img src="assets/team-members/team-matthias-romero.jpg" alt="Fotografía de Matthias Alonso Romero Veliz" width="140"> |
+
+---
+
 <a id="12-solution-profile"></a>
 ## 1.2. Solution Profile
 
