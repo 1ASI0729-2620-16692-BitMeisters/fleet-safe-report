@@ -10,6 +10,7 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
 
         emailSystem = softwareSystem "Email System" "External email service (Resend) used to notify a person that their account was opened." "External"
         storageService = softwareSystem "Storage Service" "External object storage service (Azure Blob Storage) used to keep inspection photos, corrective action evidence and vehicle document files." "External"
+        paymentSystem = softwareSystem "Payment System" "External payment service (Stripe, in test mode) used to charge the paid plans before the company is subscribed." "External"
 
         fleetsafe = softwareSystem "FleetSafe" "Registers pre-operational inspections, evaluates their results against the rules defined by the company and determines whether a vehicle is authorized to operate." {
 
@@ -82,9 +83,10 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
 
                 group "Subscriptions" {
                     subscriptionController = component "Subscription Controller" "Exposes the endpoints for the plans and the subscription of the company." "Spring REST Controller"
-                    subscriptionService = component "Subscription Service" "Subscribes the company to a self-service plan, replaces or cancels its subscription and answers the current one." "Spring Service"
+                    subscriptionService = component "Subscription Service" "Starts the payment of a paid plan, subscribes the company to a self-service plan once its payment succeeded, replaces or cancels its subscription and answers the current one." "Spring Service"
                     planCatalog = component "Plan Catalog" "Defines the Free, Premium and Enterprise plans, their price per vehicle, their vehicle limit and their features." "Java"
                     subscriptionRepository = component "Subscription Repository" "Persists and retrieves the subscriptions." "Spring Data JPA"
+                    paymentClient = component "Payment Client" "Starts and reads the payments of the paid plans through the external payment service." "HTTP Client (Stripe API)"
                 }
 
                 group "Shared" {
@@ -140,6 +142,7 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
         webAuthorization -> webApiClient "Requests the condition and registers the lifting of a block"
         webIncident -> webApiClient "Requests and registers incidents"
         webSubscriptions -> webApiClient "Requests the plans and manages the subscription"
+        webSubscriptions -> paymentSystem "Confirms the payment of a paid plan" "HTTPS"
         webAuth -> webSharedUi "Uses"
         webInspection -> webSharedUi "Uses"
         webFleet -> webSharedUi "Uses"
@@ -158,8 +161,11 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
         webServices -> database "Reads from and writes to" "JDBC"
         webServices -> storageService "Stores and retrieves files" "HTTPS"
         webServices -> emailSystem "Sends account opening messages" "HTTPS"
+        webServices -> paymentSystem "Starts and reads payments" "HTTPS"
+        singlePageApplication -> paymentSystem "Confirms the payment of a paid plan" "HTTPS"
         fleetsafe -> emailSystem "Sends account opening messages" "HTTPS"
         fleetsafe -> storageService "Stores photos and files" "HTTPS"
+        fleetsafe -> paymentSystem "Charges the paid plans" "HTTPS"
         administrator -> fleetsafe "Manages users, catalogs, evaluation rules and the subscription" "HTTPS"
         supervisor -> fleetsafe "Supervises vehicles, manages incidents and authorizes exceptions" "HTTPS"
         driver -> fleetsafe "Performs pre-operational inspections" "HTTPS"
@@ -223,6 +229,7 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
         subscriptionController -> localizationService "Resolves the response messages with"
         subscriptionService -> planCatalog "Validates the plan with"
         subscriptionService -> subscriptionRepository "Uses"
+        subscriptionService -> paymentClient "Starts and verifies the payment with"
 
         userRepository -> database "Reads and writes" "JDBC"
         fleetRepository -> database "Reads and writes" "JDBC"
@@ -234,6 +241,7 @@ workspace "FleetSafe" "Plataforma web de seguridad y control preventivo vehicula
 
         storageClient -> storageService "Stores and retrieves files" "HTTPS"
         emailClient -> emailSystem "Sends account opening messages" "HTTPS"
+        paymentClient -> paymentSystem "Starts and reads payments" "HTTPS"
     }
 
     views {

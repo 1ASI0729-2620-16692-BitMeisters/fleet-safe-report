@@ -1457,7 +1457,7 @@ Tablero del Sprint 4: https://trello.com/b/OUVEdBp3
 | Sprint 4 | US51 | Panel de estado de la flota (dashboard) | T20 | Panel de estado de la flota (dashboard) — Web App | Pantalla de inicio con tarjetas de totales por estado, la lista de incidencias abiertas y los documentos por vencer. Cada tarjeta lleva a la lista filtrada correspondiente. Tomar como base el dashboard del PR #81 y conectarlo al resumen del backend. | [Completar] | Por asignar | To-Review |
 | Sprint 4 | US52 | Homologar el diseño de la Web App con el website | T21 | Homologar el diseño de la Web App con el website — Web App | Llevar a la Web App la paleta de colores, la tipografía y el logo del website. Unificar botones, tarjetas y encabezados con el estilo del website, manteniendo Angular Material. Revisar el contraste (WCAG AA) después del cambio. | [Completar] | Palacin Lazo, Gerardo | To-Review |
 
-El tablero registra además las siguientes tareas de diagnóstico y corrección, sin horas ni Story Points. La integración con un servicio externo desde la Web Application figura como una tarea aparte, en estado *In-Process* y con el servicio por decidir. En la columna *Estado*, *Pendiente* indica que la tarjeta continúa en la lista *Tareas*.
+El tablero registra además las siguientes tareas de diagnóstico y corrección, sin horas ni Story Points. La integración con un servicio externo figura como una tarea aparte: se resolvió con la pasarela de pago Stripe, en modo de prueba, para cobrar el plan Premium antes de suscribir a la empresa (US48 y US50). En la columna *Estado*, *Pendiente* indica que la tarjeta continúa en la lista *Tareas*.
 
 | Tarjeta | Título | Descripción | Estado |
 |---|---|---|---|
@@ -1522,6 +1522,18 @@ La tabla siguiente registra los commits del Sprint.
 | Landing-Page | feature/us46-plan-prices | ead836a | feat(plans): show the price per vehicle and the vehicle limit of each plan | — | 2026-12-01 |
 | Landing-Page | feature/us46-plan-prices | 15f2d5f | feat(plans): open the plans screen of the web application from Free and Premium | — | 2026-12-01 |
 | Landing-Page | feature/us46-plan-prices | 8891f8d | docs(website): document the plan prices and the plans link | — | 2026-12-01 |
+| Web-Services | feature/stripe-test-payment | 76b89cd | feat(subscriptions): connect to Stripe to charge the paid plans in test mode | — | 2026-12-02 |
+| Web-Services | feature/stripe-test-payment | 73a8a50 | feat(subscriptions): start the payment of a paid plan | — | 2026-12-02 |
+| Web-Services | feature/stripe-test-payment | 4128b98 | feat(subscriptions): subscribe to a paid plan only after its payment succeeds | — | 2026-12-02 |
+| Web-Services | feature/stripe-test-payment | 4d474a7 | test(subscriptions): cover the payments of the paid plans | — | 2026-12-02 |
+| Web-Services | feature/stripe-test-payment | ab1cc98 | docs(subscriptions): document the payments of the paid plans | — | 2026-12-02 |
+| Web-Services | fix/reevaluation-flow-test | 1d1ff8d | test(evaluation): move the incident to review before registering its corrective action | — | 2026-12-02 |
+| Frontend-Web-Application | feature/stripe-test-payment | 55e4763 | build(subscriptions): add Stripe.js and the publishable key of the test mode | — | 2026-12-02 |
+| Frontend-Web-Application | feature/stripe-test-payment | 22b3234 | feat(subscriptions): start the payment of a paid plan and subscribe with it | — | 2026-12-02 |
+| Frontend-Web-Application | feature/stripe-test-payment | aedd153 | feat(subscriptions): pay the paid plans with the payment form of Stripe before subscribing | — | 2026-12-02 |
+| Frontend-Web-Application | feature/stripe-test-payment | 3821e18 | feat(i18n): add the texts of the payment of the paid plans | — | 2026-12-02 |
+| Frontend-Web-Application | feature/stripe-test-payment | a7de81f | test(subscriptions): cover the payment of the paid plans | — | 2026-12-02 |
+| Frontend-Web-Application | docs/stripe-payment-changelog | 105aa90 | docs: record the payment of the paid plans with Stripe | — | 2026-12-02 |
 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 
 <a id="5245-execution-evidence-for-sprint-review-4"></a>
@@ -1570,7 +1582,8 @@ Todas las rutas cuelgan de `/api/v1` y las siguientes exigen el token de acceso 
 | Endpoint | Acciones implementadas | Verbo HTTP | Sintaxis de llamada | Parámetros | Response |
 |---|---|---|---|---|---|
 | `/plans` | Consultar el catálogo de planes | GET | `GET /api/v1/plans` | — | `200` con cada plan: `code`, `monthlyPricePerVehicle`, `currency`, `maxVehicles`, `selfService` y `features`. |
-| `/subscriptions` | Suscribir la empresa a un plan | POST | `POST /api/v1/subscriptions` | Cuerpo: `planCode`, `vehicles` (mínimo 1) | `201` con la suscripción; `400` datos no válidos; `403` rol sin permiso; `409` misma suscripción ya activa; `422` el plan no cubre esa cantidad o se acuerda con ventas. Solo `ADMINISTRATOR`. |
+| `/subscriptions` | Suscribir la empresa a un plan | POST | `POST /api/v1/subscriptions` | Cuerpo: `planCode`, `vehicles` (mínimo 1) y, en un plan de pago, `paymentId` | `201` con la suscripción; `400` datos no válidos; `403` rol sin permiso; `409` misma suscripción ya activa o pago ya usado; `422` el plan no cubre esa cantidad o se acuerda con ventas, o falta el pago, no se completó o no corresponde a lo elegido. Solo `ADMINISTRATOR`. |
+| `/subscription-payments` | Iniciar el pago de un plan de pago en Stripe (modo de prueba) | POST | `POST /api/v1/subscription-payments` | Cuerpo: `planCode`, `vehicles` (mínimo 1) | `201` con `id`, `clientSecret`, `amount` y `currency`; `400`; `403`; `409` misma suscripción ya activa; `422` el plan no requiere pago o no cubre esa cantidad; `503` la pasarela de pago no está configurada. Solo `ADMINISTRATOR`. |
 | `/subscriptions/current` | Consultar la suscripción vigente | GET | `GET /api/v1/subscriptions/current` | — | `200` con `planCode`, `vehicles`, `monthlyTotal`, `status` y fechas; `404` si no hay una suscripción activa. |
 | `/subscriptions/{id}` | Cancelar una suscripción | PATCH | `PATCH /api/v1/subscriptions/{id}` | `id`; cuerpo: `status` = `CANCELLED` | `200` con la suscripción cancelada; `400`; `403`; `404` no existe en la empresa; `409` ya cancelada. Solo `ADMINISTRATOR`. |
 | `/drivers` | Registrar un conductor | POST | `POST /api/v1/drivers` | Cuerpo: `userId`, `licenseNumber` (máximo 20), `licenseExpirationDate` | `201` con el conductor; `400`; `409` la cuenta ya es de un conductor; `422` la cuenta no existe. Supervisor y administrador. |
@@ -1633,7 +1646,7 @@ Todas las rutas cuelgan de `/api/v1` y las siguientes exigen el token de acceso 
 | Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 | Palacin Lazo, Gerardo Valentin | GeraldP03 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 | Diaz Vargas, Fernanda Ysabella | Fern9901 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | 10 | 8 | 3 | 5 | Bounded context Subscriptions: API de planes y suscripciones (US50) en el backend, pantallas de planes y de suscripción actual (US48 y US49) en la Web Application, y precios de los planes con enlace a la pantalla de planes en el Landing Page (contribución a US46) |
+| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | 16 | 14 | 3 | 9 | Bounded context Subscriptions: API de planes y suscripciones (US50) en el backend, pantallas de planes y de suscripción actual (US48 y US49) en la Web Application, cobro de los planes de pago con Stripe en modo de prueba en el backend y en la Web Application (integración externa), precios de los planes con enlace a la pantalla de planes en el Landing Page (contribución a US46) y corrección de la prueba de reevaluación que fallaba en develop |
 | Valladolid Jimenez, Arturo Fernando | artuvall | 7 | 7 | — | 4 | Historial de inspecciones de un vehículo (US35) en el backend y en la Web Application |
 
 [Completar: aporte concreto de cada integrante y con quién coordinó.]
