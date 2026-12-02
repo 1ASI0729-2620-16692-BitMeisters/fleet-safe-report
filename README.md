@@ -49,6 +49,7 @@
 | U20231C197 | Apaza Bocanegra, Elizabeth Noelia (retirada del curso) |
 | U202318309 | Aguilar Untiveros, Rodrigo Fabrizio |
 | U202122129 | Espino Flores, Alejandro |
+| U202420147 | Valladolid Jimenez, Arturo Fernando |
 
 </div>
 
@@ -57,7 +58,7 @@
 </p>
 
 <p align="center">
-  <strong>Noviembre 2026</strong>
+  <strong>Diciembre 2026</strong>
 </p>
 
 <div style="page-break-after: always;"></div>

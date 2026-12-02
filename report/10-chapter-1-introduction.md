@@ -103,6 +103,15 @@ A continuación se presenta la ficha de cada integrante del equipo, indicando su
 
 ---
 
+| **Integrante** | Arturo Fernando Valladolid Jimenez |
+|:---|:---|
+| **Código del Estudiante** | U202420147 |
+| **Carrera** | Ingeniería de Software |
+| **Descripción** | Me interesa el desarrollo de aplicaciones web de punta a punta, desde el servicio en el backend hasta la pantalla que usa el cliente. Trabajo con Java y Spring Boot, TypeScript con Angular y Vue, bases de datos relacionales y control de versiones con Git y GitFlow bajo Conventional Commits. Me integré a BitMeisters en el Sprint 4, con la fusión de mi equipo anterior, y en FleetSafe desarrollé el historial de inspecciones de cada vehículo (US35) en el Backend RESTful API y en la Web Application. |
+| **Foto** | <img src="assets/team-members/team-arturo-valladolid.jpg" alt="Fotografía de Arturo Fernando Valladolid Jimenez" width="140"> |
+
+---
+
 <a id="12-solution-profile"></a>
 ## 1.2. Solution Profile
 
