@@ -1481,7 +1481,7 @@ La siguiente síntesis se obtiene de la revisión del código de la rama `develo
 |---|---|---|
 | Backend RESTful API | Bounded context Subscriptions (planes, suscripción, consulta y cancelación); conductores y asignaciones de vehículos; actualización de la condición del vehículo en Fleet Management cuando Evaluation and Authorization la cambia, también al levantar un bloqueo; historial de inspecciones de un vehículo (US35), con filtro por fechas, la cantidad de elementos conformes, observados y en falla de cada inspección y el resultado de su evaluación. | Reevaluación (US26), historiales de incidencias y de estados, reporte de flota y consulta de resumen para el panel (US51). |
 | Web Application | Pantallas de suscripción y de planes; conductores y asignaciones sobre el backend; botón para levantar el bloqueo de un vehículo; recarga de los datos de Fleet Management al abrir sus pantallas; historial de inspecciones en el detalle del vehículo, con filtro por fechas, conteos y resultado de la evaluación, y apertura de cada inspección en modo lectura (US35). | Reevaluación (US26) y vistas de los historiales de incidencias y de estados y del reporte de flota. En el historial de inspecciones de un vehículo puede mostrarse "Conductor desconocido", y el formulario de documentos admite 80 caracteres en el número, mientras que el backend admite 60. |
-| Landing Page | Sección de planes y página de contacto con ventas, en inglés y español. | Configurar el destino del formulario; el plan Premium aún muestra *Coming soon* y los botones de Free y Premium llevan a la sección de demostración, no a la Web Application. |
+| Landing Page | Sección de planes y página de contacto con ventas, en inglés y español; precio por vehículo y límite de vehículos de cada plan (Free S/ 0 hasta 5, Premium S/ 15 por vehículo al mes hasta 50, Enterprise acordado con ventas), y botones de Free y Premium que abren el inicio de sesión de la Web Application y luego la pantalla de planes. | Configurar el destino del formulario. |
 
 La tabla siguiente registra los commits del Sprint.
 
@@ -1501,6 +1501,27 @@ La tabla siguiente registra los commits del Sprint.
 | Frontend-Web-Application | feature/us35-inspection-history | 565af49 | feat(fleet): open a past inspection in read-only mode | — | 2026-12-01 |
 | Frontend-Web-Application | feature/us35-inspection-history | aa991fc | test(fleet): cover the inspection history | — | 2026-12-01 |
 | Frontend-Web-Application | feature/us35-inspection-history | 8b20903 | docs: record the inspection history | — | 2026-12-01 |
+| Web-Services | feature/us50-subscriptions-api | 1599416 | feat(subscriptions): add the plan catalog and the subscription aggregate | — | 2026-11-30 |
+| Web-Services | feature/us50-subscriptions-api | e7b45de | feat(subscriptions): subscribe, cancel and read the subscription of a company | — | 2026-11-30 |
+| Web-Services | feature/us50-subscriptions-api | ee51424 | feat(subscriptions): persist the subscriptions with JPA | — | 2026-11-30 |
+| Web-Services | feature/us50-subscriptions-api | 9077ff6 | feat(subscriptions): expose the plans and subscriptions endpoints in English and Spanish | — | 2026-11-30 |
+| Web-Services | feature/us50-subscriptions-api | 68b485d | test(subscriptions): cover the subscription rules and endpoints | — | 2026-11-30 |
+| Web-Services | feature/us50-subscriptions-api | 2b3b71d | docs(subscriptions): document the plans and subscriptions API | — | 2026-11-30 |
+| Web-Services | feature/us50-subscriptions-api | 6a5a241 | fix(subscriptions): leave the Premium price and the vehicle limits to be confirmed, as on the landing page | — | 2026-11-30 |
+| Web-Services | feature/us50-subscriptions-api | 361d22b | feat(subscriptions): price the plans per vehicle with their vehicle limits | — | 2026-11-30 |
+| Web-Services | feature/us50-subscriptions-api | a8d68f2 | feat(subscriptions): record the vehicles a subscription covers and its monthly total | — | 2026-11-30 |
+| Web-Services | feature/us50-subscriptions-api | d98e94b | test(subscriptions): cover the vehicle limits and the monthly total | — | 2026-11-30 |
+| Frontend-Web-Application | feature/us48-us49-subscriptions | 233b31f | feat(subscriptions): add the plan and subscription domain model | — | 2026-11-30 |
+| Frontend-Web-Application | feature/us48-us49-subscriptions | f0305fc | feat(subscriptions): connect the plans and subscriptions endpoints | — | 2026-11-30 |
+| Frontend-Web-Application | feature/us48-us49-subscriptions | 1a321cc | feat(subscriptions): add the subscriptions store | — | 2026-11-30 |
+| Frontend-Web-Application | feature/us48-us49-subscriptions | 2a9b2dd | feat(subscriptions): show the current subscription of the company | — | 2026-11-30 |
+| Frontend-Web-Application | feature/us48-us49-subscriptions | d98c916 | feat(subscriptions): let the administrator subscribe the company to a plan | — | 2026-11-30 |
+| Frontend-Web-Application | feature/us48-us49-subscriptions | d7654a4 | feat(navigation): add the subscription option for administrators | — | 2026-11-30 |
+| Frontend-Web-Application | feature/us48-us49-subscriptions | b2f59f6 | feat(i18n): add subscription texts | — | 2026-11-30 |
+| Frontend-Web-Application | feature/us48-us49-subscriptions | ed2ccdf | test(subscriptions): cover the subscriptions store and the plan prices | — | 2026-11-30 |
+| Landing-Page | feature/us46-plan-prices | ead836a | feat(plans): show the price per vehicle and the vehicle limit of each plan | — | 2026-12-01 |
+| Landing-Page | feature/us46-plan-prices | 15f2d5f | feat(plans): open the plans screen of the web application from Free and Premium | — | 2026-12-01 |
+| Landing-Page | feature/us46-plan-prices | 8891f8d | docs(website): document the plan prices and the plans link | — | 2026-12-01 |
 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 
 <a id="5245-execution-evidence-for-sprint-review-4"></a>
