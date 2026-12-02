@@ -1,7 +1,7 @@
 erDiagram
     evaluations ||--o{ evaluation_details : "se descompone en"
     evaluation_rules ||--o{ evaluation_details : "es aplicada en"
-    evaluations ||--|| operational_authorizations : "produce"
+    evaluations ||--|{ operational_authorizations : "respalda"
 
     evaluation_rules {
         uuid id PK
@@ -16,27 +16,31 @@ erDiagram
     }
     evaluations {
         uuid id PK
-        uuid inspection_id "id-ref, UNIQUE, Pre-Operational Inspection"
+        uuid inspection_id UK "id-ref, Pre-Operational Inspection"
         timestamp evaluated_at
         uuid evaluated_by "id-ref, Identity and Access, nullable"
         timestamp created_at
+        timestamp updated_at
     }
     evaluation_details {
         uuid id PK
         uuid evaluation_id FK
         uuid inspection_result_id "id-ref, Pre-Operational Inspection"
-        uuid evaluation_rule_id FK
+        uuid evaluation_rule_id "ref. interna"
         varchar applied_impact "NONE, OBSERVED, BLOCKING"
+        timestamp created_at
+        timestamp updated_at
     }
     operational_authorizations {
         uuid id PK
-        uuid evaluation_id FK "UNIQUE"
+        uuid evaluation_id "ref. interna"
         uuid vehicle_id "id-ref, Fleet Management"
         varchar status "ENABLED, OBSERVED, NOT_ENABLED"
         boolean is_override "levanta un bloqueo previo"
-        text override_reason "obligatorio si is_override"
-        uuid authorized_by "id-ref, Identity and Access, obligatorio si is_override"
+        text override_reason "se registra al levantar un bloqueo"
+        uuid authorized_by "id-ref, Identity and Access, nullable"
         timestamp authorized_at
         timestamp valid_until
         timestamp created_at
+        timestamp updated_at
     }

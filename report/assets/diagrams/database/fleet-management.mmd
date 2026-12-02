@@ -1,5 +1,6 @@
 erDiagram
     companies ||--o{ fleets : "organiza"
+    companies ||--o{ drivers : "emplea"
     fleets ||--o{ vehicles : "agrupa"
     vehicles ||--o{ vehicle_assignments : "es asignado en"
     drivers ||--o{ vehicle_assignments : "recibe"
@@ -16,7 +17,7 @@ erDiagram
     }
     fleets {
         uuid id PK
-        uuid company_id FK
+        uuid company_id "ref. interna"
         varchar name
         text description
         timestamp created_at
@@ -24,12 +25,12 @@ erDiagram
     }
     vehicles {
         uuid id PK
-        uuid fleet_id FK
+        uuid fleet_id "ref. interna"
         varchar plate UK
         varchar brand
         varchar model
         integer year
-        varchar type
+        varchar type "THIN, MEDIUM, LARGE"
         decimal capacity
         varchar current_status "ENABLED, OBSERVED, NOT_ENABLED"
         timestamp created_at
@@ -37,18 +38,20 @@ erDiagram
     }
     drivers {
         uuid id PK
+        uuid company_id "ref. interna"
         uuid user_id UK "id-ref, Identity and Access"
-        varchar license_number UK
+        varchar license_number
         date license_expiration_date
         timestamp created_at
         timestamp updated_at
     }
     vehicle_assignments {
         uuid id PK
-        uuid vehicle_id FK
-        uuid driver_id FK
+        uuid vehicle_id "ref. interna"
+        uuid driver_id "ref. interna"
         date assigned_from
         date assigned_to
         boolean is_active
         timestamp created_at
+        timestamp updated_at
     }

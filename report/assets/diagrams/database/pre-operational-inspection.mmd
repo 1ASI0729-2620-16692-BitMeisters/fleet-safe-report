@@ -1,8 +1,8 @@
 erDiagram
     inspections ||--o{ inspection_results : "contiene"
     inspection_items ||--o{ inspection_results : "es verificado en"
-    inspection_results ||--o{ observations : "puede registrar"
-    observations ||--o{ evidences : "es respaldada por"
+    inspection_results ||--o{ inspection_observations : "puede registrar"
+    inspection_observations ||--o{ inspection_evidences : "es respaldada por"
 
     inspection_items {
         uuid id PK
@@ -10,6 +10,7 @@ erDiagram
         varchar name
         text description
         varchar category "COMPONENT, SAFETY_COMPONENT, DOCUMENTATION"
+        varchar system "BRAKES, LIGHTS y otros sistemas"
         boolean is_safety_component
         boolean requires_evidence
         integer display_order
@@ -20,7 +21,7 @@ erDiagram
     inspections {
         uuid id PK
         uuid vehicle_id "id-ref, Fleet Management"
-        uuid driver_id "id-ref, Fleet Management"
+        uuid driver_id "id-ref, usuario del conductor"
         varchar status "IN_PROGRESS, COMPLETED"
         integer odometer
         timestamp started_at
@@ -31,23 +32,27 @@ erDiagram
     inspection_results {
         uuid id PK
         uuid inspection_id FK
-        uuid inspection_item_id FK
+        uuid inspection_item_id "ref. interna"
         varchar item_name "copia al momento de inspeccionar"
         varchar item_category "copia al momento de inspeccionar"
-        varchar result "OK, OBSERVED, FAIL"
+        varchar result_value "OK, OBSERVED, FAIL"
         timestamp created_at
+        timestamp updated_at
     }
-    observations {
+    inspection_observations {
         uuid id PK
         uuid inspection_result_id FK
         text description
         uuid created_by "id-ref, Identity and Access"
         timestamp created_at
+        timestamp updated_at
     }
-    evidences {
+    inspection_evidences {
         uuid id PK
         uuid observation_id FK
         varchar file_url
-        varchar media_type
+        varchar media_type "IMAGE_JPEG, IMAGE_PNG"
         timestamp uploaded_at
+        timestamp created_at
+        timestamp updated_at
     }

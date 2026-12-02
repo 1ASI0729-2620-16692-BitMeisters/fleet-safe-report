@@ -10,16 +10,18 @@ erDiagram
         varchar name
         text description
         boolean is_active
+        timestamp created_at
+        timestamp updated_at
     }
     incidents {
         uuid id PK
         uuid vehicle_id "id-ref, Fleet Management"
-        uuid incident_type_id FK
+        uuid incident_type_id "ref. interna"
         uuid inspection_id "id-ref, nullable, Pre-Operational Inspection"
         varchar origin "INSPECTION, OPERATION"
         text description
         varchar severity "LOW, MEDIUM, HIGH, CRITICAL"
-        varchar status "OPEN, IN_PROGRESS, RESOLVED, CLOSED"
+        varchar status "REGISTERED, IN_REVIEW, RESOLVED, CLOSED"
         uuid reported_by "id-ref, Identity and Access"
         timestamp reported_at
         varchar resolution_type
@@ -29,25 +31,30 @@ erDiagram
     }
     corrective_actions {
         uuid id PK
-        uuid incident_id FK
+        uuid incident_id "ref. interna"
         text description
         uuid performed_by "id-ref, Identity and Access"
         timestamp performed_at
         varchar evidence_url
+        timestamp created_at
+        timestamp updated_at
     }
     repairs {
         uuid id PK
-        uuid incident_id FK
+        uuid incident_id "ref. interna"
         varchar workshop
         decimal cost
-        date started_at
-        date finished_at
+        timestamp started_at
+        timestamp finished_at
         varchar status "SCHEDULED, IN_PROGRESS, COMPLETED"
+        timestamp created_at
+        timestamp updated_at
     }
     incident_follow_ups {
         uuid id PK
-        uuid incident_id FK
+        uuid incident_id "ref. interna"
         text note
         uuid created_by "id-ref, Identity and Access"
         timestamp created_at
+        timestamp updated_at
     }
