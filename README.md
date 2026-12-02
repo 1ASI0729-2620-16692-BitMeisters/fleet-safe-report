@@ -50,6 +50,7 @@
 | U202318309 | Aguilar Untiveros, Rodrigo Fabrizio |
 | U202122129 | Espino Flores, Alejandro |
 | U202420147 | Valladolid Jimenez, Arturo Fernando |
+| U20241B178 | Romero Veliz, Matthias Alonso |
 
 </div>
 
