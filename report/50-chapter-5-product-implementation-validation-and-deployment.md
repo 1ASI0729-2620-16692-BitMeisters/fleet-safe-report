@@ -1412,7 +1412,7 @@ El Sprint 4 tiene como propósito que cada segmento pueda usar FleetSafe de prin
 
 #### 5.2.4.2. Aspect Leaders and Collaborators.
 
-Los aspectos del Sprint 4 son los bounded contexts con trabajo planificado en el Backend RESTful API y en la Web Application: Evaluation and Authorization, Incident Management, Pre-Operational Inspection, Fleet Management y el nuevo Subscriptions. A ellos se suman el Landing Page, con la comparación de planes y el contacto con ventas, y la homologación del diseño de la Web Application con el sitio web. Según el tablero del Sprint al 2026-11-30, Fernanda Diaz Vargas tiene asignadas las tareas de US26; Matthias Romero Veliz, las de US48, US49 y US50 y la integración con un servicio externo; y Gerardo Palacin Lazo, la tarea de US52. Los líderes y colaboradores de cada aspecto se registran en la matriz.
+Los aspectos del Sprint 4 son los bounded contexts con trabajo planificado en el Backend RESTful API y en la Web Application: Evaluation and Authorization, Incident Management, Pre-Operational Inspection, Fleet Management y el nuevo Subscriptions. A ellos se suman el Landing Page, con la comparación de planes y el contacto con ventas, y la homologación del diseño de la Web Application con el sitio web. Según el tablero del Sprint al 2026-11-30, Fernanda Diaz Vargas tiene asignadas las tareas de US26; Matthias Romero Veliz, las de US48, US49 y US50 y la integración con un servicio externo; Gerardo Palacin Lazo, la tarea de US52; y Arturo Valladolid Jimenez, las de US35. Los líderes y colaboradores de cada aspecto se registran en la matriz.
 
 | Team Member (Last Name, First Name) | GitHub Username | Identity and Access Leader (L) / Collaborator (C) | Evaluation and Authorization Leader (L) / Collaborator (C) | Pre-Operational Inspection Leader (L) / Collaborator (C) | Incident Management Leader (L) / Collaborator (C) | Fleet Management Leader (L) / Collaborator (C) | Vehicle Documentation Leader (L) / Collaborator (C) | Base compartida del backend Leader (L) / Collaborator (C) | Subscriptions Leader (L) / Collaborator (C) | Landing Page Leader (L) / Collaborator (C) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1421,13 +1421,13 @@ Los aspectos del Sprint 4 son los bounded contexts con trabajo planificado en el
 | Palacin Lazo, Gerardo Valentin | GeraldP03 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 | Diaz Vargas, Fernanda Ysabella | Fern9901 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 | Romero Veliz, Matthias Alonso | AlonsoVelizUpc | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Valladolid Jimenez, Arturo Fernando | artuvall | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
+| Valladolid Jimenez, Arturo Fernando | artuvall | — | C | L | — | C | — | — | — | — |
 
 <a id="5243-sprint-backlog-4"></a>
 
 #### 5.2.4.3. Sprint Backlog 4.
 
-El objetivo del Sprint 4 es que cada segmento pueda hacer con FleetSafe lo que necesita de principio a fin. El alcance registrado en el tablero comprende 14 historias, que suman 55 Story Points, desglosadas en 21 tareas por producto. Las tareas se identifican en el informe de T01 a T21 según su orden de planificación. El estado y la persona asignada corresponden al tablero al 2026-11-30.
+El objetivo del Sprint 4 es que cada segmento pueda hacer con FleetSafe lo que necesita de principio a fin. El alcance registrado en el tablero comprende 14 historias, que suman 55 Story Points, desglosadas en 21 tareas por producto. Las tareas se identifican en el informe de T01 a T21 según su orden de planificación. El estado y la persona asignada corresponden al tablero al 2026-11-30, salvo las tareas de US35 (T07 y T08), que se actualizaron al 2026-12-01, cuando se integraron en `develop`.
 
 Tablero del Sprint 4: https://trello.com/b/OUVEdBp3
 
@@ -1441,8 +1441,8 @@ Tablero del Sprint 4: https://trello.com/b/OUVEdBp3
 | Sprint 4 | US29 | Actualizar estado de incidencia | T04 | Actualizar estado de incidencia — Web App | En el detalle de la incidencia, ofrecer solo las acciones permitidas según su estado actual (pasar a revisión, resolver). Actualizar la pantalla con el nuevo estado sin recargar y mostrar el error traducido si el cambio no se permite. | [Completar] | Por asignar | To-do |
 | Sprint 4 | US31 | Consultar historial de incidencias por vehículo | T05 | Consultar historial de incidencias por vehículo — Backend | Consultar todas las incidencias de un vehículo, de la más reciente a la más antigua, con su estado, severidad, acciones correctivas y reparaciones. Revisar si la consulta por vehículo ya existe y completarla si falta información. | [Completar] | Por asignar | To-do |
 | Sprint 4 | US31 | Consultar historial de incidencias por vehículo | T06 | Consultar historial de incidencias por vehículo — Web App | Sección "Historial de incidencias" en el detalle del vehículo, con fecha, tipo, severidad y estado de cada incidencia. Abrir el detalle de una incidencia desde el historial. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US35 | Consultar historial de inspecciones | T07 | Consultar historial de inspecciones — Backend | Consultar las inspecciones completadas de un vehículo con su fecha, conductor, cantidad de ítems conformes, observados y en falla, y el resultado de su evaluación. Permitir filtrar por rango de fechas. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US35 | Consultar historial de inspecciones | T08 | Consultar historial de inspecciones — Web App | Sección "Historial de inspecciones" en el detalle del vehículo, con filtro por fechas. Abrir una inspección pasada en modo lectura, con sus observaciones y fotos. | [Completar] | Por asignar | To-do |
+| Sprint 4 | US35 | Consultar historial de inspecciones | T07 | Consultar historial de inspecciones — Backend | Consultar las inspecciones completadas de un vehículo con su fecha, conductor, cantidad de ítems conformes, observados y en falla, y el resultado de su evaluación. Permitir filtrar por rango de fechas. | 3 | Valladolid Jimenez, Arturo | To-Review |
+| Sprint 4 | US35 | Consultar historial de inspecciones | T08 | Consultar historial de inspecciones — Web App | Sección "Historial de inspecciones" en el detalle del vehículo, con filtro por fechas. Abrir una inspección pasada en modo lectura, con sus observaciones y fotos. | 3 | Valladolid Jimenez, Arturo | To-Review |
 | Sprint 4 | US36 | Generar reporte de estado de flota | T09 | Generar reporte de estado de flota — Backend | Armar el reporte de la flota: cantidad de vehículos por estado operativo, lista de los no habilitados con su causa, incidencias abiertas por vehículo y documentos vencidos o por vencer. Obtener los datos de los otros contextos a través de sus fachadas, sin acceder a sus repositorios. Permitir filtrar por flota. | [Completar] | Por asignar | To-do |
 | Sprint 4 | US36 | Generar reporte de estado de flota | T10 | Generar reporte de estado de flota — Web App | Vista "Reporte de flota" con los totales por estado, la tabla de vehículos no habilitados y los documentos por vencer. Filtro por flota y opción para imprimir o descargar el reporte. | [Completar] | Por asignar | To-do |
 | Sprint 4 | US37 | Consultar historial de estados de vehículo | T11 | Consultar historial de estados de vehículo — Backend | Guardar cada cambio de estado operativo de un vehículo (evaluación, reevaluación o levantamiento de bloqueo) con su fecha, el estado anterior, el nuevo y el motivo. Consultar ese historial por vehículo, del más reciente al más antiguo. | [Completar] | Por asignar | To-do |
@@ -1479,14 +1479,28 @@ La siguiente síntesis se obtiene de la revisión del código de la rama `develo
 
 | Producto | Integrado en `develop` | Pendiente |
 |---|---|---|
-| Backend RESTful API | Bounded context Subscriptions (planes, suscripción, consulta y cancelación); conductores y asignaciones de vehículos; actualización de la condición del vehículo en Fleet Management cuando Evaluation and Authorization la cambia, también al levantar un bloqueo. | Reevaluación (US26), historiales y reporte de flota, y consulta de resumen para el panel (US51). |
-| Web Application | Pantallas de suscripción y de planes; conductores y asignaciones sobre el backend; botón para levantar el bloqueo de un vehículo; recarga de los datos de Fleet Management al abrir sus pantallas. | Reevaluación (US26) y vistas de historial y reportes. En el historial de inspecciones de un vehículo puede mostrarse "Conductor desconocido", y el formulario de documentos admite 80 caracteres en el número, mientras que el backend admite 60. |
+| Backend RESTful API | Bounded context Subscriptions (planes, suscripción, consulta y cancelación); conductores y asignaciones de vehículos; actualización de la condición del vehículo en Fleet Management cuando Evaluation and Authorization la cambia, también al levantar un bloqueo; historial de inspecciones de un vehículo (US35), con filtro por fechas, la cantidad de elementos conformes, observados y en falla de cada inspección y el resultado de su evaluación. | Reevaluación (US26), historiales de incidencias y de estados, reporte de flota y consulta de resumen para el panel (US51). |
+| Web Application | Pantallas de suscripción y de planes; conductores y asignaciones sobre el backend; botón para levantar el bloqueo de un vehículo; recarga de los datos de Fleet Management al abrir sus pantallas; historial de inspecciones en el detalle del vehículo, con filtro por fechas, conteos y resultado de la evaluación, y apertura de cada inspección en modo lectura (US35). | Reevaluación (US26) y vistas de los historiales de incidencias y de estados y del reporte de flota. En el historial de inspecciones de un vehículo puede mostrarse "Conductor desconocido", y el formulario de documentos admite 80 caracteres en el número, mientras que el backend admite 60. |
 | Landing Page | Sección de planes y página de contacto con ventas, en inglés y español. | Configurar el destino del formulario; el plan Premium aún muestra *Coming soon* y los botones de Free y Premium llevan a la sección de demostración, no a la Web Application. |
 
 La tabla siguiente registra los commits del Sprint.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
 |---|---|---|---|---|---|
+| Web-Services | feature/us35-inspection-history | 5dd1ae9 | docs(openapi): describe the period filter and item counts of the inspection history | — | 2026-12-01 |
+| Web-Services | feature/us35-inspection-history | 7374984 | feat(inspection): filter the inspections of a vehicle by period | — | 2026-12-01 |
+| Web-Services | feature/us35-inspection-history | d8ab13d | feat(inspection): count the conforming, observed and failed items of an inspection | — | 2026-12-01 |
+| Web-Services | feature/us35-inspection-history | dd95813 | feat(evaluation): list the evaluations of the inspections of a vehicle | — | 2026-12-01 |
+| Web-Services | feature/us35-inspection-history | 592cd5b | test(inspection): cover the inspection history filter and counts | — | 2026-12-01 |
+| Web-Services | feature/us35-inspection-history | d4f4c40 | test(evaluation): cover the evaluations listed for a vehicle | — | 2026-12-01 |
+| Web-Services | feature/us35-inspection-history | ee8db6f | docs: record the inspection history | — | 2026-12-01 |
+| Frontend-Web-Application | feature/us35-inspection-history | 30e5c8c | feat(i18n): add inspection history texts | — | 2026-12-01 |
+| Frontend-Web-Application | feature/us35-inspection-history | 9be9628 | feat(fleet): show the item counts of each inspection in the history | — | 2026-12-01 |
+| Frontend-Web-Application | feature/us35-inspection-history | 598f9c7 | feat(fleet): filter the inspection history of a vehicle by dates | — | 2026-12-01 |
+| Frontend-Web-Application | feature/us35-inspection-history | c337565 | feat(fleet): show the evaluation result of each inspection in the history | — | 2026-12-01 |
+| Frontend-Web-Application | feature/us35-inspection-history | 565af49 | feat(fleet): open a past inspection in read-only mode | — | 2026-12-01 |
+| Frontend-Web-Application | feature/us35-inspection-history | aa991fc | test(fleet): cover the inspection history | — | 2026-12-01 |
+| Frontend-Web-Application | feature/us35-inspection-history | 8b20903 | docs: record the inspection history | — | 2026-12-01 |
 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 
 <a id="5245-execution-evidence-for-sprint-review-4"></a>
@@ -1496,7 +1510,7 @@ La tabla siguiente registra los commits del Sprint.
 Con lo integrado en `develop`, cada rol puede realizar lo siguiente:
 
 - **Administrador:** comparar los planes según la cantidad de vehículos, suscribir a la empresa a Free o Premium, consultar la suscripción vigente y cancelarla. No hay un cobro en línea: la versión actual no integra una pasarela de pago.
-- **Supervisor de flota:** registrar conductores y asignarles vehículos; consultar el estado operativo de los vehículos y levantar el bloqueo de un vehículo no habilitado, indicando la justificación.
+- **Supervisor de flota:** registrar conductores y asignarles vehículos; consultar el estado operativo de los vehículos y levantar el bloqueo de un vehículo no habilitado, indicando la justificación; consultar el historial de inspecciones de un vehículo con la cantidad de elementos conformes, observados y en falla y el resultado de la evaluación de cada una, filtrarlo por fechas y abrir una inspección pasada en modo lectura, con sus resultados, observaciones y fotos.
 - **Conductor:** realizar la inspección del vehículo que tiene asignado y continuar una inspección que quedó en curso.
 - **Visitante:** revisar los planes en el Landing Page y abrir el formulario de contacto con ventas, que todavía no envía las solicitudes.
 
@@ -1524,7 +1538,7 @@ Esta verificación no reemplaza la evidencia en el entorno publicado. Queda por 
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review.
 
-En el Sprint 4 el Backend RESTful API incorpora el bounded context Subscriptions y los servicios de conductores y asignaciones. La documentación OpenAPI se genera con Springdoc y se consulta con Swagger UI; el contrato se mantiene en la carpeta `openapi` del repositorio, que incluye el archivo `subscriptions.yaml`.
+En el Sprint 4 el Backend RESTful API incorpora el bounded context Subscriptions, los servicios de conductores y asignaciones y la consulta del historial de inspecciones de un vehículo. La documentación OpenAPI se genera con Springdoc y se consulta con Swagger UI; el contrato se mantiene en la carpeta `openapi` del repositorio, que incluye el archivo `subscriptions.yaml`.
 
 - Contrato: https://github.com/1ASI0729-2620-16692-BitMeisters/fleet-safe-web-services/blob/develop/openapi/openapi.yaml
 
@@ -1544,6 +1558,8 @@ Todas las rutas cuelgan de `/api/v1` y las siguientes exigen el token de acceso 
 | `/vehicle-assignments` | Asignar un vehículo a un conductor | POST | `POST /api/v1/vehicle-assignments` | Cuerpo: `vehicleId`, `driverId` | `201` con la asignación; `400`; `409` vehículo o conductor ya asignado; `422` no existe, vehículo no habilitado o licencia vencida. Supervisor y administrador. |
 | `/vehicle-assignments` | Consultar las asignaciones | GET | `GET /api/v1/vehicle-assignments?active=true` | Opcional: `active` | `200` con las asignaciones, de la más reciente a la más antigua. Supervisor y administrador. |
 | `/vehicle-assignments/{id}/close` | Finalizar una asignación | POST | `POST /api/v1/vehicle-assignments/{id}/close` | `id` | `200` con la asignación cerrada; `404`; `409` ya cerrada. Supervisor y administrador. |
+| `/inspections` | Consultar el historial de inspecciones de un vehículo, con filtro por periodo | GET | `GET /api/v1/inspections?vehicleId={id}&from={inicio}&to={fin}` | `vehicleId`; opcionales `from` y `to` (fecha y hora ISO 8601, ambos incluidos, comparados con el inicio de la inspección) | `200` con las inspecciones, de la más reciente a la más antigua; cada una incluye `okCount`, `observedCount` y `failedCount`; `400` si `from` es posterior a `to` o si se indica un periodo sin `vehicleId`. El conductor solo recibe las inspecciones que realizó. |
+| `/evaluations` | Consultar el resultado de la evaluación de cada inspección de un vehículo | GET | `GET /api/v1/evaluations?vehicleId={id}` | `vehicleId` | `200` con `inspectionId`, `evaluationId`, `status` (`ENABLED`, `OBSERVED` o `NOT_ENABLED`) y `evaluatedAt` de cada inspección evaluada. Supervisor y administrador. |
 
 **Rutas que difieren de las documentadas en el Sprint 3.** Al contrastar la tabla de la sección 5.2.3.6 con el código de la rama `develop` al 2026-12-01, las siguientes rutas figuran allí con otra forma. La ruta vigente es la de la segunda columna, que es la que publica Swagger UI. Los commits `refactor(incident)`, `refactor(inspection)` y `refactor(evaluation)` del 2026-11-12 y 2026-11-13 renombraron rutas de esos tres bounded contexts como recursos, por lo que la tabla del Sprint 3 quedó desactualizada.
 
@@ -1597,7 +1613,7 @@ Todas las rutas cuelgan de `/api/v1` y las siguientes exigen el token de acceso 
 | Palacin Lazo, Gerardo Valentin | GeraldP03 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 | Diaz Vargas, Fernanda Ysabella | Fern9901 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 | Romero Veliz, Matthias Alonso | AlonsoVelizUpc | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Valladolid Jimenez, Arturo Fernando | artuvall | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
+| Valladolid Jimenez, Arturo Fernando | artuvall | 7 | 7 | — | 4 | Historial de inspecciones de un vehículo (US35) en el backend y en la Web Application |
 
 [Completar: aporte concreto de cada integrante y con quién coordinó.]
 
