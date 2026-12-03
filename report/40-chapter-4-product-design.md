@@ -889,7 +889,7 @@ Se incorpora un bloque de datos estructurados en formato JSON-LD que describe la
 }
 ```
 
-> **Nota:** los valores de `offers` son provisionales, dado que el modelo de negocio de FleetSafe se encuentra pendiente de definición conforme a lo establecido en la sección 1.1.1.
+> **Nota:** los valores de `offers` corresponden al plan Free, que no tiene costo. El modelo de negocio de FleetSafe, una suscripción mensual por vehículo activo con los planes Free, Premium y Enterprise, se describe en la sección 1.1.1.
 
 ---
 
@@ -1933,11 +1933,11 @@ El command `ApplyAuthorizationResult` no lo origina un actor humano: lo desencad
 | | |
 |:---|:---|
 | **Aggregate** | `Subscription` |
-| **Commands** | `SubscribeCompany` · `CancelSubscription` |
+| **Commands** | `SubscribeCompany` · `CancelSubscription` · `CreateSubscriptionPayment` |
 | **Domain Events** | En la versión actual este contexto no publica domain events. |
 | **Queries** | `GetPlans` · `GetCurrentSubscriptionByCompanyId` |
 
-Los planes no son un aggregate que se persista: forman un catálogo fijo (`PlanCatalog`). Free no tiene costo y cubre hasta 5 vehículos; Premium cuesta S/ 15 por vehículo al mes y cubre hasta 50; Enterprise se acuerda con ventas. Suscribirse a otro plan o a otra cantidad de vehículos cancela la suscripción activa y crea una nueva.
+Los planes no son un aggregate que se persista: forman un catálogo fijo (`PlanCatalog`). Free no tiene costo y cubre hasta 5 vehículos; Premium cuesta S/ 15 por vehículo al mes y cubre hasta 50; Enterprise se acuerda con ventas. Suscribirse a otro plan o a otra cantidad de vehículos cancela la suscripción activa y crea una nueva. Un plan de pago se cobra primero con Stripe, en modo de prueba: el backend inicia el pago, la Web Application lo confirma con el formulario de pago de Stripe, sin que los datos de la tarjeta lleguen al backend, y la suscripción solo se crea con un pago completado que corresponda al plan, a la cantidad de vehículos y a la empresa, y que no se haya usado antes.
 
 ##### Policies entre contextos
 
@@ -1968,7 +1968,7 @@ El diagrama de contexto de FleetSafe muestra los actores que interactúan con la
 - **Driver:** responsable de realizar la inspección preoperacional del vehículo asignado antes de iniciar una operación.
 - **Visitor:** cliente potencial que evalúa la propuesta de valor de FleetSafe en el Website antes de crear una cuenta. Se incorpora como actor porque es el rol base de las User Stories del Website descritas en la sección 3.1.
 
-El sistema FleetSafe se representa como el recuadro central, y se identifican dos sistemas externos con los que interactúa: un servicio de correo electrónico (Resend), que avisa a una persona que se abrió su cuenta, y un servicio de almacenamiento de objetos (Azure Blob Storage), que guarda las fotografías de las inspecciones, las evidencias de las acciones correctivas y los archivos de los documentos vehiculares.
+El sistema FleetSafe se representa como el recuadro central, y se identifican tres sistemas externos con los que interactúa: un servicio de correo electrónico (Resend), que avisa a una persona que se abrió su cuenta; un servicio de almacenamiento de objetos (Azure Blob Storage), que guarda las fotografías de las inspecciones, las evidencias de las acciones correctivas y los archivos de los documentos vehiculares; y una pasarela de pago (Stripe, en modo de prueba), que cobra los planes de pago antes de suscribir a la empresa.
 
 ---
 
@@ -2052,7 +2052,7 @@ El container **Database** no cuenta con un diagrama de componentes propio porque
 | **Documentation Feature** | Angular Feature Module | Presenta los documentos de cada vehículo y su condición de vigencia. | Vehicle Documentation |
 | **Authorization Feature** | Angular Feature Module | Presenta la condición operativa de cada vehículo y permite al supervisor registrar el levantamiento de un bloqueo. | Evaluation and Authorization |
 | **Incident Feature** | Angular Feature Module | Presenta las incidencias de la flota, sus acciones correctivas, sus reparaciones y sus seguimientos. | Incident Management |
-| **Subscriptions Feature** | Angular Feature Module | Presenta al administrador los planes y la suscripción actual de su empresa, y permite suscribirse y cancelar. | Subscriptions |
+| **Subscriptions Feature** | Angular Feature Module | Presenta al administrador los planes y la suscripción actual de su empresa, y permite suscribirse, pagar el plan Premium con el formulario de pago de Stripe y cancelar. | Subscriptions |
 | **API Client** | Angular HttpClient | Centraliza las peticiones a los Web Services. | transversal |
 | **Authentication Interceptor** | Angular HTTP Interceptor | Adjunta el token de autenticación a cada petición saliente y gestiona las sesiones vencidas. | transversal |
 | **Role Guard** | Angular Route Guard | Restringe el acceso a cada ruta según el rol del usuario autenticado. | transversal |
@@ -2093,9 +2093,10 @@ Los cinco componentes transversales resuelven preocupaciones que no pertenecen a
 | | Incident Service | Spring Service | Registra y da seguimiento a las incidencias detectadas durante una inspección o durante la operación del vehículo. |
 | | Incident Repository | Spring Data JPA | Persiste y recupera tipos de incidencia, incidencias, acciones correctivas, reparaciones y seguimientos. |
 | **Subscriptions** | Subscription Controller | Spring REST Controller | Expone los endpoints de planes y de la suscripción de la empresa. |
-| | Subscription Service | Spring Service | Suscribe a la empresa a un plan de autoservicio, reemplaza o cancela su suscripción y responde la vigente. |
+| | Subscription Service | Spring Service | Inicia el pago de un plan de pago, suscribe a la empresa a un plan de autoservicio una vez que su pago se completó, reemplaza o cancela su suscripción y responde la vigente. |
 | | Plan Catalog | Java | Define los planes Free, Premium y Enterprise, con su precio por vehículo, su límite y sus funcionalidades. |
 | | Subscription Repository | Spring Data JPA | Persiste y recupera las suscripciones. |
+| | Payment Client | HTTP Client (Stripe) | Inicia y consulta los pagos de los planes de pago en la pasarela externa, en modo de prueba. |
 | **Shared** | Security Filter | Spring Security Filter | Verifica el token de autenticación de cada petición y resuelve los permisos del rol. |
 | | Localization Service | Spring MessageSource | Resuelve los mensajes que devuelve la API para `en_US` y `es_419`. |
 | | Storage Client | Azure Blob Storage SDK | Se comunica con el servicio externo de almacenamiento de objetos. |
@@ -2274,9 +2275,9 @@ El atributo `inspectionId` admite valor nulo y se acompaña de la enumeración `
 
 <img src="assets/Software-Object-Oriented-Design/backend-class-subscriptions.png" alt="Diagrama de clases del backend de Subscriptions" width="800">
 
-`Subscription` es la raíz del agregado. Registra el plan, la cantidad de vehículos cubiertos, el estado, las fechas y el usuario que suscribió a la empresa; `cancel` cambia el estado y elimina la fecha de renovación. El plan Free no tiene fecha de renovación y los planes de pago se renuevan un mes después del inicio. En esta versión no hay una pasarela de pago ni un proceso que ejecute la renovación.
+`Subscription` es la raíz del agregado. Registra el plan, la cantidad de vehículos cubiertos, el estado, las fechas y el usuario que suscribió a la empresa; `cancel` cambia el estado y elimina la fecha de renovación. El plan Free no tiene fecha de renovación y los planes de pago se renuevan un mes después del inicio. La suscripción a un plan de pago guarda el identificador del pago con el que se cobró. En esta versión no hay un proceso que ejecute la renovación.
 
-`PlanCatalog` define los tres planes como objetos de valor (`Plan`), de modo que no requieren una tabla. `SubscriptionCommandService` rechaza el plan Enterprise, que se acuerda con ventas, una cantidad de vehículos mayor que la que cubre el plan y la suscripción repetida al mismo plan con la misma cantidad.
+`PlanCatalog` define los tres planes como objetos de valor (`Plan`), de modo que no requieren una tabla. `SubscriptionCommandService` rechaza el plan Enterprise, que se acuerda con ventas, una cantidad de vehículos mayor que la que cubre el plan y la suscripción repetida al mismo plan con la misma cantidad. Para un plan de pago también rechaza la suscripción sin pago, con un pago que no se completó o que no corresponde a lo elegido, y con un pago ya usado. `PaymentService` es la interfaz de salida hacia la pasarela de pago, implementada con el API de Stripe; `PaymentOrder` y `Payment` son los objetos de valor del cobro y del pago iniciado.
 
 ---
 
@@ -2457,7 +2458,7 @@ Este contexto es responsable del registro, seguimiento y resolución de las inci
 
 Este contexto es responsable de la suscripción de cada empresa a la plataforma.
 
-- **subscriptions:** almacena cada suscripción, con la empresa, el plan, la cantidad de vehículos cubiertos, el estado, las fechas de inicio, renovación y cancelación, y el usuario que la registró. Un índice sobre `company_id` y `status` acompaña la consulta de la suscripción vigente.
+- **subscriptions:** almacena cada suscripción, con la empresa, el plan, la cantidad de vehículos cubiertos, el estado, las fechas de inicio, renovación y cancelación, el usuario que la registró y, en los planes de pago, el identificador del pago con el que se cobró (`payment_id`); el servicio impide usar un mismo pago dos veces. Un índice sobre `company_id` y `status` acompaña la consulta de la suscripción vigente.
 
 **Decisión de diseño: el catálogo de planes no es una tabla.** Los tres planes, sus precios, límites y funcionalidades se definen en el código (`PlanCatalog`). La tabla guarda únicamente el código del plan.
 

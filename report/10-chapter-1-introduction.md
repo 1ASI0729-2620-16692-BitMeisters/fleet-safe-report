@@ -37,7 +37,21 @@ Consolidar FleetSafe como una solución orientada al control preventivo y la hab
 
 #### Modelo de Negocio
 
-La propuesta inicial de FleetSafe no especifica un modelo de negocio, modalidad de suscripción ni estructura de precios. Por ello, estos aspectos quedan **pendientes de definición** y validación durante el desarrollo del proyecto.
+FleetSafe se ofrece como software como servicio (SaaS) mediante una **suscripción mensual por vehículo activo**. La propuesta inicial no definía el modelo de negocio; el equipo lo acordó en el Sprint 4, al incorporar el bounded context Subscriptions, y es el mismo que aplican el Backend RESTful API, la Web Application y el Landing Page.
+
+Cobrar por vehículo hace que el precio crezca con el tamaño de la flota: una empresa pequeña paga poco o nada, y una empresa grande paga en proporción a las unidades que controla. Los precios se expresan en soles (PEN).
+
+| Plan | Precio | Vehículos | Incluye | Cómo se contrata |
+|---|---|---|---|---|
+| **Free** | S/ 0 | Hasta 5 | Inspección preoperacional, registro de la flota y estado operativo de cada vehículo | El administrador se suscribe desde la Web Application |
+| **Premium** | S/ 15 por vehículo al mes | Hasta 50 | Lo del plan Free, más gestión de incidencias, documentación vehicular y seguimiento avanzado | El administrador se suscribe desde la Web Application |
+| **Enterprise** | Acordado con ventas | Más de 50 | Todas las funcionalidades, incluida la gestión de varias flotas | El visitante contacta a ventas desde el Landing Page |
+
+Por ejemplo, una empresa con 20 vehículos en el plan Premium paga S/ 300 al mes (20 × S/ 15).
+
+El plan Free cumple dos funciones: permite que las empresas pequeñas usen FleetSafe sin costo y que las empresas medianas lo prueben antes de pasar al plan Premium. El plan Enterprise se negocia porque las flotas grandes suelen requerir condiciones propias de volumen, soporte e implementación.
+
+A la fecha, la suscripción se registra en la Web Application sin cobro en línea. La integración con una pasarela de pago, en modo de prueba, figura como tarea pendiente del Sprint 4.
 
 #### Público Objetivo Principal
 
@@ -109,6 +123,15 @@ A continuación se presenta la ficha de cada integrante del equipo, indicando su
 | **Carrera** | Ingeniería de Software |
 | **Descripción** | Me interesa el desarrollo de aplicaciones web de punta a punta, desde el servicio en el backend hasta la pantalla que usa el cliente. Trabajo con Java y Spring Boot, TypeScript con Angular y Vue, bases de datos relacionales y control de versiones con Git y GitFlow bajo Conventional Commits. Me integré a BitMeisters en el Sprint 4, con la fusión de mi equipo anterior, y en FleetSafe desarrollé el historial de inspecciones de cada vehículo (US35) en el Backend RESTful API y en la Web Application. |
 | **Foto** | <img src="assets/team-members/team-arturo-valladolid.jpg" alt="Fotografía de Arturo Fernando Valladolid Jimenez" width="140"> |
+
+---
+
+| **Integrante** | Matthias Alonso Romero Veliz |
+|:---|:---|
+| **Código del Estudiante** | U20241B178 |
+| **Carrera** | Ingeniería de Software |
+| **Descripción** | Me interesa el desarrollo full stack y que las reglas del negocio se reflejen de forma coherente en cada capa de la solución. En FleetSafe asumí el bounded context de Subscriptions: implementé en el Backend RESTful API el catálogo de planes y la suscripción de la empresa, con sus reglas de límite de vehículos y sus pruebas automatizadas, construí en la Web Application las pantallas de planes y de suscripción actual, y conecté la Landing Page con ellas mostrando los precios acordados por el equipo. Aporto conocimientos en Java con Spring Boot, TypeScript con Angular y Angular Material, HTML, CSS y JavaScript, bases de datos relacionales con PostgreSQL, documentación de APIs con OpenAPI, y control de versiones con Git y GitFlow bajo Conventional Commits. Procuro que un mismo dato, como el precio de un plan, sea igual en el backend, en la aplicación y en el sitio web. |
+| **Foto** | <img src="assets/team-members/team-matthias-romero.jpg" alt="Fotografía de Matthias Alonso Romero Veliz" width="140"> |
 
 ---
 
