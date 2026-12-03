@@ -133,6 +133,13 @@ A continuación se presenta la ficha de cada integrante del equipo, indicando su
 | **Descripción** | Me interesa el desarrollo full stack y que las reglas del negocio se reflejen de forma coherente en cada capa de la solución. En FleetSafe asumí el bounded context de Subscriptions: implementé en el Backend RESTful API el catálogo de planes y la suscripción de la empresa, con sus reglas de límite de vehículos y sus pruebas automatizadas, construí en la Web Application las pantallas de planes y de suscripción actual, y conecté la Landing Page con ellas mostrando los precios acordados por el equipo. Aporto conocimientos en Java con Spring Boot, TypeScript con Angular y Angular Material, HTML, CSS y JavaScript, bases de datos relacionales con PostgreSQL, documentación de APIs con OpenAPI, y control de versiones con Git y GitFlow bajo Conventional Commits. Procuro que un mismo dato, como el precio de un plan, sea igual en el backend, en la aplicación y en el sitio web. |
 | **Foto** | <img src="assets/team-members/team-matthias-romero.jpg" alt="Fotografía de Matthias Alonso Romero Veliz" width="140"> |
 
+| **Integrante** | Fernanda Ysabella Diaz Vargas |
+|:---|:---|
+| **Código del Estudiante** | u202411843 |
+| **Carrera** | Ingeniería de Software |
+| **Descripción** | Soy estudiante de Ingeniería de Software en el sexto ciclo. En este trabajo CodeNova, me encargué del análisis y levantamiento de requisitos, liderando el Capítulo II. Desarrollé el análisis competitivo, la ejecución de entrevistas y la elaboración de los User Personas, User Journey Maps, Empathy Maps y el Event Storming. Mi experiencia en modelado de procesos y especificación de requisitos permitió traducir las necesidades de los usuarios en las bases del diseño de nuestro producto. |
+| **Foto** | <img src="assets/team-members/FernandaDiaz.jpg" alt="Fotografía de Juan Manuel Santos Torres" width="140"> |
+
 ---
 
 <a id="12-solution-profile"></a>
