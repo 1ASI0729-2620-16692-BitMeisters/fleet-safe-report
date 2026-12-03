@@ -1716,13 +1716,38 @@ Si el plan no cubre esa cantidad de vehículos o se acuerda con ventas, la respu
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review.
 
-[Completar: qué se desplegó en el Sprint 4.]
+En el Sprint 4 se mantuvieron publicados los tres productos de FleetSafe: la Landing Page y la Frontend Web Application en GitHub Pages, y los Web Services en Azure Container Apps. Se publicó la versión de la Frontend Web Application y la versión de los Web Services, que ya incluyen los módulos de planes, suscripciones y pagos de suscripción, conductores y asignaciones.
+
+**Web Services en Azure Container Apps**
+
+1. Se creó la aplicación de contenedor `fleetsafe-api` en Azure Container Apps, construida a partir del `Dockerfile` del repositorio `fleet-safe-web-services`. La imagen se genera en el workflow `Delivery` de GitHub Actions, que ejecuta las pruebas antes de publicarla.
+
+   
+
+2. Se registraron las variables de entorno de la aplicación: la conexión a la base de datos PostgreSQL (`DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`), el origen permitido por CORS (`CORS_ALLOWED_ORIGINS`), la clave de firma de los tokens (`JWT_SECRET`) y las de los servicios externos. No se guardó ningún secreto en el repositorio. El perfil `prod` de la imagen no inicia si faltan `DATABASE_URL` y `JWT_SECRET`.
+
+
+
+3. Se habilitó el ingreso HTTPS público de la aplicación. Al iniciar, Hibernate creó las tablas en PostgreSQL y se registró el primer administrador a partir de `ADMIN_EMAIL`, `ADMIN_PASSWORD` y `ADMIN_COMPANY_ID`. Los datos de demostración (`db/demo-data.sql`) se cargaron una sola vez con `psql`. La API quedó disponible en `https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io` y su documentación en `/swagger-ui/index.html`.
+
+
+**Frontend Web Application en GitHub Pages**
+
+4. La variable `backendApiBaseUrl` de `src/environments/environment.ts` apunta a `https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io/api/v1`, y el backend permite el origen de GitHub Pages mediante `CORS_ALLOWED_ORIGINS`.
+
+5. Al integrar la release en `main`, el workflow `Deploy to GitHub Pages` compiló la aplicación con `ng build --base-href /fleet-safe-web-application/` y la publicó en `https://1asi0729-2620-16692-bitmeisters.github.io/fleet-safe-web-application/`.
+
+
+**Landing Page en GitHub Pages**
+
+6. La Landing Page se publica desde el repositorio `fleet-safe-website` en `https://1asi0729-2620-16692-bitmeisters.github.io/fleet-safe-website/`. Sus botones de acción llevan a la pantalla de inicio de sesión de la aplicación web.
+
 
 | Producto | Repositorio | Plataforma | Estado | URL |
 |---|---|---|---|---|
-| Landing Page | `fleet-safe-website` | GitHub Pages | [Completar] | [Completar] |
-| Frontend Web Application | `fleet-safe-web-application` | GitHub Pages | [Completar] | [Completar] |
-| Backend RESTful API | `fleet-safe-web-services` | Azure Container Apps | [Completar] | [Completar] |
+| Landing Page | `fleet-safe-website` | GitHub Pages | Desplegado | https://1asi0729-2620-16692-bitmeisters.github.io/fleet-safe-website/ |
+| Frontend Web Application | `fleet-safe-web-application` | GitHub Pages | Desplegado | https://1asi0729-2620-16692-bitmeisters.github.io/fleet-safe-web-application/ |
+| Backend RESTful API | `fleet-safe-web-services` | Azure Container Apps | Desplegado | https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io/ |
 
 [Completar: pasos del despliegue, con capturas y su explicación.]
 
@@ -1730,20 +1755,44 @@ Si el plan no cubre esa cantidad de vehículos o se acuerda con ventas, la respu
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint.
 
-[Completar: explicación de cómo colaboró el equipo (organización, ramas, Pull Requests, revisiones y coordinación).]
+El equipo trabajó el Sprint 4 desde el 2026-11-27, fecha de la reunión de planificación por Google Meet, con el tablero de Trello como fuente de las tareas y de su estado. El código se integra con GitFlow: cada tarea se desarrolla en una rama `feature` creada desde `develop`, sus commits siguen Conventional Commits y se incorpora a `develop` mediante un Pull Request; en el backend, cada Pull Request ejecuta las pruebas automáticas contra PostgreSQL. Cada bounded context tiene un integrante líder (sección 5.2.4.2), que coordina los cambios de ese contexto en el Backend RESTful API y en la Web Application.
 
-| Integrante | GitHub Username | Commits en el Backend RESTful API | Commits en la Web Application | Commits en el Landing Page | Commits en el informe | Aporte principal |
-|---|---|---:|---:|---:|---:|---|
-| Espino Flores, Alejandro | CafecitoSKR | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Palacin Lazo, Gerardo Valentin | GeraldP03 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Diaz Vargas, Fernanda Ysabella | Fern9901 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | 16 | 14 | 3 | 9 | Bounded context Subscriptions: API de planes y suscripciones (US50) en el backend, pantallas de planes y de suscripción actual (US48 y US49) en la Web Application, cobro de los planes de pago con Stripe en modo de prueba en el backend y en la Web Application (integración externa), precios de los planes con enlace a la pantalla de planes en el Landing Page (contribución a US46) y corrección de la prueba de reevaluación que fallaba en develop |
-| Valladolid Jimenez, Arturo Fernando | artuvall | 7 | 7 | — | 4 | Historial de inspecciones de un vehículo (US35) en el backend y en la Web Application |
+La siguiente tabla resume los commits registrados en `develop` a nombre de cada integrante durante el Sprint 4, desde el 2026-11-27, sin considerar los commits de integración de ramas:
 
-[Completar: aporte concreto de cada integrante y con quién coordinó.]
+| Integrante | GitHub | fleet-safe-web-services | fleet-safe-web-application | fleet-safe-website | fleet-safe-report | Total |
+|:---|:---|---:|---:|---:|---:|---:|
+| Espino Flores, Alejandro | CafecitoSKR | 7 | 5 | 3 | 5 | 20 |
+| Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | 5 | 3 | 6 | 5 | 19 |
+| Palacin Lazo, Gerardo Valentin | GeraldP03 | 4 | 25 | 1 | 10 | 40 |
+| Diaz Vargas, Fernanda Ysabella | Fern9901 | 25 | 19 | 0 | 0 | 44 |
+| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | 16 | 14 | 3 | 9 | 42 |
+| Valladolid Jimenez, Arturo Fernando | artuvall | 15 | 25 | 0 | 4 | 44 |
+| **Total** | | **72** | **91** | **13** | **33** | **209** |
 
-[Completar: capturas de GitHub Insights, cada una acompañada de lo que demuestra.]
+Las siguientes capturas corresponden a los analíticos de GitHub. La vista Contributors cubre los últimos tres meses, excluye los commits de integración y considera la rama principal de cada repositorio, por lo que sus totales acumulan Sprints anteriores. La vista Commits muestra la actividad semanal del último año.
+
+**fleet-safe-web-services.** La versión 0.5.0 del Backend RESTful API incorpora el bounded context Subscriptions, los servicios de conductores y de asignaciones de vehículos, el historial de inspecciones con filtro por periodo y la consulta de las evaluaciones de un vehículo, y nombra las rutas como recursos.
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_webService.png" alt="Vista Contributors del repositorio fleet-safe-web-services" width="800">
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_webService2.png" alt="Vista Commits del repositorio fleet-safe-web-services durante el último año" width="800">
+
+**fleet-safe-web-application.** La versión 0.7.0 de la Web Application incorpora la comparación de planes y la suscripción de la empresa, el panel de estado de la flota, la reevaluación de vehículos y el cambio de estado de las incidencias, el historial de inspecciones, los conductores y las asignaciones, la continuación de una inspección en curso y el diseño homologado con el website, con un menú propio para cada rol.
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_webApp.png" alt="Vista Contributors del repositorio fleet-safe-web-application" width="800">
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_webApp2.png" alt="Vista Commits del repositorio fleet-safe-web-application durante el último año" width="800">
+
+**fleet-safe-website.** 
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_website1.png" alt="Vista Contributors del repositorio fleet-safe-website" width="800">
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_website2.png" alt="Vista Commits del repositorio fleet-safe-website durante el último año" width="800">
+
+**fleet-safe-report.** En el Sprint 4 se registran la planificación, el tablero, las evidencias de ejecución y la documentación de los servicios, las entrevistas de validación, el video About-the-Product y las correcciones del informe. 
+<img src="assets/teamCollaborationInsights/sprint4/prueba_report.png" alt="Vista Contributors del repositorio fleet-safe-report" width="800">
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_report2.png" alt="Vista Commits del repositorio fleet-safe-report durante el último año" width="800">
 
 <a id="53-validation-interviews"></a>
 ## 5.3. Validation Interviews.
