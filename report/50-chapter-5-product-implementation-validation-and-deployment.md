@@ -1582,19 +1582,21 @@ Las capturas muestran la versión 0.7.0 de la Frontend Web Application, visible 
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review.
 
-En el Sprint 4 el Backend RESTful API incorpora el bounded context Subscriptions, los servicios de conductores y asignaciones y la consulta del historial de inspecciones de un vehículo. La documentación OpenAPI se genera con Springdoc y se consulta con Swagger UI; el contrato se mantiene en la carpeta `openapi` del repositorio, que incluye el archivo `subscriptions.yaml`.
+El Backend RESTful API expone 70 endpoints, agrupados por recurso en la documentación. En el Sprint 4 se incorpora el bounded context Subscriptions (catálogo de planes, suscripción de la empresa, suscripción vigente y cancelación), los servicios de conductores y de asignaciones de vehículos, y la consulta del historial de inspecciones de un vehículo con filtro por periodo y contadores de elementos, junto con las evaluaciones de esas inspecciones. La documentación OpenAPI se genera con Springdoc a partir del código y se consulta con Swagger UI; el contrato se mantiene también en la carpeta `openapi` del repositorio, con un archivo por bounded context, entre ellos `subscriptions.yaml`.
+
+- Documentación desplegada (Swagger UI): https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io/swagger-ui.html#
 
 - Contrato: https://github.com/1ASI0729-2620-16692-BitMeisters/fleet-safe-web-services/blob/develop/openapi/openapi.yaml
+- Repositorio de los Web Services: https://github.com/1ASI0729-2620-16692-BitMeisters/fleet-safe-web-services
 
-Todas las rutas cuelgan de `/api/v1` y las siguientes exigen el token de acceso en la cabecera `Authorization: Bearer <token>`.
+Todas las rutas cuelgan de `/api/v1`. Todas, salvo `POST /tokens`, exigen el token de acceso en la cabecera `Authorization: Bearer <token>`; en Swagger UI se ingresa una sola vez con el botón **Authorize**. Los errores responden con los códigos indicados en cada fila y con un mensaje en inglés o en español, según el idioma de la solicitud.
 
 **Servicios agregados**
 
 | Endpoint | Acciones implementadas | Verbo HTTP | Sintaxis de llamada | Parámetros | Response |
 |---|---|---|---|---|---|
 | `/plans` | Consultar el catálogo de planes | GET | `GET /api/v1/plans` | — | `200` con cada plan: `code`, `monthlyPricePerVehicle`, `currency`, `maxVehicles`, `selfService` y `features`. |
-| `/subscriptions` | Suscribir la empresa a un plan | POST | `POST /api/v1/subscriptions` | Cuerpo: `planCode`, `vehicles` (mínimo 1) y, en un plan de pago, `paymentId` | `201` con la suscripción; `400` datos no válidos; `403` rol sin permiso; `409` misma suscripción ya activa o pago ya usado; `422` el plan no cubre esa cantidad o se acuerda con ventas, o falta el pago, no se completó o no corresponde a lo elegido. Solo `ADMINISTRATOR`. |
-| `/subscription-payments` | Iniciar el pago de un plan de pago en Stripe (modo de prueba) | POST | `POST /api/v1/subscription-payments` | Cuerpo: `planCode`, `vehicles` (mínimo 1) | `201` con `id`, `clientSecret`, `amount` y `currency`; `400`; `403`; `409` misma suscripción ya activa; `422` el plan no requiere pago o no cubre esa cantidad; `503` la pasarela de pago no está configurada. Solo `ADMINISTRATOR`. |
+| `/subscriptions` | Suscribir la empresa a un plan | POST | `POST /api/v1/subscriptions` | Cuerpo: `planCode`, `vehicles` (mínimo 1) | `201` con la suscripción; `400` datos no válidos; `403` rol sin permiso; `409` misma suscripción ya activa; `422` el plan no cubre esa cantidad o se acuerda con ventas. Solo `ADMINISTRATOR`. |
 | `/subscriptions/current` | Consultar la suscripción vigente | GET | `GET /api/v1/subscriptions/current` | — | `200` con `planCode`, `vehicles`, `monthlyTotal`, `status` y fechas; `404` si no hay una suscripción activa. |
 | `/subscriptions/{id}` | Cancelar una suscripción | PATCH | `PATCH /api/v1/subscriptions/{id}` | `id`; cuerpo: `status` = `CANCELLED` | `200` con la suscripción cancelada; `400`; `403`; `404` no existe en la empresa; `409` ya cancelada. Solo `ADMINISTRATOR`. |
 | `/drivers` | Registrar un conductor | POST | `POST /api/v1/drivers` | Cuerpo: `userId`, `licenseNumber` (máximo 20), `licenseExpirationDate` | `201` con el conductor; `400`; `409` la cuenta ya es de un conductor; `422` la cuenta no existe. Supervisor y administrador. |
@@ -1605,6 +1607,51 @@ Todas las rutas cuelgan de `/api/v1` y las siguientes exigen el token de acceso 
 | `/vehicle-assignments/{id}/close` | Finalizar una asignación | POST | `POST /api/v1/vehicle-assignments/{id}/close` | `id` | `200` con la asignación cerrada; `404`; `409` ya cerrada. Supervisor y administrador. |
 | `/inspections` | Consultar el historial de inspecciones de un vehículo, con filtro por periodo | GET | `GET /api/v1/inspections?vehicleId={id}&from={inicio}&to={fin}` | `vehicleId`; opcionales `from` y `to` (fecha y hora ISO 8601, ambos incluidos, comparados con el inicio de la inspección) | `200` con las inspecciones, de la más reciente a la más antigua; cada una incluye `okCount`, `observedCount` y `failedCount`; `400` si `from` es posterior a `to` o si se indica un periodo sin `vehicleId`. El conductor solo recibe las inspecciones que realizó. |
 | `/evaluations` | Consultar el resultado de la evaluación de cada inspección de un vehículo | GET | `GET /api/v1/evaluations?vehicleId={id}` | `vehicleId` | `200` con `inspectionId`, `evaluationId`, `status` (`ENABLED`, `OBSERVED` o `NOT_ENABLED`) y `evaluatedAt` de cada inspección evaluada. Supervisor y administrador. |
+Documentación desplegada de estos servicios en Swagger UI: [Subscriptions](https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io/swagger-ui.html#/Subscriptions), [Fleet Management](https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io/swagger-ui.html#/Fleet%20Management), [Inspections](https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io/swagger-ui.html#/Inspections) y [Evaluations](https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io/swagger-ui.html#/Evaluations).
+
+**Ejemplos de respuesta.** Los siguientes cuerpos usan datos de muestra y siguen el esquema publicado en el contrato.
+
+`GET /api/v1/plans` responde `200` con una lista; cada plan indica su precio por vehículo al mes, la moneda, el máximo de vehículos que cubre, si se contrata sin pasar por ventas y las funciones que incluye. Un plan Enterprise devuelve `monthlyPricePerVehicle` y `maxVehicles` en `null`, porque se acuerda con ventas y no tiene límite.
+
+```json
+{
+  "code": "PREMIUM",
+  "monthlyPricePerVehicle": 15.00,
+  "currency": "PEN",
+  "maxVehicles": 50,
+  "selfService": true,
+  "features": ["PRE_OPERATIONAL_INSPECTION", "FLEET_REGISTRY", "OPERATIONAL_STATUS",
+               "ADVANCED_FOLLOW_UP", "INCIDENT_MANAGEMENT", "VEHICLE_DOCUMENTATION"]
+}
+```
+
+`POST /api/v1/subscriptions` con el cuerpo `{ "planCode": "FREE", "vehicles": 2 }` responde `201` con la suscripción creada. En el plan gratuito el `monthlyTotal` es 0 y `renewsAt` es `null`; en un plan de pago, el `monthlyTotal` es el precio por vehículo multiplicado por los vehículos cubiertos.
+
+```json
+{
+  "id": "2e0a32cf-a579-4f28-9ff8-80431bbaf2e5",
+  "companyId": "d17a43b3-d05a-41ea-906f-5dac972462c0",
+  "planCode": "FREE",
+  "vehicles": 2,
+  "monthlyTotal": 0,
+  "currency": "PEN",
+  "status": "ACTIVE",
+  "startedAt": "2026-12-03T02:10:48.141328Z",
+  "renewsAt": null,
+  "cancelledAt": null
+}
+```
+
+Si el plan no cubre esa cantidad de vehículos o se acuerda con ventas, la respuesta es `422` con el formato de error `application/problem+json`; si la empresa ya tiene esa misma suscripción activa, es `409`.
+
+```json
+{
+  "type": "about:blank",
+  "title": "Unprocessable Content",
+  "status": 422,
+  "detail": "The Enterprise plan is agreed with sales. Contact sales to subscribe to it."
+}
+```
 
 **Rutas que difieren de las documentadas en el Sprint 3.** Al contrastar la tabla de la sección 5.2.3.6 con el código de la rama `develop` al 2026-12-01, las siguientes rutas figuran allí con otra forma. La ruta vigente es la de la segunda columna, que es la que publica Swagger UI. Los commits `refactor(incident)`, `refactor(inspection)` y `refactor(evaluation)` del 2026-11-12 y 2026-11-13 renombraron rutas de esos tres bounded contexts como recursos, por lo que la tabla del Sprint 3 quedó desactualizada.
 
@@ -1627,21 +1674,80 @@ Todas las rutas cuelgan de `/api/v1` y las siguientes exigen el token de acceso 
 | `POST /inspections/{id}/results/{resultId}/observations` | `POST /inspections/{id}/observations` |
 | `POST /inspections/{id}/results/{resultId}/observations/{observationId}/evidences` | `POST /inspections/{id}/evidences` |
 
-[Completar: capturas de Swagger UI con las pruebas de Subscriptions, conductores y asignaciones, sin mostrar tokens ni contraseñas.]
+**Swagger UI en ejecución.** Las siguientes capturas se tomaron en Swagger UI con las cuentas de prueba del equipo y datos de muestra, autorizadas con el token de acceso, que no se muestra. 
 
-[Completar: commits relacionados con la documentación de los servicios.]
+**Vista general.** Swagger UI presenta la versión 0.5.0 de la API con sus 70 endpoints agrupados por recurso, entre ellos Subscriptions, Fleet Management, Inspections y Evaluations.
+
+<table>
+<tr>
+<td><img src="assets/sprint4-execution-evidence/service-documentation/overview_swagger.png" alt="Swagger UI, vista general de los grupos de servicios, parte 1 de 5" width="260"></td>
+<td><img src="assets/sprint4-execution-evidence/service-documentation/overview_swagger2.png" alt="Swagger UI, vista general de los grupos de servicios, parte 2 de 5" width="260"></td>
+<td><img src="assets/sprint4-execution-evidence/service-documentation/overview_swagger3.png" alt="Swagger UI, vista general de los grupos de servicios, parte 3 de 5" width="260"></td>
+</tr>
+<tr>
+<td><img src="assets/sprint4-execution-evidence/service-documentation/overview_swagger4.png" alt="Swagger UI, vista general de los grupos de servicios, parte 4 de 5" width="260"></td>
+<td><img src="assets/sprint4-execution-evidence/service-documentation/overview_swagger5.png" alt="Swagger UI, vista general de los grupos de servicios, parte 5 de 5" width="260"></td>
+<td></td>
+</tr>
+</table>
+
+**Subscriptions.** `GET /api/v1/plans` devuelve el catálogo de planes, y `POST /api/v1/subscriptions` suscribe a la empresa a un plan para una cantidad de vehículos y responde `201 Created` con la suscripción y su total mensual.
+
+<img src="assets/sprint4-execution-evidence/service-documentation/swagger-plans.png" alt="Respuesta 200 OK de GET /api/v1/plans con el catálogo de planes, desde Swagger UI en el entorno desplegado" width="800">
+
+<img src="assets/sprint4-execution-evidence/service-documentation/swagger-subscription.png" alt="Respuesta 201 Created de POST /api/v1/subscriptions con la suscripción creada, desde Swagger UI en el entorno desplegado" width="800">
+
+**Conductores y asignaciones.** `POST /api/v1/vehicle-assignments` asigna un vehículo a un conductor y responde `201 Created`. Un vehículo no habilitado o un conductor con licencia vencida se rechazan con `422`, y uno que ya tiene asignación, con `409`. En la segunda captura, repetir la misma petición se rechaza con `409` porque el vehículo ya tiene una asignación activa.
+
+<img src="assets/sprint4-execution-evidence/service-documentation/swagger-assignment.png" alt="Respuesta 201 Created de POST /api/v1/vehicle-assignments con la asignación creada, desde Swagger UI en el entorno desplegado" width="800">
+
+<img src="assets/sprint4-execution-evidence/service-documentation/swagger-assignment-error.png" alt="Respuesta 409 Conflict de POST /api/v1/vehicle-assignments cuando el vehículo ya tiene una asignación activa, desde Swagger UI" width="800">
+
+**Commits relacionados con la documentación de los servicios.** Repositorio: https://github.com/1ASI0729-2620-16692-BitMeisters/fleet-safe-web-services
+
+| Repositorio | Rama | Commit | Mensaje | Issue | Fecha |
+|---|---|---|---|---|---|
+| Web-Services | feature/us50-subscriptions-api | 2b3b71d | docs(subscriptions): document the plans and subscriptions API | — | 2026-11-30 |
+| Web-Services | feature/us35-inspection-history | 5dd1ae9 | docs(openapi): describe the period filter and item counts of the inspection history | — | 2026-12-01 |
+| Web-Services | feature/us35-inspection-history | ee8db6f | docs: record the inspection history | — | 2026-12-01 |
+
 
 <a id="5247-software-deployment-evidence-for-sprint-review-4"></a>
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review.
 
-[Completar: qué se desplegó en el Sprint 4.]
+En el Sprint 4 se mantuvieron publicados los tres productos de FleetSafe: la Landing Page y la Frontend Web Application en GitHub Pages, y los Web Services en Azure Container Apps. Se publicó la versión de la Frontend Web Application y la versión de los Web Services, que ya incluyen los módulos de planes, suscripciones y pagos de suscripción, conductores y asignaciones.
+
+**Web Services en Azure Container Apps**
+
+1. Se creó la aplicación de contenedor `fleetsafe-api` en Azure Container Apps, construida a partir del `Dockerfile` del repositorio `fleet-safe-web-services`. La imagen se genera en el workflow `Delivery` de GitHub Actions, que ejecuta las pruebas antes de publicarla.
+
+   
+
+2. Se registraron las variables de entorno de la aplicación: la conexión a la base de datos PostgreSQL (`DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`), el origen permitido por CORS (`CORS_ALLOWED_ORIGINS`), la clave de firma de los tokens (`JWT_SECRET`) y las de los servicios externos. No se guardó ningún secreto en el repositorio. El perfil `prod` de la imagen no inicia si faltan `DATABASE_URL` y `JWT_SECRET`.
+
+
+
+3. Se habilitó el ingreso HTTPS público de la aplicación. Al iniciar, Hibernate creó las tablas en PostgreSQL y se registró el primer administrador a partir de `ADMIN_EMAIL`, `ADMIN_PASSWORD` y `ADMIN_COMPANY_ID`. Los datos de demostración (`db/demo-data.sql`) se cargaron una sola vez con `psql`. La API quedó disponible en `https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io` y su documentación en `/swagger-ui/index.html`.
+
+
+**Frontend Web Application en GitHub Pages**
+
+4. La variable `backendApiBaseUrl` de `src/environments/environment.ts` apunta a `https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io/api/v1`, y el backend permite el origen de GitHub Pages mediante `CORS_ALLOWED_ORIGINS`.
+
+5. Al integrar la release en `main`, el workflow `Deploy to GitHub Pages` compiló la aplicación con `ng build --base-href /fleet-safe-web-application/` y la publicó en `https://1asi0729-2620-16692-bitmeisters.github.io/fleet-safe-web-application/`.
+
+
+**Landing Page en GitHub Pages**
+
+6. La Landing Page se publica desde el repositorio `fleet-safe-website` en `https://1asi0729-2620-16692-bitmeisters.github.io/fleet-safe-website/`. Sus botones de acción llevan a la pantalla de inicio de sesión de la aplicación web.
+
 
 | Producto | Repositorio | Plataforma | Estado | URL |
 |---|---|---|---|---|
-| Landing Page | `fleet-safe-website` | GitHub Pages | [Completar] | [Completar] |
-| Frontend Web Application | `fleet-safe-web-application` | GitHub Pages | [Completar] | [Completar] |
-| Backend RESTful API | `fleet-safe-web-services` | Azure Container Apps | [Completar] | [Completar] |
+| Landing Page | `fleet-safe-website` | GitHub Pages | Desplegado | https://1asi0729-2620-16692-bitmeisters.github.io/fleet-safe-website/ |
+| Frontend Web Application | `fleet-safe-web-application` | GitHub Pages | Desplegado | https://1asi0729-2620-16692-bitmeisters.github.io/fleet-safe-web-application/ |
+| Backend RESTful API | `fleet-safe-web-services` | Azure Container Apps | Desplegado | https://fleetsafe-api.nicesky-02088f36.chilecentral.azurecontainerapps.io/ |
 
 [Completar: pasos del despliegue, con capturas y su explicación.]
 
@@ -1649,53 +1755,104 @@ Todas las rutas cuelgan de `/api/v1` y las siguientes exigen el token de acceso 
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint.
 
-[Completar: explicación de cómo colaboró el equipo (organización, ramas, Pull Requests, revisiones y coordinación).]
+El equipo trabajó el Sprint 4 desde el 2026-11-27, fecha de la reunión de planificación por Google Meet, con el tablero de Trello como fuente de las tareas y de su estado. El código se integra con GitFlow: cada tarea se desarrolla en una rama `feature` creada desde `develop`, sus commits siguen Conventional Commits y se incorpora a `develop` mediante un Pull Request; en el backend, cada Pull Request ejecuta las pruebas automáticas contra PostgreSQL. Cada bounded context tiene un integrante líder (sección 5.2.4.2), que coordina los cambios de ese contexto en el Backend RESTful API y en la Web Application.
 
-| Integrante | GitHub Username | Commits en el Backend RESTful API | Commits en la Web Application | Commits en el Landing Page | Commits en el informe | Aporte principal |
-|---|---|---:|---:|---:|---:|---|
-| Espino Flores, Alejandro | CafecitoSKR | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Palacin Lazo, Gerardo Valentin | GeraldP03 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Diaz Vargas, Fernanda Ysabella | Fern9901 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | 16 | 14 | 3 | 9 | Bounded context Subscriptions: API de planes y suscripciones (US50) en el backend, pantallas de planes y de suscripción actual (US48 y US49) en la Web Application, cobro de los planes de pago con Stripe en modo de prueba en el backend y en la Web Application (integración externa), precios de los planes con enlace a la pantalla de planes en el Landing Page (contribución a US46) y corrección de la prueba de reevaluación que fallaba en develop |
-| Valladolid Jimenez, Arturo Fernando | artuvall | 7 | 7 | — | 4 | Historial de inspecciones de un vehículo (US35) en el backend y en la Web Application |
+La siguiente tabla resume los commits registrados en `develop` a nombre de cada integrante durante el Sprint 4, desde el 2026-11-27, sin considerar los commits de integración de ramas:
 
-[Completar: aporte concreto de cada integrante y con quién coordinó.]
+| Integrante | GitHub | fleet-safe-web-services | fleet-safe-web-application | fleet-safe-website | fleet-safe-report | Total |
+|:---|:---|---:|---:|---:|---:|---:|
+| Espino Flores, Alejandro | CafecitoSKR | 7 | 5 | 3 | 5 | 20 |
+| Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | 5 | 3 | 6 | 5 | 19 |
+| Palacin Lazo, Gerardo Valentin | GeraldP03 | 4 | 25 | 1 | 10 | 40 |
+| Diaz Vargas, Fernanda Ysabella | Fern9901 | 25 | 19 | 0 | 0 | 44 |
+| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | 16 | 14 | 3 | 9 | 42 |
+| Valladolid Jimenez, Arturo Fernando | artuvall | 15 | 25 | 0 | 4 | 44 |
+| **Total** | | **72** | **91** | **13** | **33** | **209** |
 
-[Completar: capturas de GitHub Insights, cada una acompañada de lo que demuestra.]
+Las siguientes capturas corresponden a los analíticos de GitHub. La vista Contributors cubre los últimos tres meses, excluye los commits de integración y considera la rama principal de cada repositorio, por lo que sus totales acumulan Sprints anteriores. La vista Commits muestra la actividad semanal del último año.
+
+**fleet-safe-web-services.** La versión 0.5.0 del Backend RESTful API incorpora el bounded context Subscriptions, los servicios de conductores y de asignaciones de vehículos, el historial de inspecciones con filtro por periodo y la consulta de las evaluaciones de un vehículo, y nombra las rutas como recursos.
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_webService.png" alt="Vista Contributors del repositorio fleet-safe-web-services" width="800">
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_webService2.png" alt="Vista Commits del repositorio fleet-safe-web-services durante el último año" width="800">
+
+**fleet-safe-web-application.** La versión 0.7.0 de la Web Application incorpora la comparación de planes y la suscripción de la empresa, el panel de estado de la flota, la reevaluación de vehículos y el cambio de estado de las incidencias, el historial de inspecciones, los conductores y las asignaciones, la continuación de una inspección en curso y el diseño homologado con el website, con un menú propio para cada rol.
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_webApp.png" alt="Vista Contributors del repositorio fleet-safe-web-application" width="800">
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_webApp2.png" alt="Vista Commits del repositorio fleet-safe-web-application durante el último año" width="800">
+
+**fleet-safe-website.** 
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_website1.png" alt="Vista Contributors del repositorio fleet-safe-website" width="800">
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_website2.png" alt="Vista Commits del repositorio fleet-safe-website durante el último año" width="800">
+
+**fleet-safe-report.** En el Sprint 4 se registran la planificación, el tablero, las evidencias de ejecución y la documentación de los servicios, las entrevistas de validación, el video About-the-Product y las correcciones del informe. 
+<img src="assets/teamCollaborationInsights/sprint4/prueba_report.png" alt="Vista Contributors del repositorio fleet-safe-report" width="800">
+
+<img src="assets/teamCollaborationInsights/sprint4/prueba_report2.png" alt="Vista Commits del repositorio fleet-safe-report durante el último año" width="800">
 
 <a id="53-validation-interviews"></a>
 ## 5.3. Validation Interviews.
 
+Las entrevistas de validación se realizan cuando los segmentos objetivo pueden interactuar con el Landing Page y con la Web Application desplegados. En esta sección se presenta su diseño y el registro de las entrevistas realizadas sobre la primera versión de la Web Application.
+
 <a id="531-diseno-de-entrevistas"></a>
 ### 5.3.1. Diseño de Entrevistas.
+
+El diseño considera entrevistar a representantes de cada segmento objetivo, preferentemente de quienes participaron en las entrevistas de Needfinding (sección 2.2), para contrastar su situación actual con la experiencia que ofrece FleetSafe. Cada sesión se graba en video con la autorización del participante y comienza con la navegación libre del Landing Page, seguida de la ejecución de las tareas de su segmento en la Web Application, con una cuenta de demostración del rol que le corresponde. Los recorridos siguen los User Flow Diagrams de la sección 4.4.4, planteados desde los User Personas de la sección 2.3.1.
+
+| Segmento | Escenario | Tareas que realiza el participante |
+|:---|:---|:---|
+| Empresas de transporte de carga | El administrador revisa el estado de su flota y su plan. | Encontrar en el Landing Page la llamada a la acción de su segmento. Comparar los planes y sus precios por vehículo. Consultar en el panel de inicio el estado de la flota. Revisar en Evaluation and Authorization qué vehículos están habilitados. |
+| Supervisores o encargados de flota | La supervisora revisa si sus vehículos pueden operar. | Registrar una incidencia de un vehículo. Consultar el estado operativo de los vehículos. Registrar un vehículo y asignarlo a un conductor. Consultar los documentos de un vehículo y sus fechas de vencimiento. |
+| Conductores de vehículos de carga | El conductor revisa su vehículo antes de salir. | Consultar el vehículo que tiene asignado. Realizar la inspección preoperacional y registrar una observación en un elemento observado o con falla. Reportar una incidencia. |
+
+Al finalizar las tareas se formulan las siguientes preguntas:
+
+| # | Pregunta |
+|:---:|:---|
+| 1 | ¿Qué fue lo primero que entendió que hace FleetSafe al ingresar al sitio? |
+| 2 | ¿En qué momento dudó sobre qué hacer a continuación? |
+| 3 | ¿Qué información esperaba encontrar y no encontró? |
+| 4 | ¿Cómo compara esta forma de trabajo con la que utiliza hoy? |
+| 5 | ¿Qué cambiaría para utilizarlo durante su jornada? |
+| 6 | ¿Lo recomendaría a otra persona de su rubro? ¿Por qué? |
 
 <a id="532-registro-de-entrevistas"></a>
 ### 5.3.2. Registro de Entrevistas.
 
-#### Segmento: Supervisores o encargados de flota
+La entrevista la realizó Alejandro Espino Flores el 2026-11-14 a las 18:14 h, con una duración de 6 minutos con 48 segundos. Se entrevistó a un representante del segmento de supervisores o encargados de flota, que recorrió el Landing Page y los módulos de Gestión de incidencias, Evaluación y autorización, Gestión de flota y Documentación vehicular de la Web Application, con la cuenta de demostración de supervisora de flota. La sesión se grabó en video. Los segmentos de empresas de transporte de carga y de conductores de vehículos de carga no cuentan todavía con una entrevista de validación.
 
-##### Entrevista 1 — Oscar Taza Cordero
+**Segmento Objetivo 2: Supervisores o encargados de flota**
 
-* **Segmento:** Supervisores o encargados de flota
-* **Cargo / Ocupación:** Encargado de la gestión de las flotas de su empresa
-* **Edad:** 28 años
-* **Distrito de residencia:** Chaclacayo
-* **Fecha y hora:** 14 de noviembre de 2026 — 18:14 h
-* **Duración:** 6 minutos con 48 segundos
-* **Entrevistador:** Alejandro Espino Flores
-* **Elementos evaluados:** Landing Page y Web Application (Gestión de incidencias, Evaluación y autorización, Gestión de flota y Documentación vehicular), con la cuenta de demostración de supervisora de flota.
-* **URL de la grabación:** [Link de la entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202122129_upc_edu_pe/IQBUThPU9DW8QbkWqwOgjlvsAV4q-vTu5LY7vpCCmBWZ-Yo?e=vNi07G) (Timestamp: `00:00 - 06:48`)
-* **Evidencia de la sesión:**
-  <img src="assets/sprint3/validation/entrevista-oscar-taza.jpg" alt="Captura de la entrevista de validación con Oscar Taza Cordero" width="600">
+| # | Nombres y Apellidos | Edad | Distrito | Screenshot | Stream |
+|:---:|:---|:---:|:---|:---:|:---|
+| 1 | Oscar Taza Cordero | 28 años | Chaclacayo | <img src="assets/sprint3/validation/entrevista-oscar-taza.jpg" alt="Captura de la entrevista de validación con Oscar Taza Cordero" width="100"> | https://upcedupe-my.sharepoint.com/personal/u202122129_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu202122129%5Fupc%5Fedu%5Fpe%2FDocuments%2Fupc%2Dpre%2D202620%2D1asi0729%2D16692%2Dbitmeisters%2Dvalidation%2Dsprint%2D3%2Dentrevista%2Doscar%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E79ac509b%2D19ab%2D4e16%2D8691%2Db3b367e1c982 |
 
-* **Resumen de la sesión:**
-  * *Control actual:* lleva el control de su flota en un cuaderno, con papel y lápiz.
-  * *Landing Page:* la página se mostró en inglés y pidió cambiarla a español antes de continuar. Entendió que FleetSafe sirve para gestionar vehículos y flotas y lo asoció con reportes de accidentes, sin mencionar la inspección preoperacional, que es la función principal.
-  * *Gestión de incidencias:* identificó que una incidencia es un reporte sobre un vehículo que no puede operar con normalidad. Registró un choque como incidencia crítica sin ayuda y calificó el proceso como "nada complicado".
-  * *Gestión de flota:* interpretó el resumen de flotas como "algo visual" y esperaba poder entrar a la flota desde él. Registró un vehículo sin problemas y propuso agregar un botón para regresar al panel de Gestión de flota desde la lista de vehículos.
-  * *Documentación vehicular:* relacionó los documentos con un registro de incidentes; no identificó que la sección controla el vencimiento de documentos como el SOAT o la revisión técnica.
-  * *Valoración final:* consideró la aplicación "muy fácil" de usar porque los formularios no son extensos, y la recomendaría a un dueño de flota que necesite una gestión rápida.
+*Resumen de entrevista 1:*
+
+Oscar Taza Cordero, encargado de la gestión de las flotas de su empresa, representa al segmento de supervisores o encargados de flota. Hoy lleva el control de su flota en un cuaderno, con papel y lápiz.
+
+Al abrir el Landing Page, la página se mostró en inglés y pidió cambiarla a español antes de continuar. Entendió que FleetSafe sirve para gestionar vehículos y flotas y lo asoció con reportes de accidentes, sin mencionar la inspección preoperacional, que es la función principal. En Gestión de incidencias identificó que una incidencia es un reporte sobre un vehículo que no puede operar con normalidad, registró un choque como incidencia crítica sin ayuda y calificó el proceso como "nada complicado".
+
+En Gestión de flota interpretó el resumen de flotas como "algo visual" y esperaba poder entrar a la flota desde él. Registró un vehículo sin problemas y propuso agregar un botón para regresar al panel de Gestión de flota desde la lista de vehículos. En Documentación vehicular relacionó los documentos con un registro de incidentes y no identificó que la sección controla el vencimiento de documentos como el SOAT o la revisión técnica. Consideró la aplicación "muy fácil" de usar porque los formularios no son extensos, y la recomendaría a un dueño de flota que necesite una gestión rápida.
+
+**Conclusiones de las entrevistas de validación**
+
+El participante pudo completar sin ayuda las tareas de registrar una incidencia y un vehículo, y valoró la aplicación como fácil de usar por la extensión de sus formularios. Las dudas se concentraron en cómo se presenta el producto y en la navegación entre pantallas.
+
+Las oportunidades de mejora que se desprenden de la entrevista son:
+
+- Mostrar el Landing Page en el idioma del navegador cuando sea español.
+- Presentar la inspección preoperacional como la función principal desde el primer contacto.
+- Usar el mismo nombre para el estado de un vehículo en todas las pantallas.
+- Permitir entrar a una flota desde el resumen de flotas y regresar al panel de Gestión de flota desde la lista de vehículos.
+- Explicar que Documentación vehicular controla el vencimiento de los documentos y mostrar sus tipos en el idioma de la interfaz.
+
+La facilidad de uso de los formularios es lo que el participante más valoró. Estos hallazgos se evalúan con las heurísticas de la sección 5.3.3. Los segmentos de empresas de transporte de carga y de conductores de vehículos de carga no cuentan todavía con una entrevista de validación.
 
 <a id="533-evaluaciones-segun-heuristicas"></a>
 ### 5.3.3. Evaluaciones según heurísticas.
@@ -1765,6 +1922,23 @@ Recomendación: explicar en el subtítulo que la sección avisa qué documentos 
 <a id="54-video-about-the-product"></a>
 ## 5.4. Video About-the-Product.
 
+El video About-the-Product presenta FleetSafe a los visitantes del Landing Page: el problema que resuelve, a quién está dirigido y sus funcionalidades principales. Tiene una duración de [Completar: mm:ss], se publica en Microsoft Stream y en YouTube y se incrusta en el Landing Page [Completar: confirmar que está incrustado]. Se produjo en el Sprint 4 sobre la presentación del producto, con las vistas de la Web Application en funcionamiento.
+
+| Video | Nombre del archivo | Duración | YouTube | Stream |
+|:---|:---|:---:|:---|:---|
+| About-the-Product | upc-pre-202620-1asi0729-16692-bitmeisters-about-the-product-sprint-4 | 06:57 | https://www.youtube.com/watch?v=b9TY4c08-bY | https://upcedupe-my.sharepoint.com/:v:/g/personal/u20211c201_upc_edu_pe/IQDcmxMdo6h_T5FvJifn3K0fAWdPxmb45OQFyC1Q9yuMvfc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aJeqkS |
+
+<img src="assets/sprint4-execution-evidence/about-the-product.png" alt="Captura del video About-the-Product de FleetSafe" width="600">
+
+El video recorre la presentación del producto y cada integrante narra una sección:
+
+| Inicio | Fin | Sección | Presenta |
+|:---:|:---:|:---|:---|
+| 00:00 | 01:19 | Inicio de sesión y rol de administrador: asignar conductores a vehículos, crear flotas y definir sus estados operativos | [Completar] |
+| 01:19 | 04:46 | Gestión de flota con el supervisor, inspección preoperacional del conductor (checklist, resultado y versión móvil), estado de los vehículos e incidencias registradas | [Completar] |
+| 04:46 | 05:51 | Incidencias: detalle, acciones correctivas con evidencia y programación de reparaciones | [Completar] |
+| 05:51 | 06:40 | Documentación vehicular: documentos vigentes, por vencer y vencidos, como el SOAT y la revisión técnica | [Completar] |
+| 06:40 | 06:55 | Cierre e invitación a conocer el Landing Page y la Web Application | [Completar] |
 <hr>
 
 ---
