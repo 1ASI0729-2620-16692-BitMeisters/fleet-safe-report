@@ -1387,11 +1387,7 @@ Desde el 2026-11-07, con la reasignación descrita en la sección 5.2.3.2, Aleja
 
 #### 5.2.4.1. Sprint Planning 4.
 
-El Sprint 4 tiene como propósito que cada segmento pueda usar FleetSafe de principio a fin, con la comparación de planes y el contacto con ventas, la suscripción de la empresa, el panel de la flota, la reevaluación de vehículos, los historiales y reportes y las correcciones de la inspección.
-
-[Completar: resumen de la reunión de planificación.]
-
-[Completar: captura de la reunión de planificación.]
+El Sprint 4 tiene como propósito que cada segmento pueda usar FleetSafe de principio a fin, con la comparación de planes y el contacto con ventas, la suscripción de la empresa, el panel de la flota, la reevaluación de vehículos, los historiales y reportes y las correcciones de la inspección y poder escoger su suscripción en base a sus necesidades.
 
 | Sprint 4 | Sprint 4 |
 |---|---|
@@ -1416,31 +1412,30 @@ Los aspectos del Sprint 4 son los bounded contexts con trabajo planificado en el
 
 | Team Member (Last Name, First Name) | GitHub Username | Identity and Access Leader (L) / Collaborator (C) | Evaluation and Authorization Leader (L) / Collaborator (C) | Pre-Operational Inspection Leader (L) / Collaborator (C) | Incident Management Leader (L) / Collaborator (C) | Fleet Management Leader (L) / Collaborator (C) | Vehicle Documentation Leader (L) / Collaborator (C) | Base compartida del backend Leader (L) / Collaborator (C) | Subscriptions Leader (L) / Collaborator (C) | Landing Page Leader (L) / Collaborator (C) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Espino Flores, Alejandro | CafecitoSKR | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Palacin Lazo, Gerardo Valentin | GeraldP03 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Diaz Vargas, Fernanda Ysabella | Fern9901 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
-| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | — | — | — | — | — | — | — | L | C |
-| Valladolid Jimenez, Arturo Fernando | artuvall | — | C | L | — | C | — | — | — | — |
+| Espino Flores, Alejandro | CafecitoSKR | L | L | L | - | - | - | C | - | C |
+| Aguilar Untiveros, Rodrigo Fabrizio | Rodri2712 | C | C| C | L | - | - | C | - | C |
+| Palacin Lazo, Gerardo Valentin | GeraldP03 | - | - | C | C | L | C| L| - | C|
+| Diaz Vargas, Fernanda Ysabella | Fern9901 | - | - | - | C | - | - | -| C| - |
+| Romero Veliz, Matthias Alonso | AlonsoVelizUpc | - | L | - | C | - | - | - | L | - |
+| Valladolid Jimenez, Arturo Fernando | artuvall | — | C | L | — | C | — | — | - | — |
 
 <a id="5243-sprint-backlog-4"></a>
 
 #### 5.2.4.3. Sprint Backlog 4.
 
-El objetivo del Sprint 4 es que cada segmento pueda hacer con FleetSafe lo que necesita de principio a fin. El alcance registrado en el tablero comprende 14 historias, que suman 55 Story Points, desglosadas en 21 tareas por producto. Las tareas se identifican en el informe de T01 a T21 según su orden de planificación. El estado y la persona asignada corresponden al tablero al 2026-11-30, salvo las tareas de US35 (T07 y T08), que se actualizaron al 2026-12-01, cuando se integraron en `develop`, y las de US48 y US49 (T16 y T17), que pasan a *Done* porque se integraron en `develop` el 2026-11-30, al cierre de ese día.
+El objetivo del Sprint 4 es que cada segmento pueda hacer con FleetSafe lo que necesita de principio a fin. El alcance registrado en el tablero comprende 14 historias, que suman 55 Story Points, desglosadas en 21 tareas por producto. Las tareas se identifican en el informe de T01 a T21 según su orden de planificación. Las horas de la columna *Estimation (Hours)* son estimaciones de planificación, calculadas a razón de 1,2 horas por Story Point (la razón de US35, de 6 horas para 5 Story Points) y repartidas por igual entre las tareas de una misma historia; no son horas registradas.
 
 Tablero del Sprint 4: https://trello.com/b/OUVEdBp3
 
-[Completar: captura del tablero de Trello del Sprint 4.]
 
 | Sprint # | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status (To-do / In-Process / To-Review / Done) |
 |---|---|---|---|---|---|---:|---|---|
-| Sprint 4 | US26 | Reevaluar vehículo tras acción correctiva | T01 | Reevaluar vehículo tras acción correctiva — Backend | Permitir que el supervisor pida reevaluar un vehículo no habilitado cuando la acción correctiva o la reparación de su incidencia ya está completada. Recalcular el estado operativo con las reglas vigentes y guardarlo como una nueva evaluación, sin borrar la anterior. Rechazar la reevaluación si la incidencia sigue abierta, con su mensaje en inglés y español. Solo supervisor y administrador. Prueba de integración del flujo. | [Completar] | Diaz Vargas, Fernanda | In-Process |
-| Sprint 4 | US26 | Reevaluar vehículo tras acción correctiva | T02 | Reevaluar vehículo tras acción correctiva — Web App | Botón "Reevaluar" en el detalle del vehículo o de la incidencia, visible solo cuando la acción correctiva o la reparación está completada. Mostrar el nuevo estado (habilitado, observado o no habilitado) y el motivo si sigue sin habilitar. Mostrar el mensaje traducido cuando el backend rechaza la reevaluación. | [Completar] | Diaz Vargas, Fernanda | In-Process |
-| Sprint 4 | US29 | Actualizar estado de incidencia | T03 | Actualizar estado de incidencia — Backend | El backend ya permite cambiar el estado de una incidencia: verificar que solo acepte las transiciones válidas (registrada → en revisión → resuelta) y que responda con mensaje traducido cuando no. Registrar quién y cuándo cambió el estado, para el historial (US31). Completar la prueba de integración con un cambio inválido. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US29 | Actualizar estado de incidencia | T04 | Actualizar estado de incidencia — Web App | En el detalle de la incidencia, ofrecer solo las acciones permitidas según su estado actual (pasar a revisión, resolver). Actualizar la pantalla con el nuevo estado sin recargar y mostrar el error traducido si el cambio no se permite. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US31 | Consultar historial de incidencias por vehículo | T05 | Consultar historial de incidencias por vehículo — Backend | Consultar todas las incidencias de un vehículo, de la más reciente a la más antigua, con su estado, severidad, acciones correctivas y reparaciones. Revisar si la consulta por vehículo ya existe y completarla si falta información. | [Completar] | Por asignar | To-do |
-| Sprint 4 | US31 | Consultar historial de incidencias por vehículo | T06 | Consultar historial de incidencias por vehículo — Web App | Sección "Historial de incidencias" en el detalle del vehículo, con fecha, tipo, severidad y estado de cada incidencia. Abrir el detalle de una incidencia desde el historial. | [Completar] | Por asignar | To-do |
+| Sprint 4 | US26 | Reevaluar vehículo tras acción correctiva | T01 | Reevaluar vehículo tras acción correctiva — Backend | Permitir que el supervisor pida reevaluar un vehículo no habilitado cuando la acción correctiva o la reparación de su incidencia ya está completada. Recalcular el estado operativo con las reglas vigentes y guardarlo como una nueva evaluación, sin borrar la anterior. Rechazar la reevaluación si la incidencia sigue abierta, con su mensaje en inglés y español. Solo supervisor y administrador. Prueba de integración del flujo. | 3 | Diaz Vargas, Fernanda | To-Review |
+| Sprint 4 | US26 | Reevaluar vehículo tras acción correctiva | T02 | Reevaluar vehículo tras acción correctiva — Web App | Botón "Reevaluar" en el detalle del vehículo o de la incidencia, visible solo cuando la acción correctiva o la reparación está completada. Mostrar el nuevo estado (habilitado, observado o no habilitado) y el motivo si sigue sin habilitar. Mostrar el mensaje traducido cuando el backend rechaza la reevaluación. | 3 | Diaz Vargas, Fernanda | To-Review |
+| Sprint 4 | US29 | Actualizar estado de incidencia | T03 | Actualizar estado de incidencia — Backend | El backend ya permite cambiar el estado de una incidencia: verificar que solo acepte las transiciones válidas (registrada → en revisión → resuelta) y que responda con mensaje traducido cuando no. Registrar quién y cuándo cambió el estado, para el historial (US31). Completar la prueba de integración con un cambio inválido. | 2 | Diaz Vargas, Fernanda | In-Process |
+| Sprint 4 | US29 | Actualizar estado de incidencia | T04 | Actualizar estado de incidencia — Web App | En el detalle de la incidencia, ofrecer solo las acciones permitidas según su estado actual (pasar a revisión, resolver). Actualizar la pantalla con el nuevo estado sin recargar y mostrar el error traducido si el cambio no se permite. | 2 | Diaz Vargas, Fernanda | In-Process |
+| Sprint 4 | US31 | Consultar historial de incidencias por vehículo | T05 | Consultar historial de incidencias por vehículo — Backend | Consultar todas las incidencias de un vehículo, de la más reciente a la más antigua, con su estado, severidad, acciones correctivas y reparaciones. Revisar si la consulta por vehículo ya existe y completarla si falta información. | 2 | Aguilar Untiveros, Rodrigo (previsto) | To-do |
+| Sprint 4 | US31 | Consultar historial de incidencias por vehículo | T06 | Consultar historial de incidencias por vehículo — Web App | Sección "Historial de incidencias" en el detalle del vehículo, con fecha, tipo, severidad y estado de cada incidencia. Abrir el detalle de una incidencia desde el historial. | 2 | Aguilar Untiveros, Rodrigo (previsto) | To-do |
 | Sprint 4 | US35 | Consultar historial de inspecciones | T07 | Consultar historial de inspecciones — Backend | Consultar las inspecciones completadas de un vehículo con su fecha, conductor, cantidad de ítems conformes, observados y en falla, y el resultado de su evaluación. Permitir filtrar por rango de fechas. | 3 | Valladolid Jimenez, Arturo | To-Review |
 | Sprint 4 | US35 | Consultar historial de inspecciones | T08 | Consultar historial de inspecciones — Web App | Sección "Historial de inspecciones" en el detalle del vehículo, con filtro por fechas. Abrir una inspección pasada en modo lectura, con sus observaciones y fotos. | 3 | Valladolid Jimenez, Arturo | To-Review |
 | Sprint 4 | US36 | Generar reporte de estado de flota | T09 | Generar reporte de estado de flota — Backend | Armar el reporte de la flota: cantidad de vehículos por estado operativo, lista de los no habilitados con su causa, incidencias abiertas por vehículo y documentos vencidos o por vencer. Obtener los datos de los otros contextos a través de sus fachadas, sin acceder a sus repositorios. Permitir filtrar por flota. | [Completar] | Por asignar | To-do |
@@ -1462,8 +1457,8 @@ El tablero registra además las siguientes tareas de diagnóstico y corrección,
 | Tarjeta | Título | Descripción | Estado |
 |---|---|---|---|
 | T-D1 | Diagnosticar los flujos de punta a punta por rol | Recorrer en producción los flujos del administrador, el supervisor y el conductor, y registrar cada falla encontrada (pantalla, pasos, mensaje y respuesta del backend). Cada falla se convierte en una tarea de corrección. | In-Process |
-| T-F1 | Inspección en curso: mostrar el mensaje y permitir continuarla | Al iniciar una inspección de un vehículo que ya tiene una en curso, el backend responde 409 (inspection.error.vehicle-has-ongoing-inspection) y la Web App muestra "Failed to create entity: 409". Debe mostrar el mensaje traducido y abrir la inspección existente. Pre-Operational Inspection · Web Application | In-Process |
-| T-F2 | Exigir la observación de los ítems observados o en falla | Un resultado OBSERVED o FAIL sin observación impide completar la inspección (inspection.complete.error.missing-observation) y la Web App no lo indica. Debe pedir la observación antes de enviar y mostrar el error traducido. Pre-Operational Inspection · Web Application | Pendiente |
+| T-F1 | Inspección en curso: mostrar el mensaje y permitir continuarla | Al iniciar una inspección de un vehículo que ya tiene una en curso, el backend responde 409 (inspection.error.vehicle-has-ongoing-inspection) y la Web App muestra "Failed to create entity: 409". Debe mostrar el mensaje traducido y abrir la inspección existente. Pre-Operational Inspection · Web Application | Done |
+| T-F2 | Exigir la observación de los ítems observados o en falla | Un resultado OBSERVED o FAIL sin observación impide completar la inspección (inspection.complete.error.missing-observation) y la Web App no lo indica. Debe pedir la observación antes de enviar y mostrar el error traducido. Pre-Operational Inspection · Web Application | Done |
 | T-F3 | Publicar el backend 0.4.0 junto con la Web App | El backend 0.4.0 tiene las rutas cortas que ya usa develop de la Web App; producción sigue con el backend 0.3.0 y la Web App de main con las rutas viejas. Publicar las dos versiones a la vez para no romper Incident. | Pendiente |
 | T-F4 | Integrar conductores y asignaciones (US16) | La US16 está implementada en las ramas feature/fleet-fixes (backend) y feature/fleet-driver-assignments (Web App) sin PR ni integración a develop. Abrir los PR, revisarlos e integrarlos. Fleet Management | Done |
 | T-F5 | Backend dormido en producción | El backend en Azure Container Apps tiene 0 réplicas mínimas: la primera petición después de una pausa tarda unos 30 segundos y falla con 503. Decidir réplica mínima 1 para la presentación y volver a 0 después. | Pendiente |
@@ -1475,13 +1470,7 @@ La tarea de US47 figura en revisión, pero a la fecha de esta documentación el 
 
 #### 5.2.4.4. Development Evidence for Sprint Review.
 
-La siguiente síntesis se obtiene de la revisión del código de la rama `develop` de cada repositorio al 2026-12-01. No todo lo integrado en `develop` se encuentra publicado.
-
-| Producto | Integrado en `develop` | Pendiente |
-|---|---|---|
-| Backend RESTful API | Bounded context Subscriptions (planes, suscripción, consulta y cancelación); conductores y asignaciones de vehículos; actualización de la condición del vehículo en Fleet Management cuando Evaluation and Authorization la cambia, también al levantar un bloqueo; historial de inspecciones de un vehículo (US35), con filtro por fechas, la cantidad de elementos conformes, observados y en falla de cada inspección y el resultado de su evaluación. | Reevaluación (US26), historiales de incidencias y de estados, reporte de flota y consulta de resumen para el panel (US51). |
-| Web Application | Pantallas de suscripción y de planes; conductores y asignaciones sobre el backend; botón para levantar el bloqueo de un vehículo; recarga de los datos de Fleet Management al abrir sus pantallas; historial de inspecciones en el detalle del vehículo, con filtro por fechas, conteos y resultado de la evaluación, y apertura de cada inspección en modo lectura (US35). | Reevaluación (US26) y vistas de los historiales de incidencias y de estados y del reporte de flota. En el historial de inspecciones de un vehículo puede mostrarse "Conductor desconocido", y el formulario de documentos admite 80 caracteres en el número, mientras que el backend admite 60. |
-| Landing Page | Sección de planes y página de contacto con ventas, en inglés y español; precio por vehículo y límite de vehículos de cada plan (Free S/ 0 hasta 5, Premium S/ 15 por vehículo al mes hasta 50, Enterprise acordado con ventas), y botones de Free y Premium que abren el inicio de sesión de la Web Application y luego la pantalla de planes. | Configurar el destino del formulario. |
+La siguiente tabla registra los commits integrados en develop durante el Sprint 4, desde el 2026-11-14, sin considerar los commits de integración de ramas. Los commits del repositorio del informe se resumen en la sección 5.2.4.8.
 
 La tabla siguiente registra los commits del Sprint.
 
@@ -1540,32 +1529,54 @@ La tabla siguiente registra los commits del Sprint.
 
 #### 5.2.4.5. Execution Evidence for Sprint Review.
 
-Con lo integrado en `develop`, cada rol puede realizar lo siguiente:
 
-- **Administrador:** comparar los planes según la cantidad de vehículos, suscribir a la empresa a Free o Premium, consultar la suscripción vigente y cancelarla. No hay un cobro en línea: la versión actual no integra una pasarela de pago.
-- **Supervisor de flota:** registrar conductores y asignarles vehículos; consultar el estado operativo de los vehículos y levantar el bloqueo de un vehículo no habilitado, indicando la justificación; consultar el historial de inspecciones de un vehículo con la cantidad de elementos conformes, observados y en falla y el resultado de la evaluación de cada una, filtrarlo por fechas y abrir una inspección pasada en modo lectura, con sus resultados, observaciones y fotos.
-- **Conductor:** realizar la inspección del vehículo que tiene asignado y continuar una inspección que quedó en curso.
-- **Visitante:** revisar los planes en el Landing Page y abrir el formulario de contacto con ventas, que todavía no envía las solicitudes.
+Las capturas muestran la versión 0.7.0 de la Frontend Web Application, visible al pie del menú lateral, consumiendo el Backend RESTful API con datos de prueba. Se usó una cuenta de cada rol de la misma empresa: administrador, supervisor de flota y conductor. Cada rol ve solo los módulos que le corresponden en el menú lateral.
 
-**Verificación en entorno local.** El 2026-11-30 se comprobó en un entorno local, con una base de datos de prueba, el recorrido que conecta tres bounded contexts:
+**Inicio de sesión.** El usuario ingresa su correo y su contraseña, que se validan contra el Backend RESTful API. Al autenticarse, la aplicación recibe el token de acceso y muestra solo los módulos que corresponden a su rol: administrador, supervisor de flota o conductor.
 
-1. El conductor completó una inspección con la falla de un elemento de seguridad y el vehículo quedó no habilitado.
-2. Fleet Management mostró el mismo estado y, al finalizar la asignación anterior, la Web Application rechazó asignar de nuevo el vehículo.
-3. El supervisor levantó el bloqueo desde el tablero de estado, indicando la justificación, y el vehículo pasó a habilitado. Fleet Management mostró el cambio después de recargar la página; la recarga automática al abrir sus pantallas se incorporó después y se comprobó con la modificación de un dato del vehículo.
+<img src="assets/sprint4-execution-evidence/signIn_view.png" alt="Vista de inicio de sesión de la Web Application" width="800">
 
-Esta verificación no reemplaza la evidencia en el entorno publicado. Queda por confirmar en el equipo la regla de rehabilitación: según la revisión del código (sin haberlo probado), un conductor que conserve asignado un vehículo no habilitado podría habilitarlo con una nueva inspección aprobada, sin revisión del supervisor.
+**Administrador: usuarios y suscripción.** El administrador consulta las cuentas de su empresa con su rol y su estado, y las filtra por rol o por estado. Desde Subscription compara los planes Free, Premium y Enterprise según la cantidad de vehículos: el precio se calcula por vehículo al mes y Enterprise se acuerda con ventas.
 
-[Completar: dirección y versión de la aplicación publicada.]
+<img src="assets/sprint4-execution-evidence/IAM_admin_view.png" alt="Listado de usuarios de la empresa con su rol y su estado, y los filtros por rol y estado" width="800">
 
-[Completar: captura de Mi suscripción y de Planes (administrador), con su explicación.]
+<img src="assets/sprint4-execution-evidence/subscription_admin_view.png" alt="Pantalla Planes con Free, Premium y Enterprise, el precio por vehículo al mes y el total para un vehículo" width="800">
 
-[Completar: captura del tablero de estado con el botón para levantar el bloqueo y del diálogo de justificación (supervisor), con su explicación.]
+**Administrador: panel, evaluación y flota.** El panel resume la flota con los vehículos habilitados, las incidencias abiertas y críticas y las inspecciones registradas, e incluye las últimas inspecciones y las incidencias pendientes. En Evaluation and Authorization se ve el estado operativo de cada vehículo según su última evaluación, y en Fleet Management los totales de flotas, vehículos, conductores y asignaciones, junto con el resumen de cada flota.
 
-[Completar: capturas de conductores y asignaciones, y de la inspección en curso, con su explicación.]
+<img src="assets/sprint4-execution-evidence/dashboard_admin_view.png" alt="Panel de inicio del administrador con las tarjetas de totales, el estado de la flota, las inspecciones recientes y las incidencias pendientes" width="800">
 
-[Completar: capturas de los planes y del contacto con ventas en el Landing Page.]
+<img src="assets/sprint4-execution-evidence/evaluation-auth_admin_view.png" alt="Tablero Vehicle status con el estado operativo de cada vehículo y su última evaluación" width="800">
 
-[Completar: enlace del video de navegación.]
+<img src="assets/sprint4-execution-evidence/fleetManagement_admin_view.png" alt="Pantalla Fleet Management con los totales de flotas, vehículos, conductores y asignaciones, y el resumen de la flota Flota Lima" width="800">
+
+**Administrador: documentación e incidencias.** La documentación vehicular muestra cuántos documentos están vigentes, por vencer o vencidos, y permite filtrar por vehículo y por estado; en la captura, el SOAT del vehículo ABC-123 figura como vigente. Las incidencias de la flota se listan con su vehículo, severidad, estado y fecha de reporte.
+
+<img src="assets/sprint4-execution-evidence/vehicleDoc_admin_view.png" alt="Listado de documentos del vehículo ABC-123 con los contadores de vigentes, por vencer y vencidos" width="800">
+
+<img src="assets/sprint4-execution-evidence/incidentManagement_admin_view.png" alt="Listado de incidencias con su vehículo, severidad, estado y fecha de reporte" width="800">
+
+**Supervisor de flota: panel y asignaciones.** El supervisor ve el mismo panel de la flota, pero su menú no incluye Identity and Access ni Subscription. En Vehicle assignments asigna un vehículo a un conductor y revisa el historial de asignaciones, con las fechas de inicio y fin y la opción de finalizar la asignación activa. Cuando todos los conductores ya tienen vehículo, el formulario lo avisa.
+
+<img src="assets/sprint4-execution-evidence/dashboard_supervisor_view.png" alt="Panel de inicio del supervisor de flota con los totales, el estado de la flota y las incidencias pendientes" width="800">
+
+<img src="assets/sprint4-execution-evidence/fleetManagement_supervisor_view.png" alt="Pantalla Vehicle assignments con el formulario de nueva asignación y el historial de asignaciones" width="800">
+
+**Supervisor de flota: documentación e incidencias.** El supervisor registra los documentos de un vehículo indicando su tipo, número, fechas de emisión y vencimiento y el archivo escaneado, y consulta las incidencias reportadas por la flota.
+
+<img src="assets/sprint4-execution-evidence/vehicleDoc_supervisor_view.png" alt="Formulario Register document para registrar un documento del vehículo ABC-123" width="800">
+
+<img src="assets/sprint4-execution-evidence/incidentManagement_supervisor_view.png" alt="Listado de incidencias de la flota visto por el supervisor" width="800">
+
+**Conductor: inspección preoperacional.** Al ingresar, el conductor ve el vehículo que tiene asignado, XYZ-456, e ingresa el odómetro antes de iniciar la inspección. La inspección recorre ocho secciones con 42 elementos. Cada elemento se marca como conforme, observado o con falla, y los observados o con falla exigen una observación antes de continuar.
+
+<img src="assets/sprint4-execution-evidence/preOpsInspection_driver_view.png" alt="Pantalla Mi vehículo asignado con el odómetro y el botón para iniciar la inspección" width="800">
+
+<img src="assets/sprint4-execution-evidence/preOpsInspection2_driver_view.png" alt="Inspección en curso, paso 1 de 8, con elementos conformes, observados y con falla que exigen una observación" width="800">
+
+**Conductor: registro de incidencias.** El conductor reporta una incidencia indicando el vehículo, el tipo de incidencia, su origen, una descripción y la severidad. El botón de registro se habilita solo cuando el formulario está completo.
+
+<img src="assets/sprint4-execution-evidence/incidentManagement_driver_view.png" alt="Formulario Register New Incident del conductor con el vehículo, el tipo, el origen, la descripción y la severidad" width="800">
 
 <a id="5246-services-documentation-evidence-for-sprint-review-4"></a>
 
