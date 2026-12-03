@@ -101,6 +101,13 @@ A continuación se presenta la ficha de cada integrante del equipo, indicando su
 | **Descripción** | Me interesa el desarrollo frontend, el diseño de experiencia de usuario (UX/UI) y la construcción de interfaces web intuitivas y de alto rendimiento. En FleetSafe asumí la concepción visual y el desarrollo web inicial de la solución: estructuré el flujo de navegación y la arquitectura de información mediante wireframes de baja fidelidad, diseñé los mockups de alta fidelidad definiendo la identidad visual y guía de componentes, y programé la Landing Page responsiva orientada a la propuesta de valor y captación de clientes del sector transporte. Aporto conocimientos en maquetación y desarrollo web con HTML5 semántico, CSS3, Tailwind CSS y JavaScript, además de lenguajes como Python, C++ y Java, control de versiones con Git/GitFlow y despliegue continuo en GitHub Pages. Procuro que cada interfaz mantenga coherencia estética, accesibilidad y una implementación técnica limpia que asegure una navegación fluida en cualquier dispositivo. |
 | **Foto** | <img src="assets/team-members/JuanManuel.png" alt="Fotografía de Juan Manuel Santos Torres" width="140"> |
 
+| **Integrante** | Fernanda Ysabella Diaz Vargas |
+|:---|:---|
+| **Código del Estudiante** | u202411843 |
+| **Carrera** | Ingeniería de Software |
+| **Descripción** | Soy estudiante de Ingeniería de Software en el sexto ciclo. En este trabajo CodeNova, me encargué del análisis y levantamiento de requisitos, liderando el Capítulo II. Desarrollé el análisis competitivo, la ejecución de entrevistas y la elaboración de los User Personas, User Journey Maps, Empathy Maps y el Event Storming. Mi experiencia en modelado de procesos y especificación de requisitos permitió traducir las necesidades de los usuarios en las bases del diseño de nuestro producto. |
+| **Foto** | <img src="assets/team-members/FernandaDiaz.jpg" alt="Fotografía de Juan Manuel Santos Torres" width="140"> |
+
 ---
 
 <a id="12-solution-profile"></a>
