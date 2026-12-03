@@ -1523,6 +1523,32 @@ La tabla siguiente registra los commits del Sprint.
 | Frontend-Web-Application | feature/stripe-test-payment | 3821e18 | feat(i18n): add the texts of the payment of the paid plans | — | 2026-12-02 |
 | Frontend-Web-Application | feature/stripe-test-payment | a7de81f | test(subscriptions): cover the payment of the paid plans | — | 2026-12-02 |
 | Frontend-Web-Application | docs/stripe-payment-changelog | 105aa90 | docs: record the payment of the paid plans with Stripe | — | 2026-12-02 |
+| Web-Services | feature/us31-incident-history | 681d8e3 | docs(openapi): describe the incident history of a vehicle | — | 2026-12-02 |
+| Web-Services | feature/us31-incident-history | 40770f5 | feat(incident): list the incidents of a vehicle from the latest report to the oldest | — | 2026-12-02 |
+| Web-Services | feature/us31-incident-history | 9ce4859 | test(incident): cover the incident history of a vehicle | — | 2026-12-02 |
+| Web-Services | feature/us31-incident-history | ec8e36e | docs: record the incident history of a vehicle | — | 2026-12-02 |
+| Web-Services | feature/us37-vehicle-status-history | 54fa902 | docs(openapi): describe the status history of a vehicle | — | 2026-12-02 |
+| Web-Services | feature/us37-vehicle-status-history | 7f6e613 | feat(evaluation): list the status history of a vehicle | — | 2026-12-02 |
+| Web-Services | feature/us37-vehicle-status-history | a934a4b | test(evaluation): cover the status history of a vehicle | — | 2026-12-02 |
+| Web-Services | feature/us37-vehicle-status-history | 50d7a38 | docs: record the status history of a vehicle | — | 2026-12-02 |
+| Frontend-Web-Application | fix/us35-inspection-history-review | 12c15fb | fix(fleet): keep the inspection history of the period applied last | — | 2026-12-02 |
+| Frontend-Web-Application | fix/us35-inspection-history-review | 590e971 | fix(fleet): ignore late answers for an inspection that is no longer open | — | 2026-12-02 |
+| Frontend-Web-Application | fix/us35-inspection-history-review | 308727b | fix(fleet): narrow the inspection history to the chosen dates on the client | — | 2026-12-02 |
+| Frontend-Web-Application | fix/us35-inspection-history-review | b997069 | fix(fleet): show a past inspection only under its own vehicle | — | 2026-12-02 |
+| Frontend-Web-Application | fix/us35-inspection-history-review | ec96781 | test(fleet): cover the late answers and the date bounds of the inspection history | — | 2026-12-02 |
+| Frontend-Web-Application | fix/us35-inspection-history-review | 88df8c4 | docs: record the inspection history fixes | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us31-incident-history | 6dd3c24 | feat(i18n): add incident history texts | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us31-incident-history | 86c80a2 | feat(fleet): read the incident history of a vehicle | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us31-incident-history | ff4dc2f | feat(fleet): show the incident history in the vehicle detail | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us31-incident-history | 48a7b58 | test(fleet): cover the incident history | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us31-incident-history | 0e7c081 | docs: record the incident history | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us37-vehicle-status-history | 72f5f33 | feat(i18n): add status history texts | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us37-vehicle-status-history | 6d55692 | feat(fleet): read the status history of a vehicle | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us37-vehicle-status-history | d2feaa4 | feat(fleet): show the status history in the vehicle detail | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us37-vehicle-status-history | d712a34 | test(fleet): cover the status history | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us37-vehicle-status-history | 8dcdaa1 | docs: record the status history | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us37-vehicle-status-history | 7dc7e35 | fix(fleet): show the history errors only on the vehicle that raised them | — | 2026-12-02 |
+| Frontend-Web-Application | feature/us37-vehicle-status-history | 4d67642 | test(fleet): cover the history errors of another vehicle | — | 2026-12-02 |
 | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] | [Completar] |
 
 <a id="5245-execution-evidence-for-sprint-review-4"></a>
